@@ -1,25 +1,66 @@
 ---
 title: Bacterial phylogenomic surveillance
-summary: Determine how bacterial isolates are related to one another from whole-genome SNP phylogenies, for cluster detection and outbreak investigation.
+summary: Determine how bacterial isolates are related to one another from whole-genome SNP phylogenies and pairwise SNP distances, for cluster detection and outbreak investigation.
 organisms: [Bacteria]
-inputs: [raw-reads, reference-genome, collection-dates]
+inputs: [raw-reads, candidate-references, contextual-samples, epi-data]
+input_notes:
+  candidate-references: Only if a reference-based method is used.
+result: A whole-genome SNP phylogeny and pairwise SNP distances showing how the isolates are related.
 steps:
-  - operation: read-preprocessing
-    methods: [quality-and-adapter-trimming]
+  - operation: sample-selection
+    title: Sample selection
+    summary: Select the samples to include in the analysis.
+    methods: [epidemiologically-informed-sample-selection]
+  - operation: reference-selection
+    title: Reference selection
+    summary: Select a reference genome. Required by reference-based SNP calling.
+    optional: true
+    notes: >-
+      Skip this step only if you intend to use reference-free SNP calling. Site
+      masking, reference-based SNP calling, and recombination filtering all
+      work from a reference and become unavailable without one.
   - operation: site-masking
+    title: Site masking
+    summary: Exclude problematic regions of the reference.
     methods: [mobile-element-masking, repeat-and-paralog-masking, custom-masking]
     optional: true
     notes: Recommended for most bacterial references.
+  - operation: read-preprocessing
+    title: Read preprocessing
+    summary: Trim adapters and low-quality bases.
+    methods: [quality-and-adapter-trimming]
   - operation: genome-assembly-and-variant-calling
+    title: Variant calling
+    summary: Call SNPs against a reference, or directly between samples.
     methods: [reference-based-snp-calling, reference-free-snp-calling]
-    notes: For the reference-based approach, choose a closed reference genome from the same lineage as the isolates where possible.
+    notes: >-
+      Choose one. Reference-based calling keeps genome positions, which later
+      steps need for recombination filtering; reference-free calling needs no
+      reference but keeps only variable sites.
   - operation: recombination-filtering
+    title: Recombination filtering
+    summary: Mask recombinant regions. Requires reference-based SNP calling.
     methods: [iterative-recombination-detection]
     optional: true
     notes: >-
       Strongly recommended for most bacterial species. Skipping is reasonable
       only for largely clonal species with little recombination.
   - operation: phylogenetic-inference
-    methods: [maximum-likelihood-phylogeny, time-scaled-phylogeny]
+    title: Phylogenetic tree building
+    summary: Build a maximum likelihood tree.
+    methods: [maximum-likelihood-phylogeny]
+  - operation: pairwise-distance-calculation
+    title: Pairwise distance calculation
+    summary: Calculate pairwise SNP distances.
+    methods: [snp-distance-matrix]
+    notes: >-
+      Calculate distances from the same alignment the tree was built from, so
+      the two results describe the same data.
+  - operation: interpretation
+    title: Interpretation
+    summary: Identify epidemiologically and genomically linked cases.
+    methods: [threshold-and-epi-interpretation]
 ---
 This protocol compares whole genomes to measure relatedness between isolates. It is distinct from gene-targeted surveillance, such as detecting and tracking antimicrobial resistance genes. Bacteria recombine frequently, so the core SNP alignment is filtered for recombination before the final tree is built.
+
+The analysis produces two results that are read together: a phylogeny showing which isolates group, and a matrix of pairwise SNP distances showing how close the members of a group are. Neither establishes transmission on its own, so the final step combines them with the epidemiological data.

@@ -39,7 +39,16 @@ layout: default
   {% if page.inputs %}
   <div class="meta-card inputs-card">
     <p class="label">Starting inputs</p>
+    {% if page.input_notes %}
+    <ul class="io-list inputs-list">
+      {% for k in page.inputs %}
+      {% assign dt = site.data.data_types[k] %}
+      <li>{{ dt.name | default: k }}{% assign n = page.input_notes[k] %}{% if n %} <span class="input-note">{{ n }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
     <p class="dtype-line">{% include data-types.html items=page.inputs %}</p>
+    {% endif %}
   </div>
   {% endif %}
 
@@ -61,8 +70,10 @@ layout: default
         <span class="step-num">{{ step_num }}</span>
         <div>
           {% if op %}
-          <h3 class="step-title"><a class="link-operation" href="{{ op.url | relative_url }}">{{ op.title }}</a>{% if step.optional %} <span class="badge-optional">Optional</span>{% endif %}</h3>
-          {% if op.summary %}<p class="step-summary">{{ op.summary }}</p>{% endif %}
+          <h3 class="step-title"><a class="link-operation" href="{{ op.url | relative_url }}">{{ step.title | default: op.title }}</a>{% if step.optional %} <span class="badge-optional">Optional</span>{% else %} <span class="badge-required">Required</span>{% endif %}</h3>
+          {% assign step_summary = step.summary | default: op.summary %}
+          {% if step_summary %}<p class="step-summary">{{ step_summary }}</p>{% endif %}
+          {% if step.title and step.title != op.title %}<p class="step-operation-note">Operation: <a class="link-operation" href="{{ op.url | relative_url }}">{{ op.title }}</a></p>{% endif %}
           {% else %}
           <h3 class="step-title missing">Unknown operation: <code>{{ step.operation }}</code></h3>
           {% endif %}
@@ -134,6 +145,13 @@ layout: default
     <p class="label">Data produced</p>
     <p class="dtype-line path-outputs"></p>
 
+    {% if page.result %}
+    <div class="meta-card result-card">
+      <p class="label">Result</p>
+      <p class="result-text">{{ page.result }}</p>
+    </div>
+    {% endif %}
+
     <div class="export-panel">
       <p class="label">Export this path</p>
       <p class="export-note" hidden></p>
@@ -161,6 +179,8 @@ layout: default
   "summary": {{ page.summary | jsonify }},
   "organisms": {{ page.organisms | jsonify }},
   "inputs": {{ page.inputs | jsonify }},
+  "input_notes": {{ page.input_notes | jsonify }},
+  "result": {{ page.result | jsonify }},
   "intro_html": {{ content | strip | jsonify }},
   "site": {
     "title": {{ site.title | jsonify }},
@@ -170,6 +190,8 @@ layout: default
   "steps": [
     {% for step in page.steps %}{% assign op = site.operations | where: "slug", step.operation | first %}{% assign selection = step.selection | default: op.selection | default: "single" %}{
       "operation": {{ step.operation | jsonify }},
+      "title": {{ step.title | jsonify }},
+      "summary": {{ step.summary | jsonify }},
       "optional": {% if step.optional %}true{% else %}false{% endif %},
       "multiple": {% if selection == "multiple" %}true{% else %}false{% endif %},
       "notes": {{ step.notes | jsonify }},

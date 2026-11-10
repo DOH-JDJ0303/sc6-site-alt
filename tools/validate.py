@@ -10,6 +10,8 @@
 - combine_with partners exist, share the method's operation, and that operation
   allows several methods per step (selection: multiple).
 - Data types resolve, and every protocol has at least one complete path.
+- Step `title`/`summary` overrides and `input_notes` are strings, and every
+  `input_notes` key is one of the protocol's own inputs.
 - Every question has at least one route, each route names its pathogen group
   and lists protocols that exist (or are marked `planned`).
 
@@ -82,6 +84,9 @@ for slug, p in protocols.items():
             errors.append(f"protocol '{slug}' step {i}: unknown operation '{op}'")
         if step.get("selection") and step["selection"] not in SELECTIONS:
             errors.append(f"protocol '{slug}' step {i}: selection must be 'single' or 'multiple'")
+        for field in ("title", "summary"):
+            if field in step and not isinstance(step[field], str):
+                errors.append(f"protocol '{slug}' step {i}: '{field}' must be text")
         for m in step.get("methods") or []:
             if m not in methods:
                 errors.append(f"protocol '{slug}' step {i}: unknown method '{m}'")
@@ -105,6 +110,18 @@ for slug, p in protocols.items():
     for k in keys(p.get("inputs")):
         if k not in types:
             errors.append(f"protocol '{slug}' inputs: unknown data type '{k}'")
+    # A note annotates one of the protocol's own starting inputs.
+    notes = p.get("input_notes") or {}
+    if not isinstance(notes, dict):
+        errors.append(f"protocol '{slug}': input_notes must be a mapping of input key to text")
+    else:
+        for k, text in notes.items():
+            if k not in (p.get("inputs") or []):
+                errors.append(f"protocol '{slug}' input_notes: '{k}' is not one of this protocol's inputs")
+            if not isinstance(text, str) or not text.strip():
+                errors.append(f"protocol '{slug}' input_notes['{k}']: needs note text")
+    if "result" in p and not (isinstance(p["result"], str) and p["result"].strip()):
+        errors.append(f"protocol '{slug}': 'result' must be text")
 
 # Each protocol needs at least one path where every step has a usable method.
 def satisfied(reqs, available):

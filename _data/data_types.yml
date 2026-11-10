@@ -13,6 +13,18 @@ reference-genome:
 collection-dates:
   name: Collection dates
   description: Sampling date for each sample.
+contextual-samples:
+  name: Contextual samples
+  description: Genomes or reads from outside the investigation, used as background for comparison.
+epi-data:
+  name: Epi data
+  description: Epidemiological information for each case, such as collection date, location, and exposures.
+sample-set:
+  name: Selected samples
+  description: The investigation and contextual samples chosen for the analysis.
+candidate-references:
+  name: Candidate reference genomes
+  description: Assembled genomes a reference may be chosen from, such as closed genomes for the species in a public database.
 clean-reads:
   name: Clean reads
   description: Reads after trimming and quality filtering (FASTQ).
@@ -37,6 +49,12 @@ recombination-free-alignment:
 tree:
   name: Phylogenetic tree
   description: Tree with branch lengths in substitutions per site (Newick).
+snp-distances:
+  name: Pairwise SNP distances
+  description: Number of SNP differences between every pair of samples (matrix).
+case-linkage-assessment:
+  name: Case linkage assessment
+  description: A written conclusion on which cases are genomically and epidemiologically linked, with the reasoning behind it.
 dated-tree:
   name: Time-scaled tree
   description: Tree with branch lengths in time and dated nodes.

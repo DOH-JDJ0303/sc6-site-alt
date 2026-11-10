@@ -141,6 +141,9 @@ title: Bacterial genomic surveillance
 summary: One-sentence description.
 organisms: [Bacteria]
 inputs: [raw-reads, reference-genome]               # data available before step 1
+input_notes:                                        # optional, keyed by input
+  reference-genome: Only if a reference-based method is used.
+result: What the reader ends up with.               # optional, shown after the steps
 steps:
   - operation: read-preprocessing
     methods: [quality-and-adapter-trimming, amplicon-primer-trimming]
@@ -150,6 +153,9 @@ steps:
     notes: Protocol-specific guidance for this step (Markdown).
   - operation: recombination-filtering              # no methods = any method allowed
     optional: true                                  # reader may skip this step
+  - operation: phylogenetic-inference
+    title: Phylogenetic tree building                # optional: what to call this
+    summary: Build a maximum likelihood tree.        # step in this protocol
 ---
 Introduction in Markdown.
 ```
@@ -157,6 +163,16 @@ Introduction in Markdown.
 A step with `methods` lists only those methods. The reader chooses one, or one or
 more if the operation (or the step, via `selection: multiple`) allows combining. A step without `methods` shows every method for that operation. Method
 pages distinguish protocols that **specify** them from protocols that **permit** them.
+
+A step's `title` and `summary` override the operation's own on the protocol page,
+in browse-page chains and in exports, so one shared operation can be named for the
+role it plays in each protocol; the operation it refers to is still shown and
+linked beneath the step. Steps without `optional: true` are marked "Required", so
+every step states which it is.
+
+`input_notes` annotates a starting input on the protocol page and in exports, for
+conditions such as an input needed only on one branch. `result` states what the
+protocol produces and is shown after the path summary.
 
 A step with `optional: true` is marked "Optional" everywhere it appears and gets a
 "Skip this step" choice on the protocol page. A skipped step produces nothing, so
@@ -215,8 +231,10 @@ Below the path summary on each protocol page, readers can export their selection
   and the chosen method's full description, implementations, inputs and outputs.
 - **Download Markdown**: the same content as an editable `.md` file.
 - **Download JSON**: a machine-readable record (`format: protocol-path-export`,
-  `version: 2`) with each step's status (`chosen`, `skipped`, `undecided`, `blocked`)
+  `version: 3`) with each step's status (`chosen`, `skipped`, `undecided`, `blocked`)
   and a `methods` list per step, in application order, with full method details.
+  Version 3 adds each step's `label` (its `title` override, or the operation's
+  title), a `note` on each starting input, and the protocol's `result`.
 - **Copy link**: the shareable `?path=` URL.
 
 Every export records when it was generated, the link to the configured path, and
@@ -235,7 +253,8 @@ python3 tools/validate.py
 ```
 
 Checks that every operation, method, and data-type reference resolves, that each restricted
-method belongs to its step's operation, that every protocol has at least one complete path,
+method belongs to its step's operation, that step `title`/`summary` overrides and
+`input_notes` are text pointing at the protocol's own inputs, that every protocol has at least one complete path,
 that every method sharing an operation with others has `use_when` guidance, and that
 `combine_with` partners share an operation set to `selection: multiple`. Path counts
 include every combination readers can select in multi-select steps. Unresolved

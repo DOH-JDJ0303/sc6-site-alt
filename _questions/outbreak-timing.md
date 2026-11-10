@@ -13,7 +13,9 @@ routes:
   - organisms: Bacteria
     protocols: [bacterial-phylogenomic-surveillance]
     note: >-
-      In the phylogenetic inference step, add time-scaled phylogeny. Filter
+      The protocol's tree-building step produces a maximum likelihood tree
+      only. To date events, time-scale that tree afterward with time-scaled
+      phylogeny, which needs collection dates for most samples. Filter
       recombination first, and check for temporal signal before trusting dates.
   - organisms: Fungi
     protocols: [fungal-phylogenomic-surveillance]

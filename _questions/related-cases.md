@@ -13,9 +13,11 @@ routes:
   - organisms: Bacteria
     protocols: [bacterial-phylogenomic-surveillance]
     note: >-
-      Use SNP distances and the phylogeny together, with a cluster threshold
-      appropriate for your species. Filter recombination first so imported
-      regions do not inflate distances.
+      The protocol produces both a phylogeny and a pairwise SNP distance
+      matrix, and its final step reads them together with the epi data. Filter
+      recombination first so imported regions do not inflate distances, and
+      establish the distance you expect between linked cases from your species
+      and sampling window rather than borrowing a cut-off from elsewhere.
   - organisms: Fungi
     protocols: [fungal-phylogenomic-surveillance]
     note: >-

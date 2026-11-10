@@ -1,6 +1,6 @@
 ---
 title: Read preprocessing
-order: 1
+order: 4
 selection: multiple   # methods do different jobs and can be applied together
 summary: Remove adapters, primers, and low-quality sequence so downstream steps work from clean reads.
 inputs: [Raw sequencing reads (FASTQ)]

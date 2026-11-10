@@ -1,6 +1,6 @@
 ---
 title: Genome alignment
-order: 4
+order: 6
 summary: Arrange per-sample genome sequences so that equivalent positions line up across every sample.
 inputs: [Per-sample genome sequences]
 outputs: [Whole-genome alignment (FASTA)]

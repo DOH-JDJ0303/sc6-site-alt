@@ -74,7 +74,11 @@
       });
       return {
         number: i + 1,
-        operation: { slug: def.operation, title: op.title, summary: op.summary || null, url: op.url ? absUrl(op.url) : null },
+        // What this step is called here; operation.title is the operation itself.
+        label: def.title || op.title,
+        operation: { slug: def.operation, title: op.title, summary: def.summary || op.summary || null, url: op.url ? absUrl(op.url) : null },
+        // Only when it differs, matching the protocol page.
+        title_override: def.title && def.title !== op.title ? def.title : null,
         optional: !!def.optional,
         multiple: !!def.multiple,
         status: st.status,
@@ -91,6 +95,8 @@
         summary: data.summary || null,
         organisms: data.organisms || [],
         inputs: data.inputs || [],
+        input_notes: data.input_notes || {},
+        result: data.result || null,
         intro_html: data.intro_html || ""
       },
       generated: new Date(),
@@ -118,7 +124,7 @@
   function toJSON(model) {
     return JSON.stringify({
       format: "protocol-path-export",
-      version: 2,
+      version: 3,
       generated: model.generated.toISOString(),
       source: {
         link: model.link,
@@ -131,12 +137,16 @@
         title: model.protocol.title,
         summary: model.protocol.summary,
         organisms: model.protocol.organisms,
-        inputs: model.protocol.inputs.map(function (k) { return { key: k, name: typeName(k) }; })
+        inputs: model.protocol.inputs.map(function (k) {
+          return { key: k, name: typeName(k), note: model.protocol.input_notes[k] || null };
+        }),
+        result: model.protocol.result
       },
       complete: model.complete,
       steps: model.steps.map(function (s) {
         return {
           number: s.number,
+          label: s.label,
           operation: { slug: s.operation.slug, title: s.operation.title },
           optional: s.optional,
           multiple: s.multiple,
@@ -269,7 +279,13 @@
     L.push("# " + p.title, "");
     if (p.summary) L.push(p.summary, "");
     if (p.organisms.length) L.push("**Organisms:** " + p.organisms.join(", ") + "  ");
-    if (p.inputs.length) L.push("**Starting inputs:** " + p.inputs.map(typeName).join(", ") + "  ");
+    if (p.inputs.length) {
+      L.push("**Starting inputs:** " + p.inputs.map(function (k) {
+        var n = p.input_notes[k];
+        return typeName(k) + (n ? " (" + n + ")" : "");
+      }).join(", ") + "  ");
+    }
+    if (p.result) L.push("**Result:** " + p.result + "  ");
     L.push("**Source:** <" + model.link + ">  ");
     L.push("**" + provenance(model) + "**", "");
     if (!model.complete) L.push("> **Incomplete path:** some steps have no method selected.", "");
@@ -278,8 +294,9 @@
 
     L.push("## Steps", "");
     model.steps.forEach(function (s) {
-      var head = "### " + s.number + ". " + s.operation.title + (s.optional ? " (optional)" : "");
+      var head = "### " + s.number + ". " + s.label + (s.optional ? " (optional)" : " (required)");
       L.push(head + " — " + (s.methods.length ? titles(s.methods) : statusLabel(s)), "");
+      if (s.title_override) L.push("_Operation: " + s.operation.title + "._", "");
       if (s.notes) L.push("**Protocol notes:** " + s.notes.trim(), "");
       if (s.methods.length > 1) {
         L.push("_Apply these methods in the order listed._", "");
@@ -293,6 +310,7 @@
 
     L.push("## Data produced", "");
     L.push(model.outputs.length ? model.outputs.map(function (t) { return "- " + typeName(t); }).join("\n") : "_Nothing yet._", "");
+    if (p.result) L.push("## Result", "", p.result, "");
     return L.join("\n").replace(/\n{3,}/g, "\n\n");
   }
 
@@ -350,7 +368,13 @@
     if (p.summary) h.push('<p class="pv-lede">' + esc(p.summary) + "</p>");
     h.push('<dl class="pv-meta">');
     if (p.organisms.length) h.push("<dt>Organisms</dt><dd>" + esc(p.organisms.join(", ")) + "</dd>");
-    if (p.inputs.length) h.push("<dt>Starting inputs</dt><dd>" + esc(p.inputs.map(typeName).join(", ")) + "</dd>");
+    if (p.inputs.length) {
+      h.push("<dt>Starting inputs</dt><dd>" + p.inputs.map(function (k) {
+        var n = p.input_notes[k];
+        return esc(typeName(k)) + (n ? ' <em class="pv-inote">(' + esc(n) + ")</em>" : "");
+      }).join("<br>") + "</dd>");
+    }
+    if (p.result) h.push("<dt>Result</dt><dd>" + esc(p.result) + "</dd>");
     h.push("<dt>Source</dt><dd class=\"pv-url\">" + esc(model.link) + "</dd>");
     h.push("<dt>Record</dt><dd>" + esc(provenance(model)) + "</dd>");
     h.push("</dl>");
@@ -360,7 +384,7 @@
 
     h.push('<h2 class="pv-section">Path overview</h2><ol class="pv-overview">');
     model.steps.forEach(function (s) {
-      h.push("<li><span>" + esc(s.operation.title) + (s.optional ? " <em>(optional)</em>" : "") + "</span><strong>" +
+      h.push("<li><span>" + esc(s.label) + (s.optional ? " <em>(optional)</em>" : "") + "</span><strong>" +
         esc(s.methods.length ? titles(s.methods) : statusLabel(s)) + "</strong></li>");
     });
     h.push("</ol>");
@@ -368,9 +392,10 @@
     h.push('<h2 class="pv-section">Steps</h2>');
     model.steps.forEach(function (s) {
       h.push('<section class="pv-step pv-' + s.status + '">');
-      h.push("<h3><span class=\"pv-num\">" + s.number + "</span> " + esc(s.operation.title) +
-        (s.optional ? ' <span class="pv-tag">Optional</span>' : "") + "</h3>");
+      h.push("<h3><span class=\"pv-num\">" + s.number + "</span> " + esc(s.label) +
+        ' <span class="pv-tag">' + (s.optional ? "Optional" : "Required") + "</span></h3>");
       if (s.operation.summary) h.push('<p class="pv-muted">' + esc(s.operation.summary) + "</p>");
+      if (s.title_override) h.push('<p class="pv-muted">Operation: ' + esc(s.operation.title) + "</p>");
       if (s.notes_html) h.push('<div class="pv-notes"><strong>Protocol notes.</strong> ' + s.notes_html + "</div>");
       if (s.methods.length > 1) {
         h.push('<p class="pv-muted"><em>Apply these methods in the order listed.</em></p>');
@@ -387,6 +412,7 @@
 
     h.push('<h2 class="pv-section">Data produced</h2><p>' +
       esc(model.outputs.length ? model.outputs.map(typeName).join(", ") : "Nothing yet.") + "</p>");
+    if (p.result) h.push('<h2 class="pv-section">Result</h2><p>' + esc(p.result) + "</p>");
     return h.join("\n");
   }
 
