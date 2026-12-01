@@ -7,6 +7,9 @@ summary: Choose the cases under investigation together with contextual samples t
 use_when:
   - You are investigating a defined set of cases, such as a suspected cluster or an exposure under review.
   - Contextual samples of the same species are available from other patients, places, or time periods.
+avoid_when:
+  - when: The analysis has to describe every specimen meeting stated criteria, such as counts by sample type or facility, rather than compare a cluster against background.
+    use: criteria-based-specimen-selection
 implementations:
   - name: Sample inclusion criteria recorded with the analysis
 ---

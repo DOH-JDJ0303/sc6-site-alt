@@ -1,6 +1,6 @@
 ---
 title: Pairwise distance calculation
-order: 9
+order: 13
 summary: Count the differences between every pair of samples.
 inputs: [Alignment (optionally recombination-filtered)]
 outputs: [Pairwise distance matrix]

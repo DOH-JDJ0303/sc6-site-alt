@@ -6,15 +6,20 @@ aliases: [antimicrobial resistance, AMR, antibiotic resistance, antifungal resis
 routes:
   - organisms: Bacteria
     protocols:
-      - planned: AMR gene detection and tracking
+      - protocol: outbreak-amr-gene-detection
         role: Identify which isolates carry resistance genes or mutations.
       - protocol: bacterial-phylogenomic-surveillance
         role: Determine whether the resistant isolates are closely related.
+      - protocol: plasmid-associated-outbreak
+        role: Use when the same determinant appears in isolates that are not closely related.
     note: >-
       If resistant isolates cluster closely, resistance is likely spreading with
-      a single strain. If the same resistance gene appears in unrelated isolates,
-      it may be spreading on a mobile element such as a plasmid, which needs
-      plasmid analysis beyond these protocols.
+      a single strain. If the same resistance gene appears in unrelated
+      isolates, or in more than one species or sequence type, it may be
+      spreading on a mobile element: run the plasmid protocol to resolve and
+      compare the plasmids themselves. Independent acquisition under drug
+      pressure produces the same gene list and is distinguished by the plasmids
+      being unrelated.
   - organisms: Fungi
     protocols:
       - planned: Antifungal resistance mutation detection

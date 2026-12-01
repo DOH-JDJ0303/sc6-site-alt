@@ -97,6 +97,7 @@
         inputs: data.inputs || [],
         input_notes: data.input_notes || {},
         result: data.result || null,
+        submitter: data.submitter || null,
         intro_html: data.intro_html || ""
       },
       generated: new Date(),
@@ -106,6 +107,15 @@
       steps: steps,
       outputs: outputs
     };
+  }
+
+  // "Name, Org (@github)" — the contributor credit as plain text.
+  function credit(s) {
+    if (!s || !s.name) return null;
+    var out = s.name;
+    if (s.org) out += ", " + s.org;
+    if (s.github) out += " (@" + s.github + ")";
+    return out;
   }
 
   function provenance(model) {
@@ -124,7 +134,7 @@
   function toJSON(model) {
     return JSON.stringify({
       format: "protocol-path-export",
-      version: 3,
+      version: 4,
       generated: model.generated.toISOString(),
       source: {
         link: model.link,
@@ -140,7 +150,8 @@
         inputs: model.protocol.inputs.map(function (k) {
           return { key: k, name: typeName(k), note: model.protocol.input_notes[k] || null };
         }),
-        result: model.protocol.result
+        result: model.protocol.result,
+        submitter: model.protocol.submitter
       },
       complete: model.complete,
       steps: model.steps.map(function (s) {
@@ -286,6 +297,7 @@
       }).join(", ") + "  ");
     }
     if (p.result) L.push("**Result:** " + p.result + "  ");
+    if (credit(p.submitter)) L.push("**Contributed by:** " + credit(p.submitter) + "  ");
     L.push("**Source:** <" + model.link + ">  ");
     L.push("**" + provenance(model) + "**", "");
     if (!model.complete) L.push("> **Incomplete path:** some steps have no method selected.", "");
@@ -311,6 +323,7 @@
     L.push("## Data produced", "");
     L.push(model.outputs.length ? model.outputs.map(function (t) { return "- " + typeName(t); }).join("\n") : "_Nothing yet._", "");
     if (p.result) L.push("## Result", "", p.result, "");
+    if (credit(p.submitter)) L.push("_Protocol contributed by " + credit(p.submitter) + "._", "");
     return L.join("\n").replace(/\n{3,}/g, "\n\n");
   }
 
@@ -375,6 +388,7 @@
       }).join("<br>") + "</dd>");
     }
     if (p.result) h.push("<dt>Result</dt><dd>" + esc(p.result) + "</dd>");
+    if (credit(p.submitter)) h.push("<dt>Contributed by</dt><dd>" + esc(credit(p.submitter)) + "</dd>");
     h.push("<dt>Source</dt><dd class=\"pv-url\">" + esc(model.link) + "</dd>");
     h.push("<dt>Record</dt><dd>" + esc(provenance(model)) + "</dd>");
     h.push("</dl>");

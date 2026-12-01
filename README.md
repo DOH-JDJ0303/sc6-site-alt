@@ -144,6 +144,11 @@ inputs: [raw-reads, reference-genome]               # data available before step
 input_notes:                                        # optional, keyed by input
   reference-genome: Only if a reference-based method is used.
 result: What the reader ends up with.               # optional, shown after the steps
+submitter:                                          # optional credit, shown on the page and in exports
+  name: Jane Doe
+  org: State Public Health Laboratory   # optional
+  email: jane.doe@example.gov           # optional, links the name
+  github: janedoe                       # optional
 steps:
   - operation: read-preprocessing
     methods: [quality-and-adapter-trimming, amplicon-primer-trimming]
@@ -172,7 +177,9 @@ every step states which it is.
 
 `input_notes` annotates a starting input on the protocol page and in exports, for
 conditions such as an input needed only on one branch. `result` states what the
-protocol produces and is shown after the path summary.
+protocol produces and is shown after the path summary. `submitter` credits whoever
+contributed the protocol; it is shown below the export panel and carried into
+exports.
 
 A step with `optional: true` is marked "Optional" everywhere it appears and gets a
 "Skip this step" choice on the protocol page. A skipped step produces nothing, so
@@ -231,10 +238,11 @@ Below the path summary on each protocol page, readers can export their selection
   and the chosen method's full description, implementations, inputs and outputs.
 - **Download Markdown**: the same content as an editable `.md` file.
 - **Download JSON**: a machine-readable record (`format: protocol-path-export`,
-  `version: 3`) with each step's status (`chosen`, `skipped`, `undecided`, `blocked`)
+  `version: 4`) with each step's status (`chosen`, `skipped`, `undecided`, `blocked`)
   and a `methods` list per step, in application order, with full method details.
-  Version 3 adds each step's `label` (its `title` override, or the operation's
-  title), a `note` on each starting input, and the protocol's `result`.
+  Version 3 added each step's `label` (its `title` override, or the operation's
+  title), a `note` on each starting input, and the protocol's `result`; version 4
+  adds the protocol's `submitter`.
 - **Copy link**: the shareable `?path=` URL.
 
 Every export records when it was generated, the link to the configured path, and

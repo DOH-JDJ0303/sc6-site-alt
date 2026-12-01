@@ -1,0 +1,33 @@
+---
+title: Read quality assessment
+operation: quality-assessment
+requires:
+  - [raw-reads, clean-reads]   # any one: assess before or after trimming, or both
+produces: [qc-report]
+summary: Check that each sample has enough high-quality sequence to cover the genome before it is used.
+use_when:
+  - Always, as the first check on any new sequencing run.
+  - You need to state which samples were excluded from an analysis and why.
+avoid_when:
+  - when: The concern is whether the reads come from the expected organism rather than their quality.
+    use: contamination-screening
+combine_with:
+  - use: contamination-screening
+    why: Run both on the same reads. Good quality metrics say nothing about whether the reads are from the right organism.
+  - use: assembly-quality-assessment
+    why: Add it after assembly, since reads that pass quality checks can still assemble poorly.
+implementations:
+  - name: FastQC
+    url: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+  - name: fastp (report mode)
+    url: https://github.com/OpenGene/fastp
+  - name: MultiQC (aggregating reports across samples)
+    url: https://multiqc.info/
+---
+Read counts, base quality distributions, read length, duplication, and adapter content are summarized per sample, and the summaries are compared across the run so an outlier is visible against its peers.
+
+What matters is depth over the genome, not read count alone. Estimate it from the total bases passing quality divided by the expected genome size for the species, and judge evenness too: a sample can reach adequate average depth while leaving regions uncovered, which later shows up as missing positions dropped from a core alignment.
+
+Record the decision for every sample, not just the metrics. A sample that failed, was re-sequenced, or was carried forward with a caveat each needs to be identifiable later.
+
+> **Placeholder.** Minimum depth, quality, and evenness thresholds, and the rules for repeating or excluding a sample, are still to be defined locally.

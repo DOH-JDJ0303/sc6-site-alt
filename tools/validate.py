@@ -10,6 +10,7 @@
 - combine_with partners exist, share the method's operation, and that operation
   allows several methods per step (selection: multiple).
 - Data types resolve, and every protocol has at least one complete path.
+- A protocol's optional `submitter` has a name and only known fields.
 - Step `title`/`summary` overrides and `input_notes` are strings, and every
   `input_notes` key is one of the protocol's own inputs.
 - Every question has at least one route, each route names its pathogen group
@@ -122,6 +123,18 @@ for slug, p in protocols.items():
                 errors.append(f"protocol '{slug}' input_notes['{k}']: needs note text")
     if "result" in p and not (isinstance(p["result"], str) and p["result"].strip()):
         errors.append(f"protocol '{slug}': 'result' must be text")
+    # An optional credit for the protocol's contributor.
+    if "submitter" in p:
+        s = p["submitter"]
+        if not isinstance(s, dict):
+            errors.append(f"protocol '{slug}': submitter must be a mapping with a 'name'")
+        else:
+            if not (isinstance(s.get("name"), str) and s["name"].strip()):
+                errors.append(f"protocol '{slug}' submitter: needs a 'name'")
+            unknown = set(s) - {"name", "org", "email", "github"}
+            if unknown:
+                errors.append(f"protocol '{slug}' submitter: unknown field(s) "
+                              f"{', '.join(sorted(unknown))}; allowed are name, org, email, github")
 
 # Each protocol needs at least one path where every step has a usable method.
 def satisfied(reqs, available):

@@ -1,6 +1,6 @@
 ---
 title: Recombination filtering
-order: 7
+order: 10
 summary: Identify and remove variation introduced by recombination so the remaining signal reflects vertical descent.
 inputs: [Whole-genome alignment]
 outputs: [Recombination-filtered alignment, Recombinant region coordinates]

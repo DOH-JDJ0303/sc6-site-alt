@@ -1,0 +1,96 @@
+---
+title: AMR gene detection in an outbreak
+summary: Identify which antimicrobial resistance genes and known resistance mutations the outbreak isolates carry, using a validated workflow and curated database, and summarize them against susceptibility results where available.
+organisms: [Bacteria]
+inputs: [raw-reads, specimen-roster, epi-data, candidate-references, amr-database, phenotypic-ast]
+input_notes:
+  specimen-roster: The isolates meeting the outbreak inclusion criteria, with stable isolate and specimen identifiers.
+  candidate-references: Only if a reference-based method is used.
+  amr-database: The curated resistance database used by the validated workflow, with its version.
+  phenotypic-ast: Optional. Phenotypic susceptibility results for the same isolates.
+result: An isolate-level results table and an outbreak summary showing which resistance determinants were detected, how many evaluable isolates carried each, and any available susceptibility results. Gene detections are kept separate from mutation findings, and isolates that could not be evaluated are distinguished from those with no determinant detected.
+submitter:
+  name: Andrew Lang
+  github: AndrewLangVT
+steps:
+  - operation: sample-selection
+    title: Select outbreak isolates
+    summary: Apply the inclusion criteria and link each isolate to its reads and metadata.
+    methods: [criteria-based-specimen-selection]
+    notes: >-
+      Reconcile repeat sequencing of the same isolate before analysis, so one
+      isolate contributes one result to the counts.
+  - operation: quality-assessment
+    title: Assess read quality
+    summary: Review read quality and flag the isolates that fail.
+    methods: [read-quality-assessment, contamination-screening]
+    notes: >-
+      Isolates that fail here become the "could not be evaluated" category in
+      the final summary, so record them rather than dropping them silently.
+  - operation: read-preprocessing
+    title: Preprocess reads
+    summary: Trim adapters and low-quality bases.
+    methods: [quality-and-adapter-trimming]
+  - operation: species-identification
+    title: Confirm the species
+    summary: Verify the species before choosing a reference or a database.
+    methods: [read-based-taxonomic-classification]
+    notes: >-
+      The species determines which database and which mutation catalogue apply,
+      so review mixed or unresolved isolates before interpreting
+      species-specific findings.
+  - operation: reference-selection
+    title: Choose a reference
+    summary: Select a reference genome for the confirmed species, if using a reference-based method.
+    methods: [lineage-matched-reference-selection, distance-based-reference-screening]
+    optional: true
+    notes: Skip for a de novo assembly approach. Record the reference used either way.
+  - operation: genome-assembly-and-variant-calling
+    title: Assemble or call variants
+    summary: Produce the sequence representation the AMR workflow requires.
+    methods: [de-novo-assembly, hybrid-genome-assembly, reference-based-snp-calling]
+    notes: >-
+      Most gene detection workflows take assemblies. Choose a reference-based
+      route only if the workflow calls for variant data, or if mutation-based
+      analysis is the main aim. Hybrid assembly additionally shows whether a
+      gene sits on a plasmid or the chromosome.
+  - operation: quality-assessment
+    title: Assess the assembly
+    summary: Review assembly quality before carrying it into gene detection.
+    methods: [assembly-quality-assessment]
+    optional: true
+    notes: >-
+      Contiguity matters here: a gene split across contigs can be reported as a
+      partial hit or missed entirely, so poor assemblies produce false
+      absences rather than obvious failures.
+  - operation: amr-gene-detection
+    title: Identify resistance determinants
+    summary: Analyze each evaluable isolate with the validated workflow and database.
+    methods: [acquired-amr-gene-detection, point-mutation-resistance-detection]
+    notes: >-
+      Run acquired gene detection for every species. Add mutation detection when
+      the analysis also evaluates known resistance-associated mutations, and
+      review whether the relevant positions could be evaluated at all. Keep the
+      two sets of findings separate throughout.
+  - operation: interpretation
+    title: Compare with susceptibility testing
+    summary: Link matched phenotypic results and flag disagreements.
+    methods: [genotype-phenotype-comparison]
+    optional: true
+    notes: >-
+      Link by isolate identifier. Disagreements in either direction go to
+      laboratory review rather than being resolved in favor of one result.
+  - operation: interpretation
+    title: Summarize and interpret outbreak findings
+    summary: Count isolates carrying each determinant and summarize by time or place.
+    methods: [amr-outbreak-summary]
+---
+This protocol identifies the resistance determinants present in a defined set of outbreak isolates. It is a gene-targeted analysis, not a relatedness analysis: it says what the isolates carry, not whether they are related to one another. That second question is answered by the bacterial phylogenomic surveillance protocol, and the two are usually run together, because a shared resistance gene means something different in closely related isolates than in unrelated ones.
+
+Resistance is carried in two ways that are found differently. Acquired genes are detected by searching the sequence against a curated database. Resistance conferred by mutations in chromosomal genes is detected by checking specific catalogued positions, where a position with no coverage supports no conclusion at all. The protocol keeps those findings separate from start to finish, because they have different evidence bases and different failure modes.
+
+Throughout, three outcomes are kept distinct for every isolate and every determinant: detected, looked for and not detected, and could not be evaluated. Collapsing the last two is the most common way this analysis misleads, since fragmented assemblies and failed isolates then appear as negative results.
+
+### Sequencing and analysis record
+
+Record, alongside the results: the sequencing assay, the read and assembly quality review, the assembly approach, the reference if one was used, and the versions of the analysis workflow and the resistance database. Document variant calling if it was performed. Databases and workflows are revised frequently, so a re-analysis of the same isolates months later can report different determinants, and the versions are what make the earlier result interpretable.

@@ -1,0 +1,149 @@
+---
+title: Plasmid-associated outbreak investigation
+summary: Determine whether a plasmid or other mobile element is spreading between bacterial isolates, by resolving plasmid sequences, comparing them across genomes, and reading the result against bacterial relatedness and epidemiological data.
+organisms: [Bacteria]
+inputs: [raw-reads, long-reads, contextual-samples, epi-data, plasmid-references, phenotypic-ast]
+input_notes:
+  long-reads: Strongly recommended. Short reads alone rarely resolve a plasmid as a complete sequence, which limits every later step.
+  contextual-samples: Isolates from outside the investigation, needed to judge whether a plasmid is unusual locally or common in the population.
+  plasmid-references: A curated plasmid database, or reference sequences for the elements of concern.
+  phenotypic-ast: Optional. Susceptibility or other characterization data, used when interpreting which isolates carry the element.
+result: A summary of which typed plasmids are present in which genomes, quantitative and visual comparisons of the plasmid sequences themselves, and an assessment of whether the plasmid is spreading with one strain or moving between strains.
+submitter:
+  name: Daniel Evans
+  org: Minnesota Department of Health
+  email: dan.r.evans@state.mn.us
+steps:
+  - operation: sample-selection
+    title: Sample selection
+    summary: Select the isolates under investigation together with contextual isolates.
+    methods: [epidemiologically-informed-sample-selection]
+    notes: >-
+      Include isolates of other species and sequence types from the same setting
+      and period. Horizontal transfer is identified by finding the same plasmid
+      in unrelated hosts, so a collection restricted to one species or one
+      sequence type cannot show it.
+  - operation: quality-assessment
+    title: Read quality assessment
+    summary: Confirm each read set covers the genome and contains one organism.
+    methods: [read-quality-assessment, contamination-screening]
+    notes: >-
+      Assess both short and long reads. Contamination matters more than usual
+      here: reads from a second organism can be assembled into contigs that are
+      then assigned as plasmids.
+  - operation: read-preprocessing
+    title: Read preprocessing
+    summary: Trim adapters and low-quality bases.
+    methods: [quality-and-adapter-trimming]
+  - operation: genome-assembly-and-variant-calling
+    title: Bacterial genome assembly
+    summary: Assemble each genome, resolving plasmids where possible.
+    methods: [hybrid-genome-assembly, de-novo-assembly]
+    notes: >-
+      Hybrid assembly from short and long reads is the ideal, because it
+      recovers plasmids as complete circular contigs. Short-read-only or
+      long-read-only assembly is acceptable, but plasmids will be fragmented or
+      less accurate, and every plasmid call that follows inherits that
+      limitation.
+  - operation: quality-assessment
+    title: Assembly quality assessment
+    summary: Check assembly length and contiguity against the species.
+    methods: [assembly-quality-assessment]
+    notes: >-
+      Contiguity decides whether plasmid contigs can be assigned confidently, so
+      record it per isolate and carry it into the interpretation of absent
+      plasmid calls.
+  - operation: genome-typing
+    title: Strain typing
+    summary: Assign sequence types to the assembled genomes.
+    methods: [mlst-typing, cgmlst-typing]
+    notes: >-
+      The sequence type is what makes horizontal transfer visible later: the
+      same plasmid in isolates of different sequence types is the pattern that
+      distinguishes transfer from clonal spread.
+  - operation: genome-annotation
+    title: Genome annotation
+    summary: Annotate the assembled genomes. Required for a core gene alignment.
+    methods: [structural-and-functional-annotation]
+    optional: true
+    notes: Skip this step if you intend to align genomes without a pangenome step.
+  - operation: genome-alignment
+    title: Bacterial genome alignment
+    summary: Align the genomes of isolates sharing a type.
+    methods: [core-gene-alignment, multiple-sequence-alignment]
+    notes: >-
+      Either approach works. A core gene alignment also yields gene presence and
+      absence, which is useful later for comparing plasmid gene content. A
+      reference-based alignment of reads, as used in the bacterial phylogenomic
+      surveillance protocol, is an equally valid route to this alignment when
+      SNP resolution between close isolates matters more.
+  - operation: recombination-filtering
+    title: Recombination filtering
+    summary: Mask recombinant regions before building the bacterial tree.
+    methods: [iterative-recombination-detection]
+    optional: true
+  - operation: phylogenetic-inference
+    title: Bacterial phylogeny
+    summary: Build a tree of the bacterial genomes.
+    methods: [maximum-likelihood-phylogeny]
+  - operation: pairwise-distance-calculation
+    title: Bacterial genome distances
+    summary: Quantify relatedness between genomes of the same type.
+    methods: [snp-distance-matrix]
+  - operation: plasmid-typing
+    title: Plasmid detection and typing
+    summary: Identify plasmid contigs and call which plasmid types each genome carries.
+    methods: [alignment-based-plasmid-typing]
+    notes: >-
+      Use the tabular output to call each typed plasmid present or absent per
+      genome. Treat absence in a fragmented assembly as unresolved rather than
+      negative.
+  - operation: genome-annotation
+    title: Plasmid annotation
+    summary: Annotate the extracted plasmid sequences.
+    methods: [structural-and-functional-annotation]
+    notes: >-
+      Annotate the plasmids with the same tool and version used for the genomes,
+      so gene names are comparable between the two.
+  - operation: genome-alignment
+    title: Plasmid alignment
+    summary: Align plasmid sequences within each type or group.
+    methods: [multiple-sequence-alignment, core-gene-alignment]
+    optional: true
+    notes: >-
+      Align one group of same-type plasmids at a time; plasmids of different
+      types are not homologous end to end. A core gene approach also reports
+      plasmid gene presence and absence, which is often where related plasmids
+      differ. Skip this step when plasmids are compared only by pairwise
+      identity and coverage.
+  - operation: pairwise-distance-calculation
+    title: Plasmid similarity
+    summary: Quantify how similar the plasmids of one type are between genomes.
+    selection: multiple
+    methods: [snp-distance-matrix, pairwise-nucleotide-identity]
+    notes: >-
+      SNP distances from a plasmid alignment measure substitution; pairwise
+      identity and coverage also capture the gain, loss, and rearrangement that
+      plasmids undergo. Reporting both avoids calling two plasmids nearly
+      identical when they match closely over only part of their length.
+  - operation: visualization
+    title: Plasmid comparison and distribution
+    summary: Draw the plasmid comparisons and the distribution of plasmids across genomes.
+    methods: [plasmid-alignment-visualization, plasmid-network-diagram, tree-trait-annotation, tanglegram-comparison]
+    notes: >-
+      A useful order is: annotate the bacterial tree with plasmid presence to see
+      gain and loss within lineages, build the similarity network to find
+      connections that cross sequence types, and draw the alignments of the
+      groups those two views single out. Filter the network to edges between
+      different sequence types to find the candidate endpoints of transfer. The
+      tanglegram is optional and needs a plasmid tree with real support.
+  - operation: interpretation
+    title: Cross-reference with epidemiological data
+    summary: Judge transfer against bacterial relatedness and the epi data.
+    methods: [plasmid-transfer-assessment]
+---
+Plasmids and other mobile genetic elements move between bacterial lineages, so an outbreak can be driven by an element rather than by a strain. A plasmid-associated outbreak looks unremarkable in a conventional phylogeny: the isolates are not closely related, and nothing links them until the plasmids they carry are compared directly.
+
+The protocol therefore runs two analyses over the same isolates and reads them together. One establishes how the bacterial genomes are related, which is what distinguishes a plasmid travelling with its host from a plasmid moving between hosts. The other resolves, types, and compares the plasmid sequences themselves. Plasmids differ from chromosomes in ways that shape every step: they are repetitive and hard to assemble from short reads, they gain and lose sequence readily, and their modularity means that two plasmids of the same type are not necessarily the same plasmid.
+
+Two limitations are worth stating before starting. Without long reads, plasmids are rarely resolved as complete sequences, and plasmid calls rest on fragmented evidence. And the end point of the analysis is a set of candidate transfer events worth investigating epidemiologically: closely related plasmids in unrelated hosts are consistent with transfer between them, and equally with both hosts acquiring the plasmid from an unsampled common source.

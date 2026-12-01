@@ -58,3 +58,69 @@ case-linkage-assessment:
 dated-tree:
   name: Time-scaled tree
   description: Tree with branch lengths in time and dated nodes.
+long-reads:
+  name: Long reads
+  description: Long sequencing reads from Oxford Nanopore or PacBio (FASTQ).
+qc-report:
+  name: Quality assessment results
+  description: Read, contamination, or assembly quality metrics per sample, with the pass and fail decisions made from them.
+specimen-roster:
+  name: Specimen roster
+  description: One row per specimen with collection date, sample type, and collection facility, and the submitting facility where recorded.
+species-calls:
+  name: Species assignments
+  description: The species assigned to each sample, with the evidence and any mixed or unresolved result.
+typing-scheme:
+  name: Typing scheme
+  description: A recognized scheme or database for assigning types, clades, lineages, or subtypes (MLST, cgMLST, or a clade dataset).
+typing-calls:
+  name: Typing assignments
+  description: Sequence type, cgMLST profile, clade, lineage, or subtype per sample, with the scheme used and whether a call could be made.
+annotations:
+  name: Genome annotations
+  description: Predicted genes and their coordinates per sequence (GFF or GenBank).
+gene-presence-absence:
+  name: Gene presence and absence
+  description: A matrix of which genes each sequence carries, from a pangenome analysis.
+plasmid-references:
+  name: Plasmid references
+  description: Reference sequences for plasmids or other mobile genetic elements of concern (FASTA).
+plasmid-sequences:
+  name: Plasmid sequences
+  description: Contigs assigned to plasmids or other mobile elements, extracted per genome (FASTA).
+plasmid-typing-calls:
+  name: Plasmid typing calls
+  description: Which typed plasmids are present or absent in each genome, with the scheme or database used.
+identity-matrix:
+  name: Pairwise identity and coverage
+  description: Nucleotide identity and shared sequence coverage between every pair of sequences.
+amr-database:
+  name: AMR reference database
+  description: The curated resistance gene and mutation database used by the AMR workflow, with its version.
+amr-gene-calls:
+  name: AMR gene calls
+  description: Acquired resistance genes detected per isolate, with coverage, identity, and reportability.
+amr-mutation-calls:
+  name: Resistance mutation calls
+  description: Known resistance-associated mutations per isolate, with whether each position could be evaluated.
+phenotypic-ast:
+  name: Susceptibility results
+  description: Phenotypic antimicrobial susceptibility results per isolate.
+sequence-comparison-figure:
+  name: Sequence comparison figure
+  description: A visual alignment showing nucleotide similarity and gene content differences between sequences.
+plasmid-network:
+  name: Plasmid similarity network
+  description: A network of genomes or plasmids joined by sequence similarity, annotated with genomic or epidemiological attributes.
+annotated-tree:
+  name: Annotated tree
+  description: A tree displayed alongside per-sample traits, such as plasmid presence or typing calls.
+summary-table:
+  name: Summary table
+  description: Counts of specimens by group, with the denominators each count was taken from.
+amr-assessment:
+  name: AMR assessment
+  description: A written interpretation of which resistance determinants were found, read against susceptibility results where available.
+plasmid-transfer-assessment:
+  name: Plasmid transfer assessment
+  description: A written conclusion on whether a plasmid is spreading with one strain or moving between strains, with the reasoning behind it.

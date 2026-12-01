@@ -11,6 +11,23 @@ steps:
     title: Sample selection
     summary: Select the samples to include in the analysis.
     methods: [epidemiologically-informed-sample-selection]
+  - operation: quality-assessment
+    title: Read quality assessment
+    summary: Confirm each isolate has enough high-quality sequence from one organism.
+    methods: [read-quality-assessment, contamination-screening]
+    notes: >-
+      Flag failed, mixed, or contaminated isolates before they reach variant
+      calling. A contaminated read set inflates distances and can place an
+      isolate outside a cluster it belongs to.
+  - operation: species-identification
+    title: Species confirmation
+    summary: Confirm the species before choosing a reference.
+    methods: [read-based-taxonomic-classification]
+    optional: true
+    notes: >-
+      Recommended whenever the species was assigned presumptively in the
+      laboratory, since the reference, the mask, and the distance expected
+      between linked cases all follow from it.
   - operation: reference-selection
     title: Reference selection
     summary: Select a reference genome. Required by reference-based SNP calling.
@@ -63,4 +80,16 @@ steps:
 ---
 This protocol compares whole genomes to measure relatedness between isolates. It is distinct from gene-targeted surveillance, such as detecting and tracking antimicrobial resistance genes. Bacteria recombine frequently, so the core SNP alignment is filtered for recombination before the final tree is built.
 
+Both results depend on how much of each genome could be compared, so the core alignment size is reported with them.
+
 The analysis produces two results that are read together: a phylogeny showing which isolates group, and a matrix of pairwise SNP distances showing how close the members of a group are. Neither establishes transmission on its own, so the final step combines them with the epidemiological data.
+
+### Sequencing and analysis record
+
+Record, alongside the results: the sequencing assay, the quality review and which
+isolates failed it, the reference or assembly approach, the alignment and
+filtering choices, and the tree and distance methods with their versions.
+Document any species-specific criteria used to interpret groups. Distances from
+two pipelines, or from one pipeline with a different reference, are not
+interchangeable, so these details are what make a result comparable with the
+next investigation.

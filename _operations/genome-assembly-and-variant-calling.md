@@ -1,6 +1,6 @@
 ---
 title: Genome assembly and variant calling
-order: 5
+order: 7
 summary: Reconstruct each sample's genome, or the differences between samples, from its sequencing reads.
 inputs: [Clean reads, Reference genome (method-dependent)]
 outputs: [Per-sample genomes, or an alignment of variable sites across samples]

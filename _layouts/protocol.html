@@ -164,6 +164,15 @@ layout: default
       <p class="export-feedback" role="status"></p>
     </div>
   </section>
+
+  {% if page.submitter %}
+  <p class="submitter">Protocol contributed by
+    {%- if page.submitter.email %} <a href="mailto:{{ page.submitter.email }}">{{ page.submitter.name }}</a>
+    {%- else %} {{ page.submitter.name }}{% endif %}
+    {%- if page.submitter.org %}, {{ page.submitter.org }}{% endif %}
+    {%- if page.submitter.github %} (<a href="https://github.com/{{ page.submitter.github }}" rel="noopener">@{{ page.submitter.github }}</a>){% endif %}.
+  </p>
+  {% endif %}
 </article>
 
 {% comment %}
@@ -181,6 +190,7 @@ layout: default
   "inputs": {{ page.inputs | jsonify }},
   "input_notes": {{ page.input_notes | jsonify }},
   "result": {{ page.result | jsonify }},
+  "submitter": {{ page.submitter | jsonify }},
   "intro_html": {{ content | strip | jsonify }},
   "site": {
     "title": {{ site.title | jsonify }},

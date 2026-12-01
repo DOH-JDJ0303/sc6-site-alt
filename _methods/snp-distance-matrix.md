@@ -8,6 +8,9 @@ summary: Count pairwise SNP differences across every pair of samples in the alig
 use_when:
   - You need a number for how different two samples are, for a cluster definition or a report.
   - You are comparing results against a published or locally established SNP threshold.
+avoid_when:
+  - when: The sequences cannot be aligned end to end, or gain and loss of sequence matters as much as substitutions, as between plasmids.
+    use: pairwise-nucleotide-identity
 implementations:
   - name: snp-dists
     url: https://github.com/tseemann/snp-dists

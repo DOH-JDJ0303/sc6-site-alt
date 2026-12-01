@@ -426,3 +426,7 @@ h1 { font-weight: 700; font-size: clamp(1.7rem, 3.5vw, 2.2rem); margin: 0.15em 0
   .path-list li { grid-template-columns: 1.6rem 1fr; gap: 0.1rem 0.5rem; }
   .path-method { grid-column: 2; }
 }
+
+/* Protocol contributor credit, below the export panel. */
+.submitter { margin: 1.5rem 0 0; font-size: 0.85rem; color: var(--pg-teal-dark); }
+.submitter a { color: inherit; text-decoration: underline; }

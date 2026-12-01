@@ -1,6 +1,6 @@
 ---
 title: Site masking
-order: 3
+order: 6
 selection: multiple   # each method masks a different kind of region; masks are combined
 summary: Exclude genomic regions whose variation would mislead downstream comparison.
 inputs: [Reference genome]

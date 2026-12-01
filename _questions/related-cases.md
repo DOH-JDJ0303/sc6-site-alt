@@ -23,6 +23,13 @@ routes:
     note: >-
       Use SNP distances and the phylogeny together. Thresholds for linked cases
       vary widely between fungal species, so use published values for your
-      species where they exist.
+      species where they exist. The protocol's final step reads them together
+      with the contextual isolates and the epi data.
 ---
 Genomic relatedness can support or argue against a link between cases, but it cannot prove direct transmission on its own. Combine it with epidemiological information such as dates, locations, and contacts.
+
+Each protocol starts by selecting contextual samples, because closeness is only
+meaningful relative to something: without background isolates of the same
+organism, there is no way to tell whether the cases of interest are closer to
+each other than to the wider population. Report uncertainty where sampling is
+sparse or little sequence is comparable, and state the grouping criteria used.

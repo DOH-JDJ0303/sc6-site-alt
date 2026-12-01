@@ -1,6 +1,6 @@
 ---
 title: Phylogenetic inference
-order: 8
+order: 12
 selection: multiple   # some methods build on others, e.g. time-scaling an ML tree
 summary: Reconstruct the evolutionary relationships among samples from an alignment.
 inputs: [Whole-genome alignment (optionally masked or filtered), Collection dates (method-dependent)]
