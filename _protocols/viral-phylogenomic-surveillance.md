@@ -42,6 +42,15 @@ steps:
       Useful alongside the tree for closely related samples. During fast spread
       identical genomes are common, so a small distance does not distinguish
       linked from unlinked cases on its own.
+  - operation: visualization
+    title: Visualization
+    summary: Show the tree alongside the sample metadata.
+    methods: [tree-trait-annotation]
+    optional: true
+    notes: >-
+      Annotate the tree with collection date and location. For segmented
+      genomes, annotate each segment tree, since a sample's position can differ
+      between them.
   - operation: interpretation
     title: Interpretation
     summary: Assess relatedness against the contextual genomes and the epi data.

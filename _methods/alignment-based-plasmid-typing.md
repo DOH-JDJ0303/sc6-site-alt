@@ -1,9 +1,7 @@
 ---
 title: Alignment-based plasmid typing
 operation: plasmid-typing
-requires:
-  - genome-assemblies
-  - [plasmid-references, amr-database]   # a curated plasmid database, or your own reference set
+requires: [genome-assemblies, plasmid-references]
 produces: [plasmid-sequences, plasmid-typing-calls]
 summary: Compare each assembly against a database of known plasmids to identify plasmid contigs and call which plasmid types are present.
 use_when:

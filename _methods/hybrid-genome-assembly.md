@@ -1,7 +1,9 @@
 ---
 title: Hybrid genome assembly
 operation: genome-assembly-and-variant-calling
-requires: [clean-reads, long-reads]
+requires:
+  - clean-reads
+  - [clean-long-reads, long-reads]   # any one: filtered long reads preferred
 produces: [genome-assemblies]
 summary: Combine short and long reads to assemble each genome into few, often circular, contigs.
 use_when:
@@ -27,4 +29,4 @@ Long reads span the repeats that fragment short-read assemblies, and short reads
 
 That contiguity is what plasmid work depends on. In a fragmented short-read assembly, plasmid and chromosomal contigs are interleaved and a plasmid's structure cannot be reconstructed, so presence calls are inferred from fragments rather than observed. A closed circular contig, by contrast, is direct evidence of the molecule and its gene content.
 
-Assess long reads before assembling, since length and accuracy vary far more between runs than for short reads, and filter the shortest and lowest-quality reads. Long-read-only assembly is an acceptable fallback when short reads are unavailable, at the cost of base-level accuracy that matters for SNP-level comparison.
+Assess and filter long reads before assembling: length and accuracy vary far more between runs than for short reads, and a few poor reads fragment the result. Long-read-only assembly is an acceptable fallback when short reads are unavailable, at the cost of base-level accuracy that matters for SNP-level comparison.

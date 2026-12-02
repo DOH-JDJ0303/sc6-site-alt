@@ -4,6 +4,9 @@ operation: read-preprocessing
 requires: [raw-reads]
 produces: [clean-reads]
 summary: Trim adapter sequence and low-quality bases from reads.
+avoid_when:
+  - when: The reads are long reads from Nanopore or PacBio, which are filtered by length and accuracy rather than trimmed.
+    use: long-read-filtering
 use_when:
   - Reads may contain adapter sequence, which is true of almost all Illumina libraries.
   - Base quality drops toward read ends or varies between runs.

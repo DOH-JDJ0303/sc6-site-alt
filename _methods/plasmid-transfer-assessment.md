@@ -6,7 +6,7 @@ requires:
   - [identity-matrix, snp-distances]   # any one measure of plasmid similarity
   - typing-calls
   - epi-data
-produces: [plasmid-transfer-assessment]
+produces: [transfer-assessment]
 summary: Judge whether a plasmid is spreading with one bacterial strain or moving between strains, and identify the links worth investigating.
 use_when:
   - Closely related plasmids have been found in more than one isolate and you need to say what that means.

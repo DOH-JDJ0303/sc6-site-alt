@@ -2,7 +2,7 @@
 title: Contamination screening
 operation: quality-assessment
 requires:
-  - [raw-reads, clean-reads]   # any one
+  - [raw-reads, clean-reads, long-reads, clean-long-reads]   # any one: short or long reads
 produces: [qc-report]
 summary: Check each read set for sequence from other organisms before it is treated as a single genome.
 use_when:

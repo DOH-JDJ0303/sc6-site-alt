@@ -2,12 +2,13 @@
 title: Plasmid-associated outbreak investigation
 summary: Determine whether a plasmid or other mobile element is spreading between bacterial isolates, by resolving plasmid sequences, comparing them across genomes, and reading the result against bacterial relatedness and epidemiological data.
 organisms: [Bacteria]
-inputs: [raw-reads, long-reads, contextual-samples, epi-data, plasmid-references, phenotypic-ast]
+inputs: [raw-reads, long-reads, contextual-samples, epi-data, plasmid-references, amr-database, phenotypic-ast]
 input_notes:
   long-reads: Strongly recommended. Short reads alone rarely resolve a plasmid as a complete sequence, which limits every later step.
   contextual-samples: Isolates from outside the investigation, needed to judge whether a plasmid is unusual locally or common in the population.
   plasmid-references: A curated plasmid database, or reference sequences for the elements of concern.
-  phenotypic-ast: Optional. Susceptibility or other characterization data, used when interpreting which isolates carry the element.
+  amr-database: Only for the optional resistance determinant step, when the element of concern carries resistance genes.
+  phenotypic-ast: Optional. Susceptibility results for the same isolates, compared against the determinants detected.
 result: A summary of which typed plasmids are present in which genomes, quantitative and visual comparisons of the plasmid sequences themselves, and an assessment of whether the plasmid is spreading with one strain or moving between strains.
 submitter:
   name: Daniel Evans
@@ -34,7 +35,11 @@ steps:
   - operation: read-preprocessing
     title: Read preprocessing
     summary: Trim adapters and low-quality bases.
-    methods: [quality-and-adapter-trimming]
+    methods: [quality-and-adapter-trimming, long-read-filtering]
+    notes: >-
+      Trim the short reads and filter the long reads. Length is what resolves
+      the repeats that fragment plasmid assemblies, so prefer keeping long reads
+      over keeping many.
   - operation: genome-assembly-and-variant-calling
     title: Bacterial genome assembly
     summary: Assemble each genome, resolving plasmids where possible.
@@ -53,6 +58,15 @@ steps:
       Contiguity decides whether plasmid contigs can be assigned confidently, so
       record it per isolate and carry it into the interpretation of absent
       plasmid calls.
+  - operation: species-identification
+    title: Species confirmation
+    summary: Confirm the species of every isolate before comparing across them.
+    methods: [assembly-based-species-identification, read-based-taxonomic-classification]
+    notes: >-
+      This protocol compares isolates that may belong to different species, so
+      the species of each has to be established rather than assumed. A plasmid
+      shared across two species is a stronger finding than one shared within a
+      species, and it rests entirely on these calls being right.
   - operation: genome-typing
     title: Strain typing
     summary: Assign sequence types to the assembled genomes.
@@ -90,6 +104,17 @@ steps:
     title: Bacterial genome distances
     summary: Quantify relatedness between genomes of the same type.
     methods: [snp-distance-matrix]
+  - operation: amr-gene-detection
+    title: Resistance determinant detection
+    summary: Detect the resistance genes and mutations each isolate carries.
+    methods: [acquired-amr-gene-detection, point-mutation-resistance-detection]
+    optional: true
+    notes: >-
+      Include this when the element of concern carries resistance genes, which
+      is the usual reason a plasmid investigation starts. Running it before
+      plasmid typing lets the next steps ask which plasmid carries the gene,
+      rather than only which isolates have it. The AMR gene detection protocol
+      covers this analysis on its own, including the reporting rules.
   - operation: plasmid-typing
     title: Plasmid detection and typing
     summary: Identify plasmid contigs and call which plasmid types each genome carries.
@@ -134,9 +159,20 @@ steps:
       A useful order is: annotate the bacterial tree with plasmid presence to see
       gain and loss within lineages, build the similarity network to find
       connections that cross sequence types, and draw the alignments of the
-      groups those two views single out. Filter the network to edges between
+      groups those two views single out. Where resistance determinants were
+      detected, annotating the tree with the gene calls as well shows whether a
+      gene tracks the plasmid or appears independently of it. Filter the network to edges between
       different sequence types to find the candidate endpoints of transfer. The
       tanglegram is optional and needs a plasmid tree with real support.
+  - operation: interpretation
+    title: Compare with susceptibility testing
+    summary: Read any resistance findings against the laboratory results.
+    methods: [genotype-phenotype-comparison]
+    optional: true
+    notes: >-
+      Only when determinants were detected and matched susceptibility results
+      exist. A determinant on a plasmid that is not expressed still spreads, so
+      disagreement here does not weaken the transfer finding.
   - operation: interpretation
     title: Cross-reference with epidemiological data
     summary: Judge transfer against bacterial relatedness and the epi data.
@@ -147,3 +183,13 @@ Plasmids and other mobile genetic elements move between bacterial lineages, so a
 The protocol therefore runs two analyses over the same isolates and reads them together. One establishes how the bacterial genomes are related, which is what distinguishes a plasmid travelling with its host from a plasmid moving between hosts. The other resolves, types, and compares the plasmid sequences themselves. Plasmids differ from chromosomes in ways that shape every step: they are repetitive and hard to assemble from short reads, they gain and lose sequence readily, and their modularity means that two plasmids of the same type are not necessarily the same plasmid.
 
 Two limitations are worth stating before starting. Without long reads, plasmids are rarely resolved as complete sequences, and plasmid calls rest on fragmented evidence. And the end point of the analysis is a set of candidate transfer events worth investigating epidemiologically: closely related plasmids in unrelated hosts are consistent with transfer between them, and equally with both hosts acquiring the plasmid from an unsampled common source.
+
+### Sequencing and analysis record
+
+Record, alongside the results: the sequencing assay for both read types, the read
+and assembly quality review per isolate, the assembly approach and whether each
+plasmid was recovered as a circular contig, the plasmid database and version, the
+typing schemes, the alignment and filtering choices, and the identity and
+coverage thresholds used to call plasmids related. Note which isolates were
+assembled from short reads alone, since their absent plasmid calls are
+unresolved rather than negative.

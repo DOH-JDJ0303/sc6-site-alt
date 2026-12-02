@@ -12,13 +12,13 @@ reference-genome:
   description: A closely related assembled genome (FASTA).
 collection-dates:
   name: Collection dates
-  description: Sampling date for each sample.
+  description: Sampling date for each sample. A subset of epi data, listed separately for protocols that need dates alone.
 contextual-samples:
   name: Contextual samples
   description: Genomes or reads from outside the investigation, used as background for comparison.
 epi-data:
   name: Epi data
-  description: Epidemiological information for each case, such as collection date, location, and exposures.
+  description: Case context used for interpretation, such as collection date, location, exposures, and the links between cases. Distinct from the specimen roster, which enumerates the specimens a count is taken over.
 sample-set:
   name: Selected samples
   description: The investigation and contextual samples chosen for the analysis.
@@ -61,12 +61,15 @@ dated-tree:
 long-reads:
   name: Long reads
   description: Long sequencing reads from Oxford Nanopore or PacBio (FASTQ).
+clean-long-reads:
+  name: Filtered long reads
+  description: Long reads after the shortest and lowest-quality reads have been removed.
 qc-report:
   name: Quality assessment results
   description: Read, contamination, or assembly quality metrics per sample, with the pass and fail decisions made from them.
 specimen-roster:
   name: Specimen roster
-  description: One row per specimen with collection date, sample type, and collection facility, and the submitting facility where recorded.
+  description: The enumeration of specimens eligible for the analysis, one row each, with collection date, sample type, and collection facility. It includes specimens that were never sequenced, because that is what a count is reported against. Distinct from epi data, which carries exposures and case context.
 species-calls:
   name: Species assignments
   description: The species assigned to each sample, with the evidence and any mixed or unresolved result.
@@ -121,6 +124,6 @@ summary-table:
 amr-assessment:
   name: AMR assessment
   description: A written interpretation of which resistance determinants were found, read against susceptibility results where available.
-plasmid-transfer-assessment:
+transfer-assessment:
   name: Plasmid transfer assessment
   description: A written conclusion on whether a plasmid is spreading with one strain or moving between strains, with the reasoning behind it.

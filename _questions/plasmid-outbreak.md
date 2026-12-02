@@ -9,7 +9,7 @@ routes:
       - protocol: plasmid-associated-outbreak
         role: Resolve, type, and compare the plasmid sequences, and judge transfer against bacterial relatedness.
       - protocol: outbreak-amr-gene-detection
-        role: Identify which resistance determinants the isolates carry, when the concern is a resistance plasmid.
+        role: Run on its own when the question is only which determinants are present; the plasmid protocol includes an optional detection step for use alongside it.
     note: >-
       Run the plasmid analysis when isolates share a resistance gene or
       phenotype but are not closely related, or when the same element turns up

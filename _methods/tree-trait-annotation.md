@@ -3,13 +3,14 @@ title: Tree and trait annotation
 operation: visualization
 requires:
   - tree
-  - [plasmid-typing-calls, typing-calls, amr-gene-calls, specimen-roster]   # any one trait set
+  - [plasmid-typing-calls, typing-calls, amr-gene-calls, specimen-roster, epi-data]   # any one trait set
 produces: [annotated-tree]
 summary: Display a phylogeny alongside per-sample traits, so the distribution of a trait across lineages can be read directly.
 use_when:
   - You need to see whether a plasmid, resistance gene, or clade follows the phylogeny or is scattered across it.
   - The pattern of gain and loss within a closely related group is the question.
   - You want one figure that carries both the genomic relationships and the metadata for a report.
+  - The traits are epidemiological rather than genomic, such as facility, unit, or collection period against the tree.
 avoid_when:
   - when: Similarity between the traits themselves is the subject, rather than their distribution across a tree.
     use: plasmid-network-diagram

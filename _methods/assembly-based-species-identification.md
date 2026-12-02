@@ -24,3 +24,8 @@ Average nucleotide identity (ANI) is calculated between the assembly and referen
 Because the comparison uses the whole genome rather than individual reads, it separates close relatives that read-based classification leaves ambiguous. It assumes a single genome, so a mixed sample produces an assembly that matches nothing well; screen for contamination before trusting an unexpected result.
 
 Compare against curated type-strain genomes rather than any available assembly, since public databases contain misidentified entries, and record the reference set and its version with the call.
+
+This is the same computation as pairwise nucleotide identity, pointed at a
+reference set instead of at the other samples. Running one does not give the
+other: identity against type strains says what a sample is, identity between
+samples says how close they are.

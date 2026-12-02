@@ -35,6 +35,15 @@ steps:
     title: Pairwise distance calculation
     summary: Calculate pairwise SNP distances from the same alignment.
     methods: [snp-distance-matrix]
+  - operation: visualization
+    title: Visualization
+    summary: Show the tree alongside the sample metadata.
+    methods: [tree-trait-annotation]
+    optional: true
+    notes: >-
+      Annotate the tree with collection date, location, and facility. For
+      species where clade schemes exist, the clade label can be shown here
+      too.
   - operation: interpretation
     title: Interpretation
     summary: Assess relatedness against the contextual isolates and the epi data.

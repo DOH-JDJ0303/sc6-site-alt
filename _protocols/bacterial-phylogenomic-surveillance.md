@@ -62,6 +62,24 @@ steps:
     notes: >-
       Strongly recommended for most bacterial species. Skipping is reasonable
       only for largely clonal species with little recombination.
+  - operation: genome-assembly-and-variant-calling
+    title: Assembly for typing
+    summary: Assemble genomes when a typing scheme needs them.
+    methods: [de-novo-assembly]
+    optional: true
+    notes: >-
+      Needed only for schemes that work from assemblies, such as cgMLST. The
+      variant calls above remain the basis of the tree and the distances.
+  - operation: genome-typing
+    title: Strain typing
+    summary: Assign the type labels the results will be reported with.
+    methods: [mlst-typing, cgmlst-typing]
+    optional: true
+    notes: >-
+      MLST gives the sequence type that reports and historical records use, and
+      runs from reads. cgMLST needs an assembly and offers a second, additive
+      route to grouping: profiles stay comparable as isolates are added later,
+      without realigning the earlier ones. Neither replaces the tree.
   - operation: phylogenetic-inference
     title: Phylogenetic tree building
     summary: Build a maximum likelihood tree.
@@ -73,6 +91,15 @@ steps:
     notes: >-
       Calculate distances from the same alignment the tree was built from, so
       the two results describe the same data.
+  - operation: visualization
+    title: Visualization
+    summary: Show the tree alongside the metadata and any type calls.
+    methods: [tree-trait-annotation]
+    optional: true
+    notes: >-
+      Annotating the tree with facility, unit, or collection period is often
+      what makes a cluster legible to the people acting on it. Distinguish
+      samples with missing data from samples where a trait was absent.
   - operation: interpretation
     title: Interpretation
     summary: Identify epidemiologically and genomically linked cases.

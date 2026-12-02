@@ -24,4 +24,10 @@ Both numbers are needed, because either alone misleads. Two plasmids can be 99.9
 
 This measure is the practical basis for grouping plasmids and for the links drawn in a similarity network: a pair is connected when it passes both an identity and a coverage threshold. State both thresholds with the results, since the groups they produce depend entirely on where they are set.
 
+The same calculation, run against type-strain genomes rather than between your
+own samples, is how assembly-based species identification works. If both are
+needed, run them separately and keep them apart in reporting: one measures
+similarity within the collection, the other places a sample against a reference
+set.
+
 > **Placeholder.** Identity and coverage thresholds for calling plasmids closely related are still to be defined locally, and vary by plasmid family.

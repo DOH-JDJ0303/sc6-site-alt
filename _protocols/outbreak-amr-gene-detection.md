@@ -2,12 +2,14 @@
 title: AMR gene detection in an outbreak
 summary: Identify which antimicrobial resistance genes and known resistance mutations the outbreak isolates carry, using a validated workflow and curated database, and summarize them against susceptibility results where available.
 organisms: [Bacteria]
-inputs: [raw-reads, specimen-roster, epi-data, candidate-references, amr-database, phenotypic-ast]
+inputs: [raw-reads, specimen-roster, epi-data, candidate-references, amr-database, phenotypic-ast, plasmid-references]
 input_notes:
-  specimen-roster: The isolates meeting the outbreak inclusion criteria, with stable isolate and specimen identifiers.
+  specimen-roster: The isolates meeting the outbreak inclusion criteria, with stable isolate and specimen identifiers. This is the denominator the summary counts are taken over.
+  epi-data: Collection dates, locations, and unit or facility for the same isolates, used to summarize findings by time and place.
   candidate-references: Only if a reference-based method is used.
   amr-database: The curated resistance database used by the validated workflow, with its version.
   phenotypic-ast: Optional. Phenotypic susceptibility results for the same isolates.
+  plasmid-references: Only for the optional plasmid context step.
 result: An isolate-level results table and an outbreak summary showing which resistance determinants were detected, how many evaluable isolates carried each, and any available susceptibility results. Gene detections are kept separate from mutation findings, and isolates that could not be evaluated are distinguished from those with no determinant detected.
 submitter:
   name: Andrew Lang
@@ -72,6 +74,18 @@ steps:
       the analysis also evaluates known resistance-associated mutations, and
       review whether the relevant positions could be evaluated at all. Keep the
       two sets of findings separate throughout.
+  - operation: plasmid-typing
+    title: Locate the determinants
+    summary: Check whether a determinant sits on a plasmid or the chromosome.
+    methods: [alignment-based-plasmid-typing]
+    optional: true
+    notes: >-
+      Worth doing when the same determinant appears in isolates that are not
+      closely related, because that pattern is what a mobile element produces.
+      It depends on assembly contiguity: a hybrid assembly can place a gene on
+      a plasmid contig, while a fragmented short-read assembly usually cannot.
+      To compare the plasmids themselves and judge transfer, continue with the
+      plasmid-associated outbreak protocol.
   - operation: interpretation
     title: Compare with susceptibility testing
     summary: Link matched phenotypic results and flag disagreements.
@@ -88,6 +102,10 @@ steps:
 This protocol identifies the resistance determinants present in a defined set of outbreak isolates. It is a gene-targeted analysis, not a relatedness analysis: it says what the isolates carry, not whether they are related to one another. That second question is answered by the bacterial phylogenomic surveillance protocol, and the two are usually run together, because a shared resistance gene means something different in closely related isolates than in unrelated ones.
 
 Resistance is carried in two ways that are found differently. Acquired genes are detected by searching the sequence against a curated database. Resistance conferred by mutations in chromosomal genes is detected by checking specific catalogued positions, where a position with no coverage supports no conclusion at all. The protocol keeps those findings separate from start to finish, because they have different evidence bases and different failure modes.
+
+Where the same determinant turns up in isolates that are not closely related,
+the next question is whether it is moving on a plasmid, which the
+plasmid-associated outbreak protocol answers.
 
 Throughout, three outcomes are kept distinct for every isolate and every determinant: detected, looked for and not detected, and could not be evaluated. Collapsing the last two is the most common way this analysis misleads, since fragmented assemblies and failed isolates then appear as negative results.
 

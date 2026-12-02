@@ -36,19 +36,24 @@ steps:
     notes: >-
       Read-based classification runs before assembly and applies to every
       specimen uniformly. Where it returns a genus or splits a specimen between
-      close relatives, confirm the species from the assembly produced later with
-      assembly-based species identification, and record which specimens needed
-      it.
+      close relatives, confirm it in the species confirmation step after
+      assembly.
   - operation: reference-selection
-    title: Reference or typing scheme selection
-    summary: Use the species result to choose a reference or a typing scheme.
-    methods: [typing-scheme-selection, lineage-matched-reference-selection, distance-based-reference-screening]
+    title: Reference selection
+    summary: Choose a reference genome for the confirmed species.
+    methods: [lineage-matched-reference-selection, distance-based-reference-screening]
     optional: true
-    selection: multiple
     notes: >-
-      Required when a later step is reference-based or assigns types. Both may
-      be needed: a reference for the comparison and a scheme for the calls.
-      Skip only if neither applies.
+      Required when a later step is reference-based, such as consensus calling
+      or site masking. Skip for a purely assembly-based route.
+  - operation: reference-selection
+    title: Typing scheme selection
+    summary: Choose the scheme that clade, lineage, or type calls will come from.
+    methods: [typing-scheme-selection]
+    optional: true
+    notes: >-
+      Required when the next steps assign types. This is a separate decision
+      from the reference, and an analysis often needs both.
   - operation: site-masking
     title: Site masking
     summary: Exclude documented unreliable regions of the reference.
@@ -66,6 +71,15 @@ steps:
       suit viruses and most clade schemes; assemblies suit bacterial and fungal
       typing schemes; reference-based SNP calling suits phylogenetic comparison
       of large genomes.
+  - operation: species-identification
+    title: Species confirmation from assemblies
+    summary: Resolve the species calls that reads alone left ambiguous.
+    methods: [assembly-based-species-identification]
+    optional: true
+    notes: >-
+      Use where read-based classification returned a genus or split a specimen
+      between close relatives, and record which specimens needed it. Requires
+      an assembly from the previous step.
   - operation: genome-typing
     title: Clade, lineage, or subtype assignment
     summary: Label specimens that have sufficient data, and record the call status.
@@ -117,3 +131,12 @@ This protocol answers a descriptive question: what was found, in what kinds of s
 The organism decides the route through the middle of the protocol, which is why the sequence-generation and typing steps offer several methods: a viral clade scheme works from consensus genomes, bacterial and fungal schemes from assemblies, and phylogenetic placement from an alignment. The steps either side are the same in all cases, and the ones that matter most for the answer are the first and the last.
 
 Those two steps are where this kind of analysis usually goes wrong. Counting what happened to be sequenced, rather than what was eligible, produces a distribution that reflects collection and sequencing practice. Treating specimens that could not be typed as negatives does the same. Every count here is reported with the denominator it came from, and unassigned results stay visible as their own category.
+
+### Sequencing and analysis record
+
+Record, alongside the counts: the sequencing assay, the quality review and which
+specimens failed it, the species identification method and its database version,
+the typing scheme and its version, the reference if one was used, and the
+assembly or consensus approach. Scheme versions matter most here, because the
+same genome can carry different clade labels under two versions of one scheme,
+and a count without them cannot be compared against the next period's.
