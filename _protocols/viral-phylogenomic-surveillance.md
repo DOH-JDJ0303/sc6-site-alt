@@ -2,10 +2,11 @@
 title: Viral phylogenomic surveillance
 summary: Determine how viral genomes are related to one another from whole-genome phylogenies, for lineage tracking, introductions, and transmission, including segmented viruses.
 organisms: [RNA viruses, Segmented viruses]
-inputs: [raw-reads, primer-scheme, reference-genome, collection-dates, contextual-samples, epi-data, specimen-roster]
+inputs: [raw-reads, primer-scheme, reference-genome, collection-dates, contextual-samples, epi-data, specimen-roster, typing-scheme]
 input_notes:
   primer-scheme: Only for amplicon libraries.
   specimen-roster: For the descriptive question, the eligible specimens with sample type and collection facility.
+  typing-scheme: The clade or lineage dataset, for the scheme-based subtyping route. Record its version with the calls.
   contextual-samples: Genomes from outside the investigation, needed to judge whether the cases of interest group apart from the wider population.
 result: A whole-genome phylogeny, pairwise distances, and an assessment of how closely the cases are related relative to the contextual genomes.
 steps:
@@ -42,14 +43,6 @@ steps:
     summary: Produce one sequence per sample, or one per segment.
     methods: [reference-based-consensus-calling, de-novo-assembly]
     notes: For segmented viruses, produce one sequence per segment, whether by consensus calling against a reference for each segment or by assigning assembled contigs to segments.
-  - operation: reference-selection
-    title: Typing scheme selection
-    summary: Choose the clade or lineage dataset labels will come from.
-    methods: [typing-scheme-selection]
-    optional: true
-    notes: >-
-      Required for the scheme-based subtyping route. Record the dataset version;
-      lineage definitions are revised often.
   - operation: subtyping
     title: Subtyping
     summary: Assign the clade or lineage each consensus genome belongs to.
@@ -57,7 +50,8 @@ steps:
     optional: true
     notes: >-
       The clade or lineage label is usually what reporting requires, and it is
-      assigned per sample from the consensus genome. A sample with missing data
+      assigned per sample from the consensus genome, which the previous step
+      produced. Choosing the dataset is part of the method. A sample with missing data
       at scheme-defining positions may be assigned to a parent group or left
       unassigned; report that as unassigned, not as a different clade.
   - operation: genome-alignment
@@ -103,6 +97,7 @@ steps:
     notes: >-
       For the descriptive question. Report eligible, analyzed, and successfully
       subtyped counts for every group.
+
 ---
 This protocol compares complete viral genomes to measure relatedness and reconstruct spread. It is distinct from targeted surveillance, such as tracking specific antiviral resistance mutations. Viral genomes are small and diverse enough to compare as complete sequences, so every variant type is kept, including indels.
 

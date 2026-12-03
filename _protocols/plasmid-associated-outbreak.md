@@ -2,12 +2,13 @@
 title: Plasmid-associated outbreak investigation
 summary: Determine whether a plasmid or other mobile element is spreading between bacterial isolates, by resolving plasmid sequences, comparing them across genomes, and reading the result against bacterial relatedness and epidemiological data.
 organisms: [Bacteria]
-inputs: [raw-reads, long-reads, contextual-samples, epi-data, plasmid-references, amr-database, phenotypic-ast]
+inputs: [raw-reads, long-reads, contextual-samples, epi-data, plasmid-references, amr-database, phenotypic-ast, typing-scheme]
 input_notes:
   long-reads: Strongly recommended. Short reads alone rarely resolve a plasmid as a complete sequence, which limits every later step.
   contextual-samples: Isolates from outside the investigation, needed to judge whether a plasmid is unusual locally or common in the population.
   plasmid-references: A curated plasmid database, or reference sequences for the elements of concern.
   amr-database: Only for the optional resistance determinant step, when the element of concern carries resistance genes.
+  typing-scheme: For the scheme-based subtyping route, which is the one to prefer here.
   phenotypic-ast: Optional. Susceptibility results for the same isolates, compared against the determinants detected.
 result: A summary of which typed plasmids are present in which genomes, quantitative and visual comparisons of the plasmid sequences themselves, and an assessment of whether the plasmid is spreading with one strain or moving between strains.
 submitter:

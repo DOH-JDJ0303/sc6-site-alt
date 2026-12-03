@@ -2,11 +2,12 @@
 title: Bacterial phylogenomic surveillance
 summary: Determine how bacterial isolates are related to one another from whole-genome SNP phylogenies and pairwise SNP distances, for cluster detection and outbreak investigation.
 organisms: [Bacteria]
-inputs: [raw-reads, candidate-references, contextual-samples, epi-data, specimen-roster]
+inputs: [raw-reads, candidate-references, contextual-samples, epi-data, specimen-roster, typing-scheme]
 input_notes:
   candidate-references: Only if a reference-based method is used.
   contextual-samples: For the relatedness question, isolates from outside the investigation to judge the cases against.
   specimen-roster: For the descriptive question, the eligible specimens with sample type and collection facility. This is the denominator the group summary is reported against.
+  typing-scheme: Only for the scheme-based subtyping route, which chooses among the schemes available for the species.
 result: A whole-genome SNP phylogeny and pairwise SNP distances showing how the isolates are related, with subtypes where a grouping was assigned, and optionally a table of what was found by sample type and collection facility.
 steps:
   - operation: sample-selection
@@ -42,11 +43,13 @@ steps:
       expected between linked cases all follow from it.
   - operation: genome-assembly-and-variant-calling
     title: Assembly for subtyping
-    summary: Assemble genomes when the subtyping route needs them.
+    summary: Assemble genomes for the steps that need assembled sequence.
     methods: [de-novo-assembly]
     optional: true
     notes: >-
-      Needed for cgMLST and for assembly-based species confirmation. The variant
+      Scheme-based subtyping and assembly-based species confirmation both read
+      assembled sequence rather than reads, so they need this step: the common
+      MLST and cgMLST tools take a FASTA assembly, as does GAMBIT. The variant
       calls made later remain the basis of the tree and the distances.
   - operation: species-identification
     title: Species confirmation from assemblies
@@ -56,12 +59,6 @@ steps:
     notes: >-
       Use where read-based classification returned a genus or split an isolate
       between close relatives, and record which isolates needed it.
-  - operation: reference-selection
-    title: Typing scheme selection
-    summary: Choose the scheme that subtype labels will come from.
-    methods: [typing-scheme-selection]
-    optional: true
-    notes: Required only for the scheme-based subtyping route.
   - operation: subtyping
     title: Subtyping
     summary: Group the samples into subtypes before choosing a reference for each group.

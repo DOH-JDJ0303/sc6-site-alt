@@ -2,11 +2,12 @@
 title: Fungal phylogenomic surveillance
 summary: Determine how fungal isolates are related to one another from whole-genome SNP phylogenies, for cluster detection and outbreak investigation.
 organisms: [Fungi]
-inputs: [raw-reads, reference-genome, collection-dates, contextual-samples, epi-data, specimen-roster]
+inputs: [raw-reads, reference-genome, collection-dates, contextual-samples, epi-data, specimen-roster, typing-scheme]
 input_notes:
   contextual-samples: Isolates from outside the investigation, needed to tell whether the cases of interest are closer to each other than to the wider population.
   collection-dates: Only if a time-scaled tree is wanted.
   specimen-roster: For the descriptive question, the eligible specimens with sample type and collection facility.
+  typing-scheme: Only for the scheme-based subtyping route.
 result: A whole-genome SNP phylogeny, pairwise SNP distances, and an assessment of how closely the cases are related relative to the contextual isolates.
 steps:
   - operation: sample-selection
@@ -38,16 +39,20 @@ steps:
       presumptive laboratory identification may not resolve the species.
   - operation: genome-assembly-and-variant-calling
     title: Assembly for subtyping
-    summary: Assemble genomes when the subtyping route needs them.
+    summary: Assemble genomes for the steps that need assembled sequence.
     methods: [de-novo-assembly]
     optional: true
-    notes: Needed for cgMLST and other scheme-based routes that work from assemblies.
-  - operation: reference-selection
-    title: Typing scheme selection
-    summary: Choose the clade or typing scheme labels will come from.
-    methods: [typing-scheme-selection]
+    notes: >-
+      Scheme-based subtyping and whole-genome identity species confirmation both
+      read assembled sequence rather than reads.
+  - operation: species-identification
+    title: Species confirmation from assemblies
+    summary: Resolve species calls that reads alone left ambiguous.
+    methods: [assembly-based-species-identification]
     optional: true
-    notes: Required only for the scheme-based subtyping route.
+    notes: >-
+      Recommended for the genera of concern, where close relatives share most of
+      their genome and the species boundary decides which clade scheme applies.
   - operation: subtyping
     title: Subtyping
     summary: Group the samples, and label them where a clade scheme exists.

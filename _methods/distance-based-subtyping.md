@@ -28,6 +28,8 @@ implementations:
 ---
 Each sample is reduced to a sketch of its sequence content, distances are calculated between every pair, and samples are grouped where the distances fall below a threshold. No reference and no scheme are needed, and the calculation is fast enough to run across a whole collection.
 
+Sketching tools take reads or assemblies, which is what makes this route available before any assembly exists. Some implementations are assembly-only, and a model-based tool such as PopPUNK expects assembled genomes, so check what the chosen tool accepts before placing this step.
+
 The threshold is the method. Set it loosely and distinct lineages merge into one group that no single reference will map well; set it tightly and a group splits into fragments too small to analyze. Check how the groups change as the threshold moves, and judge them against what the next step needs: a group is the right size when one reference maps well across all of its members.
 
 The labels are local to the analysis. A group numbered 3 here is not group 3 in another laboratory's run or in your own next run, unless the grouping comes from a shared model such as a published PopPUNK database. Where labels have to travel, pair this with a scheme-based call.
