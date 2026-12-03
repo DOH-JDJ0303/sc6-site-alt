@@ -67,14 +67,16 @@ steps:
       the species of each has to be established rather than assumed. A plasmid
       shared across two species is a stronger finding than one shared within a
       species, and it rests entirely on these calls being right.
-  - operation: genome-typing
-    title: Strain typing
-    summary: Assign sequence types to the assembled genomes.
-    methods: [mlst-typing, cgmlst-typing]
+  - operation: subtyping
+    title: Subtyping
+    summary: Group the host genomes, so a plasmid crossing groups can be recognized.
+    methods: [scheme-based-subtyping, distance-based-subtyping]
     notes: >-
-      The sequence type is what makes horizontal transfer visible later: the
-      same plasmid in isolates of different sequence types is the pattern that
-      distinguishes transfer from clonal spread.
+      The host's subtype is what makes horizontal transfer visible later: the
+      same plasmid in isolates of different subtypes is the pattern that
+      distinguishes transfer from clonal spread. Prefer a scheme here, since a
+      sequence type is the label a report and an investigation will use; add a
+      distance-based grouping where every isolate shares one sequence type.
   - operation: genome-annotation
     title: Genome annotation
     summary: Annotate the assembled genomes. Required for a core gene alignment.

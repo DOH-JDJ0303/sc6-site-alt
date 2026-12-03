@@ -1,6 +1,6 @@
 ---
 title: Reference and typing scheme selection
-order: 5
+order: 6
 summary: Choose the reference genome that reads will be compared against, or the recognized scheme that types will be assigned from.
 inputs: [Candidate reference genomes, Species assignment, Raw sequencing reads (method-dependent)]
 outputs: [Reference genome (FASTA), or typing scheme]

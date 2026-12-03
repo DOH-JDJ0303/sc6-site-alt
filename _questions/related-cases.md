@@ -14,10 +14,13 @@ routes:
     protocols: [bacterial-phylogenomic-surveillance]
     note: >-
       The protocol produces both a phylogeny and a pairwise SNP distance
-      matrix, and its final step reads them together with the epi data. Filter
-      recombination first so imported regions do not inflate distances, and
-      establish the distance you expect between linked cases from your species
-      and sampling window rather than borrowing a cut-off from elsewhere.
+      matrix, and its final step reads them together with the epi data. Subtype
+      first where the collection spans more than one lineage, and analyze each
+      group against a reference matched to it: distances from groups analyzed
+      against different references are not comparable with each other. Filter
+      recombination so imported regions do not inflate distances, and establish
+      the distance you expect between linked cases from your species and
+      sampling window rather than borrowing a cut-off from elsewhere.
   - organisms: Fungi
     protocols: [fungal-phylogenomic-surveillance]
     note: >-

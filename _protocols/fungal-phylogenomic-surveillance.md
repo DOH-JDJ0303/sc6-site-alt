@@ -2,16 +2,20 @@
 title: Fungal phylogenomic surveillance
 summary: Determine how fungal isolates are related to one another from whole-genome SNP phylogenies, for cluster detection and outbreak investigation.
 organisms: [Fungi]
-inputs: [raw-reads, reference-genome, collection-dates, contextual-samples, epi-data]
+inputs: [raw-reads, reference-genome, collection-dates, contextual-samples, epi-data, specimen-roster]
 input_notes:
   contextual-samples: Isolates from outside the investigation, needed to tell whether the cases of interest are closer to each other than to the wider population.
   collection-dates: Only if a time-scaled tree is wanted.
+  specimen-roster: For the descriptive question, the eligible specimens with sample type and collection facility.
 result: A whole-genome SNP phylogeny, pairwise SNP distances, and an assessment of how closely the cases are related relative to the contextual isolates.
 steps:
   - operation: sample-selection
     title: Sample selection
     summary: Select the cases under investigation together with contextual isolates.
-    methods: [epidemiologically-informed-sample-selection]
+    methods: [epidemiologically-informed-sample-selection, criteria-based-specimen-selection]
+    notes: >-
+      Select cases with contextual isolates to judge relatedness, or every
+      specimen meeting the inclusion criteria to describe a defined population.
   - operation: quality-assessment
     title: Read quality assessment
     summary: Review read quality and screen for contamination.
@@ -24,6 +28,36 @@ steps:
     title: Read preprocessing
     summary: Trim adapters and low-quality bases from the reads.
     methods: [quality-and-adapter-trimming]
+  - operation: species-identification
+    title: Species identification
+    summary: Establish the species, which decides the clade scheme and the expected distances.
+    methods: [read-based-taxonomic-classification]
+    optional: true
+    notes: >-
+      Recommended for genera whose members share most of their genome, where a
+      presumptive laboratory identification may not resolve the species.
+  - operation: genome-assembly-and-variant-calling
+    title: Assembly for subtyping
+    summary: Assemble genomes when the subtyping route needs them.
+    methods: [de-novo-assembly]
+    optional: true
+    notes: Needed for cgMLST and other scheme-based routes that work from assemblies.
+  - operation: reference-selection
+    title: Typing scheme selection
+    summary: Choose the clade or typing scheme labels will come from.
+    methods: [typing-scheme-selection]
+    optional: true
+    notes: Required only for the scheme-based subtyping route.
+  - operation: subtyping
+    title: Subtyping
+    summary: Group the samples, and label them where a clade scheme exists.
+    methods: [distance-based-subtyping, scheme-based-subtyping]
+    optional: true
+    notes: >-
+      Several fungal species of concern have named clades, and the clade label
+      is often what a report has to state. Where no scheme exists, a
+      distance-based grouping still bins a mixed collection before variant
+      calling.
   - operation: site-masking
     title: Site masking
     summary: Exclude repetitive and paralogous regions from the comparison.
@@ -60,6 +94,15 @@ steps:
       Distances that indicate linked cases vary widely between fungal species.
       Use published values for your species where they exist, and judge them
       against the distances seen among your own contextual isolates.
+  - operation: interpretation
+    title: Summary by sample type and facility
+    summary: Count specimens by species and clade within each reporting group.
+    methods: [stratified-count-summary]
+    optional: true
+    notes: >-
+      For the descriptive question. Report eligible, analyzed, and successfully
+      subtyped counts for every group.
+
 ---
 This protocol compares whole genomes to measure relatedness between isolates. It is distinct from gene-targeted surveillance, such as detecting antifungal resistance mutations. Fungal genomes are larger and more repetitive than bacterial genomes, so masking duplicated regions of the reference is the key organism-specific step.
 

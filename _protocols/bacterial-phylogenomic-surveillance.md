@@ -2,15 +2,23 @@
 title: Bacterial phylogenomic surveillance
 summary: Determine how bacterial isolates are related to one another from whole-genome SNP phylogenies and pairwise SNP distances, for cluster detection and outbreak investigation.
 organisms: [Bacteria]
-inputs: [raw-reads, candidate-references, contextual-samples, epi-data]
+inputs: [raw-reads, candidate-references, contextual-samples, epi-data, specimen-roster]
 input_notes:
   candidate-references: Only if a reference-based method is used.
-result: A whole-genome SNP phylogeny and pairwise SNP distances showing how the isolates are related.
+  contextual-samples: For the relatedness question, isolates from outside the investigation to judge the cases against.
+  specimen-roster: For the descriptive question, the eligible specimens with sample type and collection facility. This is the denominator the group summary is reported against.
+result: A whole-genome SNP phylogeny and pairwise SNP distances showing how the isolates are related, with subtypes where a grouping was assigned, and optionally a table of what was found by sample type and collection facility.
 steps:
   - operation: sample-selection
     title: Sample selection
     summary: Select the samples to include in the analysis.
-    methods: [epidemiologically-informed-sample-selection]
+    methods: [epidemiologically-informed-sample-selection, criteria-based-specimen-selection]
+    notes: >-
+      Which method applies follows from the question. To judge whether cases are
+      related, select them together with contextual isolates to compare against.
+      To describe what was found across a defined population, select every
+      specimen meeting the inclusion criteria from the roster, so the counts have
+      a defensible denominator.
   - operation: quality-assessment
     title: Read quality assessment
     summary: Confirm each isolate has enough high-quality sequence from one organism.
@@ -19,33 +27,71 @@ steps:
       Flag failed, mixed, or contaminated isolates before they reach variant
       calling. A contaminated read set inflates distances and can place an
       isolate outside a cluster it belongs to.
+  - operation: read-preprocessing
+    title: Read preprocessing
+    summary: Trim adapters and low-quality bases.
+    methods: [quality-and-adapter-trimming]
   - operation: species-identification
     title: Species identification
-    summary: Confirm the species before choosing a reference.
+    summary: Establish the species before anything species-specific is chosen.
     methods: [read-based-taxonomic-classification]
     optional: true
     notes: >-
       Recommended whenever the species was assigned presumptively in the
-      laboratory, since the reference, the mask, and the distance expected
-      between linked cases all follow from it.
-  - operation: reference-selection
-    title: Reference selection
-    summary: Select a reference genome. Required by reference-based SNP calling.
+      laboratory, since the scheme, the reference, the mask, and the distance
+      expected between linked cases all follow from it.
+  - operation: genome-assembly-and-variant-calling
+    title: Assembly for subtyping
+    summary: Assemble genomes when the subtyping route needs them.
+    methods: [de-novo-assembly]
     optional: true
     notes: >-
-      Skip this step only if you intend to use reference-free SNP calling. Site
-      masking, reference-based SNP calling, and recombination filtering all
-      work from a reference and become unavailable without one.
+      Needed for cgMLST and for assembly-based species confirmation. The variant
+      calls made later remain the basis of the tree and the distances.
+  - operation: species-identification
+    title: Species confirmation from assemblies
+    summary: Resolve species calls that reads alone left ambiguous.
+    methods: [assembly-based-species-identification]
+    optional: true
+    notes: >-
+      Use where read-based classification returned a genus or split an isolate
+      between close relatives, and record which isolates needed it.
+  - operation: reference-selection
+    title: Typing scheme selection
+    summary: Choose the scheme that subtype labels will come from.
+    methods: [typing-scheme-selection]
+    optional: true
+    notes: Required only for the scheme-based subtyping route.
+  - operation: subtyping
+    title: Subtyping
+    summary: Group the samples into subtypes before choosing a reference for each group.
+    methods: [distance-based-subtyping, scheme-based-subtyping]
+    optional: true
+    notes: >-
+      Strongly recommended for any collection spanning more than one lineage,
+      because the groups formed here decide which reference each group is
+      analyzed against. Distance-based grouping needs no scheme and adapts to
+      the diversity present; a scheme gives labels that other laboratories and
+      historical records share. Both can be used together. Skip only when the
+      collection is already known to be one closely related group.
+  - operation: reference-selection
+    title: Reference selection
+    summary: Select a reference genome for each group. Required by reference-based SNP calling.
+    methods: [lineage-matched-reference-selection, distance-based-reference-screening]
+    optional: true
+    notes: >-
+      Choose the reference per subtype, not per collection: a reference that maps
+      well across one group may map poorly across another, and analyzing groups
+      separately is the point of having subtyped them. Skip this step only if you
+      intend to use reference-free SNP calling. Site masking, reference-based SNP
+      calling, and recombination filtering all work from a reference and become
+      unavailable without one.
   - operation: site-masking
     title: Site masking
     summary: Exclude problematic regions of the reference.
     methods: [mobile-element-masking, repeat-and-paralog-masking, custom-masking]
     optional: true
     notes: Recommended for most bacterial references.
-  - operation: read-preprocessing
-    title: Read preprocessing
-    summary: Trim adapters and low-quality bases.
-    methods: [quality-and-adapter-trimming]
   - operation: genome-assembly-and-variant-calling
     title: Variant calling
     summary: Call SNPs against a reference, or directly between samples.
@@ -53,7 +99,9 @@ steps:
     notes: >-
       Choose one. Reference-based calling keeps genome positions, which later
       steps need for recombination filtering; reference-free calling needs no
-      reference but keeps only variable sites.
+      reference but keeps only variable sites. Call variants within a subtype
+      rather than across the whole collection, so the shared core is not reduced
+      to whatever the most distant samples have in common.
   - operation: recombination-filtering
     title: Recombination filtering
     summary: Mask recombinant regions. Requires reference-based SNP calling.
@@ -62,24 +110,6 @@ steps:
     notes: >-
       Strongly recommended for most bacterial species. Skipping is reasonable
       only for largely clonal species with little recombination.
-  - operation: genome-assembly-and-variant-calling
-    title: Assembly for typing
-    summary: Assemble genomes when a typing scheme needs them.
-    methods: [de-novo-assembly]
-    optional: true
-    notes: >-
-      Needed only for schemes that work from assemblies, such as cgMLST. The
-      variant calls above remain the basis of the tree and the distances.
-  - operation: genome-typing
-    title: Strain typing
-    summary: Assign the type labels the results will be reported with.
-    methods: [mlst-typing, cgmlst-typing]
-    optional: true
-    notes: >-
-      MLST gives the sequence type that reports and historical records use, and
-      runs from reads. cgMLST needs an assembly and offers a second, additive
-      route to grouping: profiles stay comparable as isolates are added later,
-      without realigning the earlier ones. Neither replaces the tree.
   - operation: phylogenetic-inference
     title: Phylogenetic tree building
     summary: Build a maximum likelihood tree.
@@ -90,10 +120,11 @@ steps:
     methods: [snp-distance-matrix]
     notes: >-
       Calculate distances from the same alignment the tree was built from, so
-      the two results describe the same data.
+      the two results describe the same data. Distances from two subtypes
+      analyzed against different references are not comparable with each other.
   - operation: visualization
     title: Visualization
-    summary: Show the tree alongside the metadata and any type calls.
+    summary: Show the tree alongside the metadata and any subtype calls.
     methods: [tree-trait-annotation]
     optional: true
     notes: >-
@@ -104,18 +135,41 @@ steps:
     title: Interpretation
     summary: Identify epidemiologically and genomically linked cases.
     methods: [threshold-and-epi-interpretation]
+    optional: true
+    notes: >-
+      For the relatedness question. Skip it when the analysis is purely
+      descriptive and ends at the group summary below.
+  - operation: interpretation
+    title: Summary by sample type and facility
+    summary: Count specimens by species and subtype within each reporting group.
+    methods: [stratified-count-summary]
+    optional: true
+    notes: >-
+      For the descriptive question: what was found, in what kinds of specimen,
+      and where. Report eligible, analyzed, and successfully subtyped counts for
+      every group, and read differences between groups against how many
+      specimens each contributed.
+
 ---
 This protocol compares whole genomes to measure relatedness between isolates. It is distinct from gene-targeted surveillance, such as detecting and tracking antimicrobial resistance genes. Bacteria recombine frequently, so the core SNP alignment is filtered for recombination before the final tree is built.
+
+It serves two questions along one path. The relatedness question — are these cases related to each other — runs the full path and ends at the interpretation step. The descriptive question — what species and subtypes were found, in what sample types and facilities — selects from the specimen roster at the start and ends at the group summary, and needs neither a tree nor distances. The steps in between are shared, which is why they are one protocol rather than two.
+
+Subtyping comes before reference selection because the groups it forms decide which reference each group is analyzed against. Reference-based SNP calling compares samples against one reference, and a reference only maps well across closely related samples: run on a collection spanning several lineages, the shared core shrinks to what the most distant samples have in common, and the distances that come out of it understate the differences they are meant to measure. Subtype first, then analyze each group against a reference matched to it, and keep in mind that distances from two groups analyzed against different references are not comparable with each other.
 
 Both results depend on how much of each genome could be compared, so the core alignment size is reported with them.
 
 The analysis produces two results that are read together: a phylogeny showing which isolates group, and a matrix of pairwise SNP distances showing how close the members of a group are. Neither establishes transmission on its own, so the final step combines them with the epidemiological data.
 
+The roster-based selection, subtyping, and group summary steps come from a protocol outline contributed by Andrew Lang.
+
 ### Sequencing and analysis record
 
 Record, alongside the results: the sequencing assay, the quality review and which
-isolates failed it, the reference or assembly approach, the alignment and
-filtering choices, and the tree and distance methods with their versions.
+isolates failed it, the subtyping basis — the scheme and its version, or the
+distance measure and threshold — the reference or assembly approach, the
+alignment and filtering choices, and the tree and distance methods with their
+versions.
 Document any species-specific criteria used to interpret groups. Distances from
 two pipelines, or from one pipeline with a different reference, are not
 interchangeable, so these details are what make a result comparable with the

@@ -1,6 +1,6 @@
 ---
 title: Genome annotation
-order: 8
+order: 9
 summary: Predict genes and their coordinates in each assembled sequence.
 inputs: [Genome assemblies, or extracted plasmid sequences]
 outputs: [Annotated genes per sequence (GFF or GenBank)]

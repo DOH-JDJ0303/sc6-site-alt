@@ -2,16 +2,20 @@
 title: Viral phylogenomic surveillance
 summary: Determine how viral genomes are related to one another from whole-genome phylogenies, for lineage tracking, introductions, and transmission, including segmented viruses.
 organisms: [RNA viruses, Segmented viruses]
-inputs: [raw-reads, primer-scheme, reference-genome, collection-dates, contextual-samples, epi-data]
+inputs: [raw-reads, primer-scheme, reference-genome, collection-dates, contextual-samples, epi-data, specimen-roster]
 input_notes:
   primer-scheme: Only for amplicon libraries.
+  specimen-roster: For the descriptive question, the eligible specimens with sample type and collection facility.
   contextual-samples: Genomes from outside the investigation, needed to judge whether the cases of interest group apart from the wider population.
 result: A whole-genome phylogeny, pairwise distances, and an assessment of how closely the cases are related relative to the contextual genomes.
 steps:
   - operation: sample-selection
     title: Sample selection
     summary: Select the cases under investigation together with contextual genomes.
-    methods: [epidemiologically-informed-sample-selection]
+    methods: [epidemiologically-informed-sample-selection, criteria-based-specimen-selection]
+    notes: >-
+      Select cases with contextual genomes to judge relatedness, or every
+      specimen meeting the inclusion criteria to describe a defined population.
   - operation: quality-assessment
     title: Read quality assessment
     summary: Review read quality and coverage across the genome.
@@ -24,11 +28,38 @@ steps:
     title: Read preprocessing
     summary: Trim adapters, low-quality bases, and amplicon primers where used.
     methods: [quality-and-adapter-trimming, amplicon-primer-trimming]
+  - operation: species-identification
+    title: Species identification
+    summary: Confirm which virus the reads came from.
+    methods: [read-based-taxonomic-classification]
+    optional: true
+    notes: >-
+      Usually unnecessary for a targeted assay, where the amplicon scheme fixes
+      the target. Worth running for metagenomic or untargeted sequencing, and
+      where co-infection would change the interpretation.
   - operation: genome-assembly-and-variant-calling
     title: Consensus genome generation
     summary: Produce one sequence per sample, or one per segment.
     methods: [reference-based-consensus-calling, de-novo-assembly]
     notes: For segmented viruses, produce one sequence per segment, whether by consensus calling against a reference for each segment or by assigning assembled contigs to segments.
+  - operation: reference-selection
+    title: Typing scheme selection
+    summary: Choose the clade or lineage dataset labels will come from.
+    methods: [typing-scheme-selection]
+    optional: true
+    notes: >-
+      Required for the scheme-based subtyping route. Record the dataset version;
+      lineage definitions are revised often.
+  - operation: subtyping
+    title: Subtyping
+    summary: Assign the clade or lineage each consensus genome belongs to.
+    methods: [scheme-based-subtyping, distance-based-subtyping]
+    optional: true
+    notes: >-
+      The clade or lineage label is usually what reporting requires, and it is
+      assigned per sample from the consensus genome. A sample with missing data
+      at scheme-defining positions may be assigned to a parent group or left
+      unassigned; report that as unassigned, not as a different clade.
   - operation: genome-alignment
     title: Genome alignment
     summary: Align the per-sample sequences, one alignment per segment.
@@ -64,6 +95,14 @@ steps:
     summary: Assess relatedness against the contextual genomes and the epi data.
     methods: [threshold-and-epi-interpretation]
     optional: true
+  - operation: interpretation
+    title: Summary by sample type and facility
+    summary: Count specimens by species and clade within each reporting group.
+    methods: [stratified-count-summary]
+    optional: true
+    notes: >-
+      For the descriptive question. Report eligible, analyzed, and successfully
+      subtyped counts for every group.
 ---
 This protocol compares complete viral genomes to measure relatedness and reconstruct spread. It is distinct from targeted surveillance, such as tracking specific antiviral resistance mutations. Viral genomes are small and diverse enough to compare as complete sequences, so every variant type is kept, including indels.
 
