@@ -31,14 +31,23 @@ steps:
       writes the cleaned reads and the quality report together. Isolates that
       fail here become the "could not be evaluated" category in the final
       summary, so record them rather than dropping them silently.
+  - operation: genome-assembly-and-variant-calling
+    title: Genome assembly
+    summary: Assemble each isolate, which the species call and the gene search both work from.
+    methods: [de-novo-assembly, hybrid-genome-assembly]
+    notes: >-
+      Most resistance gene workflows read assemblies, and so does the species
+      identification that chooses the database. Hybrid assembly additionally
+      shows whether a determinant sits on a plasmid or the chromosome.
   - operation: species-identification
     title: Species identification
-    summary: Verify the species before choosing a reference or a database.
-    methods: [read-based-taxonomic-classification]
+    summary: Confirm the species from the assembly; it decides the database and catalogue.
+    methods: [assembly-based-species-identification, read-based-taxonomic-classification]
     notes: >-
-      The species determines which database and which mutation catalogue apply,
-      so review mixed or unresolved isolates before interpreting
-      species-specific findings.
+      The species determines which resistance database and which mutation
+      catalogue apply, so identify it from the assembly rather than from reads
+      wherever one exists. Review mixed or unresolved isolates before
+      interpreting any species-specific finding.
   - operation: reference-selection
     title: Reference selection
     summary: Select a reference genome for the confirmed species, if using a reference-based method.
@@ -46,18 +55,15 @@ steps:
     optional: true
     notes: Skip for a de novo assembly approach. Record the reference used either way.
   - operation: genome-assembly-and-variant-calling
-    title: Assembly or variant calling
-    summary: Produce the sequence the AMR workflow requires, and check it.
-    methods: [de-novo-assembly, hybrid-genome-assembly, reference-based-snp-calling]
+    title: Variant calling
+    summary: Call variants against the reference, for catalogued resistance positions.
+    methods: [reference-based-snp-calling]
+    optional: true
     notes: >-
-      Where an assembly is produced, check its length and contiguity as part of
-      this step: a gene split across contigs can be reported as a partial hit
-      or missed entirely, so a poor assembly produces false absences rather
-      than obvious failures.
-      Most gene detection workflows take assemblies. Choose a reference-based
-      route only if the workflow calls for variant data, or if mutation-based
-      analysis is the main aim. Hybrid assembly additionally shows whether a
-      gene sits on a plasmid or the chromosome.
+      Only for the mutation route, where the workflow evaluates catalogued
+      positions from variant data rather than from the assembly. Calling against
+      a reference from reads is more accurate than reading the same positions
+      out of an assembly, so prefer it where the reads are available.
   - operation: amr-gene-detection
     title: Resistance determinant detection
     summary: Analyze each evaluable isolate with the validated workflow and database.

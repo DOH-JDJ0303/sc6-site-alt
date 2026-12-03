@@ -26,6 +26,8 @@ citation ("see C3"). *Checked* means `tools/validate.py` enforces it.
 > **E3.** Every step's output is a direct input later, or a deliverable named in
 > the protocol's `result`.
 >
+> **D9.** Prefer accuracy over convenience; where convenience has to win, say so.
+>
 > **G1.** Run the validator — and remember it cannot check most of the above.
 
 ## A. Where new content belongs
@@ -73,9 +75,10 @@ citation ("see C3"). *Checked* means `tools/validate.py` enforces it.
   the one choosing it. A reference does; a typing scheme doesn't.
 - **C8.** Don't split one pass over the data. Read assessment and trimming are one
   step because one tool run produces both the report and the cleaned reads.
-- **C9.** Restrict `methods` to what applies. Under `selection: multiple`, every
-  listed method must be runnable *alongside* the others — never offer exclusive
-  alternatives as checkboxes.
+- **C9.** Restrict `methods` to what applies, and list them in preferred order,
+  most accurate first (D9). Under `selection: multiple`, every listed method must
+  be runnable *alongside* the others — never offer exclusive alternatives as
+  checkboxes.
 - **C10.** `optional: true` means the protocol still answers its question without
   the step, not that the step is often skipped.
 - **C11.** Step notes are for this protocol only; method guidance goes in the
@@ -96,6 +99,14 @@ citation ("see C3"). *Checked* means `tools/validate.py` enforces it.
   none; name alone where there is nothing. Never invent a URL.
 - **D7.** Local policy goes in a closing `> **Placeholder.**` note, not invented.
 - **D8.** Say what the method cannot establish.
+- **D9.** Prefer accuracy over convenience. Make the more accurate route the
+  default in `use_when` and list it first in a step's `methods`: identify species
+  from an assembly, not from reads, wherever an assembly exists or can be
+  produced. Where a less accurate route is standard because the better one is
+  often impossible — variant calling from assemblies rather than from reads
+  against a reference — say both things: that it is less accurate, and that it is
+  the right choice when the reads are not available. The balance is a judgment,
+  so record it on the page instead of leaving the reader to guess.
 
 ## E. Data types
 

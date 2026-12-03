@@ -26,30 +26,29 @@ steps:
       hybrid species can show excess heterozygous calls for reasons other than
       contamination, so interpret a screening result together with the variant
       calls rather than on its own.
-  - operation: species-identification
-    title: Species identification
-    summary: Establish the species, which decides the clade scheme and the expected distances.
-    methods: [read-based-taxonomic-classification]
-    optional: true
-    notes: >-
-      Recommended for genera whose members share most of their genome, where a
-      presumptive laboratory identification may not resolve the species.
   - operation: genome-assembly-and-variant-calling
-    title: Assembly for subtyping
-    summary: Assemble genomes for the steps that need assembled sequence.
+    title: Genome assembly
+    summary: Assemble genomes for the steps that work from assembled sequence.
     methods: [de-novo-assembly]
     optional: true
     notes: >-
-      Scheme-based subtyping and whole-genome identity species confirmation both
-      read assembled sequence rather than reads.
+      Species identification and scheme-based subtyping both read assembled
+      sequence rather than reads, and both are more accurate from it. Assemble
+      even where nothing else in the protocol needs it, unless the data will not
+      support an assembly. The variant calls made later remain the basis of the
+      tree and the distances.
   - operation: species-identification
-    title: Species confirmation from assemblies
-    summary: Resolve species calls that reads alone left ambiguous.
-    methods: [assembly-based-species-identification]
+    title: Species identification
+    summary: Establish the species from the assembly, falling back to reads where there is none.
+    methods: [assembly-based-species-identification, read-based-taxonomic-classification]
     optional: true
     notes: >-
-      Recommended for the genera of concern, where close relatives share most of
-      their genome and the species boundary decides which clade scheme applies.
+      Identify from the assembly wherever one exists: whole-genome identity
+      resolves close relatives that reads leave ambiguous, and the species
+      decides the scheme, the reference, the mask, and the distance expected
+      between linked cases. Use read-based classification where no assembly
+      could be produced, or to characterize a sample that looks mixed, and say
+      which route produced each call.
   - operation: subtyping
     title: Subtyping
     summary: Group the samples, and label them where a clade scheme exists.

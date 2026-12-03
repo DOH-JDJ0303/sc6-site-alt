@@ -35,7 +35,10 @@ steps:
     notes: >-
       Usually unnecessary for a targeted assay, where the amplicon scheme fixes
       the target. Worth running for metagenomic or untargeted sequencing, and
-      where co-infection would change the interpretation.
+      where co-infection would change the interpretation. Reads are the route
+      here because this protocol produces consensus genomes rather than
+      assemblies; where a de novo assembly is produced, identify from it
+      instead.
   - operation: genome-assembly-and-variant-calling
     title: Consensus genome generation
     summary: Produce one sequence per sample, or one per segment.

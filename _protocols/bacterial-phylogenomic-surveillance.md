@@ -30,33 +30,29 @@ steps:
       mixed, or contaminated isolates here rather than dropping them silently,
       since a contaminated read set inflates distances and can place an isolate
       outside a cluster it belongs to.
-  - operation: species-identification
-    title: Species identification
-    summary: Establish the species before anything species-specific is chosen.
-    methods: [read-based-taxonomic-classification]
-    optional: true
-    notes: >-
-      Recommended whenever the species was assigned presumptively in the
-      laboratory, since the scheme, the reference, the mask, and the distance
-      expected between linked cases all follow from it.
   - operation: genome-assembly-and-variant-calling
-    title: Assembly for subtyping
-    summary: Assemble genomes for the steps that need assembled sequence.
+    title: Genome assembly
+    summary: Assemble genomes for the steps that work from assembled sequence.
     methods: [de-novo-assembly]
     optional: true
     notes: >-
-      Scheme-based subtyping and assembly-based species confirmation both read
-      assembled sequence rather than reads, so they need this step: the common
-      MLST and cgMLST tools take a FASTA assembly, as does GAMBIT. The variant
-      calls made later remain the basis of the tree and the distances.
+      Species identification and scheme-based subtyping both read assembled
+      sequence rather than reads, and both are more accurate from it. Assemble
+      even where nothing else in the protocol needs it, unless the data will not
+      support an assembly. The variant calls made later remain the basis of the
+      tree and the distances.
   - operation: species-identification
-    title: Species confirmation from assemblies
-    summary: Resolve species calls that reads alone left ambiguous.
-    methods: [assembly-based-species-identification]
+    title: Species identification
+    summary: Establish the species from the assembly, falling back to reads where there is none.
+    methods: [assembly-based-species-identification, read-based-taxonomic-classification]
     optional: true
     notes: >-
-      Use where read-based classification returned a genus or split an isolate
-      between close relatives, and record which isolates needed it.
+      Identify from the assembly wherever one exists: whole-genome identity
+      resolves close relatives that reads leave ambiguous, and the species
+      decides the scheme, the reference, the mask, and the distance expected
+      between linked cases. Use read-based classification where no assembly
+      could be produced, or to characterize a sample that looks mixed, and say
+      which route produced each call.
   - operation: subtyping
     title: Subtyping
     summary: Group the samples into subtypes before choosing a reference for each group.
@@ -150,7 +146,7 @@ This protocol compares whole genomes to measure relatedness between isolates. It
 
 It serves two questions along one path. The relatedness question — are these cases related to each other — ends at the interpretation step. The descriptive question — what species and subtypes were found, in what sample types and facilities — selects from the specimen roster at the start and ends at the group summary instead. Both run the same required spine, tree and distances included: the descriptive route differs in how it selects samples and what it reports, not in how much of the analysis it skips. The tree earns its place there too, since it is what resolves a specimen that subtyping cannot place.
 
-Subtyping comes before reference selection because the groups it forms decide which reference each group is analyzed against. Reference-based SNP calling compares samples against one reference, and a reference only maps well across closely related samples: run on a collection spanning several lineages, the shared core shrinks to what the most distant samples have in common, and the distances that come out of it understate the differences they are meant to measure. Subtype first, then analyze each group against a reference matched to it, and keep in mind that distances from two groups analyzed against different references are not comparable with each other.
+Assembly and species identification come first, because the species decides the scheme a subtype is assigned from, and an assembly is what both a species call and a scheme-based call are read from accurately. Subtyping then comes before reference selection, because the groups it forms decide which reference each group is analyzed against. Reference-based SNP calling compares samples against one reference, and a reference only maps well across closely related samples: run on a collection spanning several lineages, the shared core shrinks to what the most distant samples have in common, and the distances that come out of it understate the differences they are meant to measure. Subtype first, then analyze each group against a reference matched to it, and keep in mind that distances from two groups analyzed against different references are not comparable with each other.
 
 Both results depend on how much of each genome could be compared, so the core alignment size is reported with them.
 
