@@ -22,17 +22,15 @@ steps:
     notes: >-
       Reconcile repeat sequencing of the same isolate before analysis, so one
       isolate contributes one result to the counts.
-  - operation: quality-assessment
-    title: Read quality assessment
-    summary: Review read quality and flag the isolates that fail.
-    methods: [read-quality-assessment, contamination-screening]
+  - operation: read-processing
+    title: Read processing
+    summary: Assess the reads and trim them, recording which isolates could not be evaluated.
+    methods: [read-quality-assessment, contamination-screening, quality-and-adapter-trimming]
     notes: >-
-      Isolates that fail here become the "could not be evaluated" category in
-      the final summary, so record them rather than dropping them silently.
-  - operation: read-preprocessing
-    title: Read preprocessing
-    summary: Trim adapters and low-quality bases.
-    methods: [quality-and-adapter-trimming]
+      Assessing and trimming are one pass over the data: a tool such as fastp
+      writes the cleaned reads and the quality report together. Isolates that
+      fail here become the "could not be evaluated" category in the final
+      summary, so record them rather than dropping them silently.
   - operation: species-identification
     title: Species identification
     summary: Verify the species before choosing a reference or a database.
@@ -56,7 +54,7 @@ steps:
       route only if the workflow calls for variant data, or if mutation-based
       analysis is the main aim. Hybrid assembly additionally shows whether a
       gene sits on a plasmid or the chromosome.
-  - operation: quality-assessment
+  - operation: assembly-assessment
     title: Assembly quality assessment
     summary: Review assembly quality before carrying it into gene detection.
     methods: [assembly-quality-assessment]
@@ -98,6 +96,7 @@ steps:
     title: Outbreak summary and interpretation
     summary: Count isolates carrying each determinant and summarize by time or place.
     methods: [amr-outbreak-summary]
+
 ---
 This protocol identifies the resistance determinants present in a defined set of outbreak isolates. It is a gene-targeted analysis, not a relatedness analysis: it says what the isolates carry, not whether they are related to one another. That second question is answered by the bacterial phylogenomic surveillance protocol, and the two are usually run together, because a shared resistance gene means something different in closely related isolates than in unrelated ones.
 

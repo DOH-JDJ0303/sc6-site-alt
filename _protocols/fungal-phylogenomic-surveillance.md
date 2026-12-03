@@ -17,18 +17,15 @@ steps:
     notes: >-
       Select cases with contextual isolates to judge relatedness, or every
       specimen meeting the inclusion criteria to describe a defined population.
-  - operation: quality-assessment
-    title: Read quality assessment
-    summary: Review read quality and screen for contamination.
-    methods: [read-quality-assessment, contamination-screening]
+  - operation: read-processing
+    title: Read processing
+    summary: Assess the reads and trim them, recording which isolates are fit to use.
+    methods: [read-quality-assessment, contamination-screening, quality-and-adapter-trimming]
     notes: >-
-      Diploid and hybrid species can show excess heterozygous calls for reasons
-      other than contamination, so interpret a screening result together with
-      the variant calls rather than on its own.
-  - operation: read-preprocessing
-    title: Read preprocessing
-    summary: Trim adapters and low-quality bases from the reads.
-    methods: [quality-and-adapter-trimming]
+      Assessing and trimming are usually one pass over the data. Diploid and
+      hybrid species can show excess heterozygous calls for reasons other than
+      contamination, so interpret a screening result together with the variant
+      calls rather than on its own.
   - operation: species-identification
     title: Species identification
     summary: Establish the species, which decides the clade scheme and the expected distances.

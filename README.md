@@ -150,7 +150,7 @@ submitter:                                          # optional credit, shown on 
   email: jane.doe@example.gov           # optional, links the name
   github: janedoe                       # optional
 steps:
-  - operation: read-preprocessing
+  - operation: read-processing
     methods: [quality-and-adapter-trimming, amplicon-primer-trimming]
     # multi-select operation: reader picks one or more, applied in this order
   - operation: genome-assembly-and-variant-calling

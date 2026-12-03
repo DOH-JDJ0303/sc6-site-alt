@@ -1,12 +1,15 @@
 ---
 title: Quality and adapter trimming
-operation: read-preprocessing
+operation: read-processing
 requires: [raw-reads]
 produces: [clean-reads]
 summary: Trim adapter sequence and low-quality bases from reads.
 avoid_when:
   - when: The reads are long reads from Nanopore or PacBio, which are filtered by length and accuracy rather than trimmed.
     use: long-read-filtering
+combine_with:
+  - use: read-quality-assessment
+    why: One pass of a tool such as fastp writes the trimmed reads and the quality report together, so this is usually the same invocation rather than a second one.
 use_when:
   - Reads may contain adapter sequence, which is true of almost all Illumina libraries.
   - Base quality drops toward read ends or varies between runs.

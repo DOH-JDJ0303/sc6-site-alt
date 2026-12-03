@@ -20,18 +20,16 @@ steps:
       To describe what was found across a defined population, select every
       specimen meeting the inclusion criteria from the roster, so the counts have
       a defensible denominator.
-  - operation: quality-assessment
-    title: Read quality assessment
-    summary: Confirm each isolate has enough high-quality sequence from one organism.
-    methods: [read-quality-assessment, contamination-screening]
+  - operation: read-processing
+    title: Read processing
+    summary: Assess the reads and trim them, recording which isolates are fit to use.
+    methods: [read-quality-assessment, contamination-screening, quality-and-adapter-trimming]
     notes: >-
-      Flag failed, mixed, or contaminated isolates before they reach variant
-      calling. A contaminated read set inflates distances and can place an
-      isolate outside a cluster it belongs to.
-  - operation: read-preprocessing
-    title: Read preprocessing
-    summary: Trim adapters and low-quality bases.
-    methods: [quality-and-adapter-trimming]
+      Assessing and trimming are one pass over the data: a tool such as fastp
+      writes the cleaned reads and the quality report together. Flag failed,
+      mixed, or contaminated isolates here rather than dropping them silently,
+      since a contaminated read set inflates distances and can place an isolate
+      outside a cluster it belongs to.
   - operation: species-identification
     title: Species identification
     summary: Establish the species before anything species-specific is chosen.

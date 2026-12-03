@@ -1,6 +1,6 @@
 ---
 title: Reference selection
-order: 6
+order: 5
 summary: Choose the reference genome that reads will be compared against.
 inputs: [Candidate reference genomes, Species assignment, Raw sequencing reads (method-dependent)]
 outputs: [Reference genome (FASTA)]

@@ -1,6 +1,6 @@
 ---
 title: Contamination screening
-operation: quality-assessment
+operation: read-processing
 requires:
   - [raw-reads, clean-reads, long-reads, clean-long-reads]   # any one: short or long reads
 produces: [qc-report]

@@ -1,6 +1,6 @@
 ---
 title: Subtyping
-order: 5
+order: 4
 selection: multiple   # a distance-based grouping and a scheme label answer different needs
 summary: Group samples into subtypes, either by sequence distance or by a defined scheme.
 inputs: [Clean reads, genome assemblies, or consensus genomes; a typing scheme for the scheme-based route]

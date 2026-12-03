@@ -17,18 +17,16 @@ steps:
     notes: >-
       Select cases with contextual genomes to judge relatedness, or every
       specimen meeting the inclusion criteria to describe a defined population.
-  - operation: quality-assessment
-    title: Read quality assessment
-    summary: Review read quality and coverage across the genome.
-    methods: [read-quality-assessment, contamination-screening]
+  - operation: read-processing
+    title: Read processing
+    summary: Assess the reads and trim adapters and primers, recording coverage per sample.
+    methods: [read-quality-assessment, contamination-screening, quality-and-adapter-trimming, amplicon-primer-trimming]
     notes: >-
-      Amplicon dropouts leave regions uncovered, which become ambiguous
-      positions in the consensus. Record per-sample coverage, since it decides
-      how much sequence is comparable between samples.
-  - operation: read-preprocessing
-    title: Read preprocessing
-    summary: Trim adapters, low-quality bases, and amplicon primers where used.
-    methods: [quality-and-adapter-trimming, amplicon-primer-trimming]
+      Assessing and trimming are one pass over the data. Amplicon dropouts
+      leave regions uncovered, which become ambiguous positions in the
+      consensus, so record per-sample coverage here: it decides how much
+      sequence is comparable between samples. Trim primers for amplicon
+      libraries, or primer-derived variants will appear as real ones.
   - operation: species-identification
     title: Species identification
     summary: Confirm which virus the reads came from.

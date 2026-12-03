@@ -1,6 +1,6 @@
 ---
 title: Long-read filtering
-operation: read-preprocessing
+operation: read-processing
 requires: [long-reads]
 produces: [clean-long-reads]
 summary: Remove the shortest and least accurate long reads before assembly.

@@ -25,22 +25,17 @@ steps:
       and period. Horizontal transfer is identified by finding the same plasmid
       in unrelated hosts, so a collection restricted to one species or one
       sequence type cannot show it.
-  - operation: quality-assessment
-    title: Read quality assessment
-    summary: Confirm each read set covers the genome and contains one organism.
-    methods: [read-quality-assessment, contamination-screening]
+  - operation: read-processing
+    title: Read processing
+    summary: Assess and prepare both read types, recording which isolates are fit to use.
+    methods: [read-quality-assessment, contamination-screening, quality-and-adapter-trimming, long-read-filtering]
     notes: >-
-      Assess both short and long reads. Contamination matters more than usual
-      here: reads from a second organism can be assembled into contigs that are
-      then assigned as plasmids.
-  - operation: read-preprocessing
-    title: Read preprocessing
-    summary: Trim adapters and low-quality bases.
-    methods: [quality-and-adapter-trimming, long-read-filtering]
-    notes: >-
-      Trim the short reads and filter the long reads. Length is what resolves
-      the repeats that fragment plasmid assemblies, so prefer keeping long reads
-      over keeping many.
+      Assess both short and long reads, and prepare each in the way that suits
+      it: short reads are trimmed, long reads filtered by length and accuracy.
+      Length is what resolves the repeats that fragment plasmid assemblies, so
+      prefer keeping long reads over keeping many. Contamination matters more
+      than usual here, since reads from a second organism can be assembled into
+      contigs that are then assigned as plasmids.
   - operation: genome-assembly-and-variant-calling
     title: Bacterial genome assembly
     summary: Assemble each genome, resolving plasmids where possible.
@@ -51,7 +46,7 @@ steps:
       long-read-only assembly is acceptable, but plasmids will be fragmented or
       less accurate, and every plasmid call that follows inherits that
       limitation.
-  - operation: quality-assessment
+  - operation: assembly-assessment
     title: Assembly quality assessment
     summary: Check assembly length and contiguity against the species.
     methods: [assembly-quality-assessment]
@@ -180,6 +175,7 @@ steps:
     title: Epidemiological cross-reference
     summary: Judge transfer against bacterial relatedness and the epi data.
     methods: [plasmid-transfer-assessment]
+
 ---
 Plasmids and other mobile genetic elements move between bacterial lineages, so an outbreak can be driven by an element rather than by a strain. A plasmid-associated outbreak looks unremarkable in a conventional phylogeny: the isolates are not closely related, and nothing links them until the plasmids they carry are compared directly.
 

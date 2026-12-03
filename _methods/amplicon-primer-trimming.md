@@ -1,6 +1,6 @@
 ---
 title: Amplicon primer trimming
-operation: read-preprocessing
+operation: read-processing
 requires:
   - [raw-reads, clean-reads]   # any one: runs on raw or quality-trimmed reads
   - primer-scheme

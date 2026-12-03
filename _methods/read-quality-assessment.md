@@ -1,6 +1,6 @@
 ---
 title: Read quality assessment
-operation: quality-assessment
+operation: read-processing
 requires:
   - [raw-reads, clean-reads, long-reads, clean-long-reads]   # any one: short or long reads, before or after preprocessing
 produces: [qc-report]
@@ -15,8 +15,6 @@ avoid_when:
 combine_with:
   - use: contamination-screening
     why: Run both on the same reads. Good quality metrics say nothing about whether the reads are from the right organism.
-  - use: assembly-quality-assessment
-    why: Add it after assembly, since reads that pass quality checks can still assemble poorly.
 implementations:
   - name: FastQC
     url: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
@@ -30,6 +28,8 @@ Read counts, base quality distributions, read length, duplication, and adapter c
 What matters is depth over the genome, not read count alone. Estimate it from the total bases passing quality divided by the expected genome size for the species, and judge evenness too: a sample can reach adequate average depth while leaving regions uncovered, which later shows up as missing positions dropped from a core alignment.
 
 Long reads are assessed on the same principle but different numbers: the read length distribution and the per-read accuracy matter more than per-base quality, and N50 of the read set predicts whether an assembly will resolve repeats and plasmids.
+
+Assembled data needs its own check afterwards, since reads that pass here can still assemble poorly; that is assembly assessment, a separate operation.
 
 Record the decision for every sample, not just the metrics. A sample that failed, was re-sequenced, or was carried forward with a caveat each needs to be identifiable later.
 

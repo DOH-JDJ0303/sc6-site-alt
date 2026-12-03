@@ -1,6 +1,6 @@
 ---
 title: Species identification
-order: 4
+order: 3
 summary: Determine which organism each sample contains before anything species-specific is chosen.
 inputs: [Clean reads, or genome assemblies]
 outputs: [Species assignment per sample]
