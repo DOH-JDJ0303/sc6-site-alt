@@ -19,18 +19,12 @@ contextual-samples:
 epi-data:
   name: Epi data
   description: Case context used for interpretation, such as collection date, location, exposures, and the links between cases. Distinct from the specimen roster, which enumerates the specimens a count is taken over.
-sample-set:
-  name: Selected samples
-  description: The investigation and contextual samples chosen for the analysis.
 candidate-references:
   name: Candidate reference genomes
   description: Assembled genomes a reference may be chosen from, such as closed genomes for the species in a public database.
 clean-reads:
   name: Clean reads
   description: Reads after trimming and quality filtering (FASTQ).
-mask-regions:
-  name: Mask regions
-  description: Reference coordinates to exclude from comparison (BED).
 consensus-genomes:
   name: Consensus genomes
   description: One consensus sequence per sample (FASTA).
@@ -43,9 +37,6 @@ full-alignment:
 snp-alignment:
   name: SNP-only alignment
   description: Alignment of variable sites only.
-recombination-free-alignment:
-  name: Recombination-filtered alignment
-  description: Alignment with recombinant regions removed.
 tree:
   name: Phylogenetic tree
   description: Tree with branch lengths in substitutions per site (Newick).

@@ -2,7 +2,7 @@
 title: Clonal frame inference
 operation: recombination-filtering
 requires: [full-alignment, tree]
-produces: [recombination-free-alignment]
+produces: [full-alignment]   # the same alignment, with recombinant regions masked
 summary: Model recombination along a fixed tree with a hidden Markov model and infer the clonal genealogy.
 use_when:
   - You need estimates of recombination parameters, such as the rate of recombination relative to mutation.

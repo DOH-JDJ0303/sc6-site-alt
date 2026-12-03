@@ -29,7 +29,7 @@ What matters is depth over the genome, not read count alone. Estimate it from th
 
 Long reads are assessed on the same principle but different numbers: the read length distribution and the per-read accuracy matter more than per-base quality, and N50 of the read set predicts whether an assembly will resolve repeats and plasmids.
 
-Assembled data needs its own check afterwards, since reads that pass here can still assemble poorly; that is assembly assessment, a separate operation.
+Assembled data needs its own check afterwards, since reads that pass here can still assemble poorly; that check is part of assembling.
 
 Record the decision for every sample, not just the metrics. A sample that failed, was re-sequenced, or was carried forward with a caveat each needs to be identifiable later.
 

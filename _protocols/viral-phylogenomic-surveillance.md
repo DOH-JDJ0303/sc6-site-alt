@@ -103,3 +103,12 @@ Where the question is whether specific cases are linked, interpret the tree and
 distances together with collection dates, locations, and exposures, and record
 the sequencing assay, quality review, reference, alignment and filtering
 choices, and tree and distance methods with the results.
+
+### Sequencing and analysis record
+
+Record, alongside the results: the sequencing assay and amplicon scheme, the read
+quality review and per-sample coverage, the reference used for consensus calling
+and the thresholds applied to ambiguous positions, the clade or lineage dataset
+and its version, and the alignment, tree, and distance methods with their
+versions. For segmented genomes, record which segments were analyzed and
+whether each tree was built separately.

@@ -35,3 +35,5 @@ Assemblies usually need manual curation before they can be aligned:
 3. **Order and orient contigs.** Place contigs in a consistent order and strand, for example by matching them to a related genome. For segmented viruses, assign each contig to its segment.
 4. **Trim ends.** Remove low-coverage or adapter-containing sequence at contig ends.
 5. **Produce one sequence per sample (or per segment)** for the genome alignment step.
+
+Check the result before using it: total length, contig count, and N50 against what is expected for the identified species, with QUAST or CheckM2. An assembly much larger than expected suggests contamination or uncollapsed duplication; much smaller suggests insufficient depth or a wrong species assignment. Contiguity fails quietly and matters for what follows — a gene split across two contigs can be missed by a resistance gene search, and plasmid contigs cannot be assigned confidently in a fragmented assembly — so record the metrics per isolate and treat an absent call from a poor assembly as unresolved rather than negative.

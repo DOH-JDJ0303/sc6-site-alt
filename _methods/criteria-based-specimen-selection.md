@@ -2,7 +2,7 @@
 title: Criteria-based specimen selection
 operation: sample-selection
 requires: [raw-reads, specimen-roster]
-produces: [sample-set]
+produces: [raw-reads]   # the selected subset of the same reads
 summary: Select the specimens that meet the investigation's stated criteria from the roster, and reconcile repeat sequencing of the same specimen.
 use_when:
   - The analysis has to describe a defined population, such as every eligible specimen in a date range, facility, or investigation.

@@ -32,11 +32,19 @@ method covers an approach, with the tools as `implementations`. Scheme-based
 subtyping is one method listing MLST, cgMLST, and clade datasets, because the
 choice a reader faces is distance-versus-scheme, not tool-versus-tool.
 
-**A4. Two protocols must differ in their required steps.** Protocols share
-operations by design, so overlap is expected and is not duplication. But if one
-protocol's required steps are a subset of another's and it differs only by
-optional steps, it is a route through that protocol, not a protocol of its own —
-merge it.
+**A4. Two protocols for the same organisms must differ in their required steps.**
+Protocols share operations by design, so overlap is expected and is not
+duplication. If one protocol's required steps are a subset of another's *for the
+same organism group and with the same methods available*, and it differs only by
+optional steps, it is a route through that protocol rather than a protocol of its
+own — merge it.
+
+The organism qualifier is load-bearing. The bacterial, fungal, and viral
+surveillance protocols run the same sequence of operations, and the bacterial
+one's required operations are a subset of the fungal one's, but they are properly
+separate: how each step is performed differs enough between taxonomic domains to
+need its own methods, even though the steps themselves are universal. Compare
+required *methods*, not just operations, before concluding two protocols are one.
 
 **A5. One protocol can answer several questions.** Where two questions share a
 path and diverge only at the end, make both terminal steps optional and let each
@@ -166,8 +174,21 @@ context, collection dates are the subset used to calibrate a tree.
 **E2. Keep slugs unique across collections.** A method and a data type with the
 same slug make "produces" read as circular.
 
-**E3. A produced type is consumed or terminal.** Either a later method requires
-it, or it is something the reader takes away, named in a protocol's `result`.
+**E3. A step's output has to go somewhere.** Every step produces at least one
+data type that a later method requires, or is a terminal step whose output the
+reader takes away, named in the protocol's `result`. Two corollaries:
+
+- **A step that transforms its input declares the same type both ways.** Masking
+  an alignment takes an alignment and hands on an alignment; masking a reference
+  hands on a reference; selecting samples hands on the same reads, fewer of them.
+  Do not invent a type for the intermediate state — the transformation is
+  described in prose, and a separate type only forces every later method to list
+  both.
+- **A report nothing consumes never justifies a step.** If a step's only output
+  is a record, it is part of the step that produced the thing being recorded:
+  checking an assembly is part of assembling it, and read quality is part of read
+  processing. The report can still be produced alongside a consumed output — it
+  just cannot be the reason a step exists.
 
 **E4. Distinguish absence from missing data.** Where a type records findings, its
 description says that "looked for and not found" and "could not be evaluated" are

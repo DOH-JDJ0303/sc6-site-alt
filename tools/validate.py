@@ -230,6 +230,15 @@ if unanswered:
     print("Note: protocols not linked from any question:", ", ".join(unanswered))
 if unused:
     print("Note: methods not explicitly specified by any protocol:", ", ".join(unused))
+
+# Conventions E3: a produced type that nothing requires is either a terminal
+# deliverable or a sign that a step exists only to produce a record.
+produced = {k for m in methods.values() for k in keys(m.get("produces"))}
+needed = {k for m in methods.values() for k in keys(m.get("requires"))}
+dangling = sorted(produced - needed)
+if dangling:
+    print("Note: data types produced but never required (terminal deliverables, or "
+          "see conventions E3):", ", ".join(dangling))
 for w in warnings:
     print("Warning:", w)
 if errors:

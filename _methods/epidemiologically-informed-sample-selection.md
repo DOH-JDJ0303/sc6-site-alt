@@ -2,7 +2,7 @@
 title: Epidemiologically informed sample selection
 operation: sample-selection
 requires: [raw-reads, contextual-samples, epi-data]
-produces: [sample-set]
+produces: [raw-reads]   # the selected subset of the same reads
 summary: Choose the cases under investigation together with contextual samples that provide the comparison the question needs.
 use_when:
   - You are investigating a defined set of cases, such as a suspected cluster or an exposure under review.

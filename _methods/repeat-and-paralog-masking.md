@@ -2,7 +2,7 @@
 title: Repeat and paralog masking
 operation: site-masking
 requires: [reference-genome]
-produces: [mask-regions]
+produces: [reference-genome]   # the same reference, with the masked regions excluded
 summary: Mask repetitive and duplicated regions of a reference so reads cannot map ambiguously.
 use_when:
   - The genome contains gene families, duplicated genes, or other repeats, as is common in fungi.

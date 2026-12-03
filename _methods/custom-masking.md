@@ -2,7 +2,7 @@
 title: Custom masking
 operation: site-masking
 requires: [reference-genome]
-produces: [mask-regions]
+produces: [reference-genome]   # the same reference, with the masked regions excluded
 summary: Mask regions you define yourself in a BED file, such as genes known to be unreliable for your species.
 use_when:
   - Published analyses of your species exclude specific genes or regions, such as PE/PPE genes in Mycobacterium tuberculosis.

@@ -2,7 +2,7 @@
 title: Maximum likelihood phylogeny
 operation: phylogenetic-inference
 requires:
-  - [recombination-free-alignment, full-alignment, snp-alignment]   # any one
+  - [full-alignment, snp-alignment]   # recombination filtering hands on the same alignment type   # any one
 produces: [tree]
 summary: Find the tree that best explains the alignment under a substitution model, with branch lengths in substitutions per site.
 use_when:

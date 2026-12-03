@@ -11,10 +11,9 @@ routes:
     note: >-
       Take the descriptive route through the protocol: select every specimen
       meeting the inclusion criteria, subtype by a scheme where the label has to
-      travel, and end at the group summary rather than the relatedness
-      interpretation. The tree and distance steps stay available for the cases
-      where subtyping cannot resolve a grouping and phylogenetic placement is
-      needed.
+      travel, and report the group summary at the end instead of the relatedness
+      interpretation. The protocol builds a tree and distances on the way there,
+      which is what resolves a specimen that subtyping cannot place.
   - organisms: Fungi
     protocols:
       - protocol: fungal-phylogenomic-surveillance
@@ -35,6 +34,6 @@ routes:
 ---
 This is a descriptive question, and the answer is a table with denominators. Counts of what was sequenced describe sequencing practice; counts against the eligible specimens in each group describe the specimens.
 
-It is answered by the same protocol as the relatedness question for each organism, taking the descriptive route through it: roster-based selection at the start, subtyping in the middle, and the group summary at the end. Shared subtypes do not imply linked cases — for that, continue through the relatedness interpretation instead.
+It is answered by the same protocol as the relatedness question for each organism, taking the descriptive route through it: roster-based selection at the start, subtyping in the middle, and the group summary at the end rather than the relatedness interpretation. The rest of the path is the same, so the analysis produces a tree and distances whether or not the answer needs them. Shared subtypes do not imply linked cases — for that, continue through the relatedness interpretation instead.
 
 The roster-based selection, subtyping, and group summary steps come from a protocol outline contributed by Andrew Lang.

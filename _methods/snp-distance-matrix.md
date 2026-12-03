@@ -2,7 +2,7 @@
 title: SNP distance matrix
 operation: pairwise-distance-calculation
 requires:
-  - [recombination-free-alignment, full-alignment, snp-alignment]   # any one
+  - [full-alignment, snp-alignment]   # any one; recombination filtering hands on the same type
 produces: [snp-distances]
 summary: Count pairwise SNP differences across every pair of samples in the alignment.
 use_when:

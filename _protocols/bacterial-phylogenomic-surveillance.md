@@ -132,8 +132,8 @@ steps:
     methods: [threshold-and-epi-interpretation]
     optional: true
     notes: >-
-      For the relatedness question. Skip it when the analysis is purely
-      descriptive and ends at the group summary below.
+      For the relatedness question. A purely descriptive analysis can end at the
+      group summary below instead, having still built the tree and distances.
   - operation: interpretation
     title: Summary by sample type and facility
     summary: Count specimens by species and subtype within each reporting group.
@@ -148,7 +148,7 @@ steps:
 ---
 This protocol compares whole genomes to measure relatedness between isolates. It is distinct from gene-targeted surveillance, such as detecting and tracking antimicrobial resistance genes. Bacteria recombine frequently, so the core SNP alignment is filtered for recombination before the final tree is built.
 
-It serves two questions along one path. The relatedness question — are these cases related to each other — runs the full path and ends at the interpretation step. The descriptive question — what species and subtypes were found, in what sample types and facilities — selects from the specimen roster at the start and ends at the group summary, and needs neither a tree nor distances. The steps in between are shared, which is why they are one protocol rather than two.
+It serves two questions along one path. The relatedness question — are these cases related to each other — ends at the interpretation step. The descriptive question — what species and subtypes were found, in what sample types and facilities — selects from the specimen roster at the start and ends at the group summary instead. Both run the same required spine, tree and distances included: the descriptive route differs in how it selects samples and what it reports, not in how much of the analysis it skips. The tree earns its place there too, since it is what resolves a specimen that subtyping cannot place.
 
 Subtyping comes before reference selection because the groups it forms decide which reference each group is analyzed against. Reference-based SNP calling compares samples against one reference, and a reference only maps well across closely related samples: run on a collection spanning several lineages, the shared core shrinks to what the most distant samples have in common, and the distances that come out of it understate the differences they are meant to measure. Subtype first, then analyze each group against a reference matched to it, and keep in mind that distances from two groups analyzed against different references are not comparable with each other.
 

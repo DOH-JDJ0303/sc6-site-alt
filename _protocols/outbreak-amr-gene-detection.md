@@ -47,22 +47,17 @@ steps:
     notes: Skip for a de novo assembly approach. Record the reference used either way.
   - operation: genome-assembly-and-variant-calling
     title: Assembly or variant calling
-    summary: Produce the sequence representation the AMR workflow requires.
+    summary: Produce the sequence the AMR workflow requires, and check it.
     methods: [de-novo-assembly, hybrid-genome-assembly, reference-based-snp-calling]
     notes: >-
+      Where an assembly is produced, check its length and contiguity as part of
+      this step: a gene split across contigs can be reported as a partial hit
+      or missed entirely, so a poor assembly produces false absences rather
+      than obvious failures.
       Most gene detection workflows take assemblies. Choose a reference-based
       route only if the workflow calls for variant data, or if mutation-based
       analysis is the main aim. Hybrid assembly additionally shows whether a
       gene sits on a plasmid or the chromosome.
-  - operation: assembly-assessment
-    title: Assembly quality assessment
-    summary: Review assembly quality before carrying it into gene detection.
-    methods: [assembly-quality-assessment]
-    optional: true
-    notes: >-
-      Contiguity matters here: a gene split across contigs can be reported as a
-      partial hit or missed entirely, so poor assemblies produce false
-      absences rather than obvious failures.
   - operation: amr-gene-detection
     title: Resistance determinant detection
     summary: Analyze each evaluable isolate with the validated workflow and database.

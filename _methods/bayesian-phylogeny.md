@@ -2,7 +2,7 @@
 title: Bayesian phylogeny
 operation: phylogenetic-inference
 requires:
-  - [recombination-free-alignment, full-alignment, snp-alignment]   # any one
+  - [full-alignment, snp-alignment]   # any one; recombination filtering hands on the same type
   - collection-dates
 produces: [dated-tree]
 summary: Jointly estimate a time-scaled tree, molecular clock, and population model, with uncertainty on every estimate.

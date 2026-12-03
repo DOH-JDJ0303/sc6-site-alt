@@ -2,7 +2,7 @@
 title: Mobile element masking
 operation: site-masking
 requires: [reference-genome]
-produces: [mask-regions]
+produces: [reference-genome]   # the same reference, with the masked regions excluded
 summary: Mask prophages, insertion sequences, and other mobile elements in a bacterial reference.
 use_when:
   - The organism is a bacterium whose genomes carry prophages, insertion sequences, or other horizontally acquired elements.

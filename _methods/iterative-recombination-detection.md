@@ -2,7 +2,7 @@
 title: Iterative recombination detection
 operation: recombination-filtering
 requires: [full-alignment]
-produces: [recombination-free-alignment, tree]
+produces: [full-alignment, tree]   # the same alignment, with recombinant regions masked
 summary: Alternate between tree building and detecting regions of elevated SNP density until the result converges.
 use_when:
   - Samples are closely related, such as a single lineage or outbreak sharing a recent common ancestor.

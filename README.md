@@ -113,7 +113,7 @@ Longer explanation in Markdown.
 title: Maximum likelihood phylogeny
 operation: phylogenetic-inference   # slug of the operation it performs
 requires:                           # all entries needed; a nested list = any one of
-  - [recombination-free-alignment, full-alignment, snp-alignment]
+  - [full-alignment, snp-alignment]
 produces: [tree]
 summary: One-sentence description.
 use_when:                           # required when the operation has other methods
@@ -283,5 +283,8 @@ method belongs to its step's operation, that every step has a `title` and a `sum
 input is required by a method the protocol offers, that every protocol has at least one complete path,
 that every method sharing an operation with others has `use_when` guidance, and that
 `combine_with` partners share an operation set to `selection: multiple`. Path counts
-include every combination readers can select in multi-select steps. Unresolved
+include every combination readers can select in multi-select steps. It also notes
+data types that are produced but never required, which are either terminal
+deliverables or a sign that a step exists only to produce a record (see
+[conventions](conventions.md) E3). Unresolved
 references also show in red on the built pages.

@@ -38,22 +38,18 @@ steps:
       contigs that are then assigned as plasmids.
   - operation: genome-assembly-and-variant-calling
     title: Bacterial genome assembly
-    summary: Assemble each genome, resolving plasmids where possible.
+    summary: Assemble each genome, resolving plasmids where possible, and check the result.
     methods: [hybrid-genome-assembly, de-novo-assembly]
     notes: >-
+      Check length and contiguity per isolate as part of this step, and record
+      which isolates were assembled from short reads alone: contiguity decides
+      whether plasmid contigs can be assigned confidently, so their absent
+      plasmid calls are unresolved rather than negative.
       Hybrid assembly from short and long reads is the ideal, because it
       recovers plasmids as complete circular contigs. Short-read-only or
       long-read-only assembly is acceptable, but plasmids will be fragmented or
       less accurate, and every plasmid call that follows inherits that
       limitation.
-  - operation: assembly-assessment
-    title: Assembly quality assessment
-    summary: Check assembly length and contiguity against the species.
-    methods: [assembly-quality-assessment]
-    notes: >-
-      Contiguity decides whether plasmid contigs can be assigned confidently, so
-      record it per isolate and carry it into the interpretation of absent
-      plasmid calls.
   - operation: species-identification
     title: Species identification
     summary: Confirm the species of every isolate before comparing across them.
@@ -149,6 +145,16 @@ steps:
       identity and coverage also capture the gain, loss, and rearrangement that
       plasmids undergo. Reporting both avoids calling two plasmids nearly
       identical when they match closely over only part of their length.
+  - operation: phylogenetic-inference
+    title: Plasmid phylogeny
+    summary: Build a tree of the plasmid sequences, for comparison against the host tree.
+    methods: [maximum-likelihood-phylogeny]
+    optional: true
+    notes: >-
+      Only where enough plasmid sequence is conserved across the group for a
+      tree to have support. This is what the tanglegram comparison in the next
+      step compares against the bacterial tree; without it, plasmid presence on
+      the bacterial tree answers the same question more reliably.
   - operation: visualization
     title: Plasmid comparison and distribution
     summary: Draw the plasmid comparisons and the distribution of plasmids across genomes.

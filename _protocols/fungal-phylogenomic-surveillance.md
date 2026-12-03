@@ -112,3 +112,13 @@ The tree and the distances are read together with the epidemiological data in
 the final step. Record the sequencing assay, the quality review, the reference
 and mask used, the alignment and filtering choices, and the tree and distance
 methods alongside the results.
+
+### Sequencing and analysis record
+
+Record, alongside the results: the sequencing assay, the read quality review and
+which isolates failed it, the reference and any mask applied, the subtyping basis
+where samples were grouped — the scheme and its version, or the distance measure
+and threshold — the variant calling approach, and the tree and distance methods
+with their versions. Species-level expectations matter here too: note the species
+each isolate was confirmed as, since the distances that indicate linked cases
+differ between fungal species.
