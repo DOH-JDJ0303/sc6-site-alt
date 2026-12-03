@@ -79,6 +79,14 @@ bundle exec jekyll serve
 Then open http://localhost:4000. For GitHub Pages under a project path, set
 `baseurl: "/repo-name"` in `_config.yml`.
 
+## Conventions
+
+[`conventions.md`](conventions.md) records the rules this site is built on —
+where new content belongs, how steps are titled, what a method may claim — and is
+published at `/conventions/`. Read it before adding a protocol, or hand it to an
+AI assistant as instructions. The sections below are the field reference; the
+conventions are the judgment calls.
+
 ## Adding content
 
 The file name is the slug used for references (e.g. `_methods/time-scaled-phylogeny.md`
@@ -270,8 +278,9 @@ python3 tools/validate.py
 ```
 
 Checks that every operation, method, and data-type reference resolves, that each restricted
-method belongs to its step's operation, that step `title`/`summary` overrides and
-`input_notes` are text pointing at the protocol's own inputs, that every protocol has at least one complete path,
+method belongs to its step's operation, that every step has a `title` and a `summary` and that they and
+`input_notes` are text pointing at the protocol's own inputs, that every protocol
+input is required by a method the protocol offers, that every protocol has at least one complete path,
 that every method sharing an operation with others has `use_when` guidance, and that
 `combine_with` partners share an operation set to `selection: multiple`. Path counts
 include every combination readers can select in multi-select steps. Unresolved

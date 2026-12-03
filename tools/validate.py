@@ -11,7 +11,7 @@
   allows several methods per step (selection: multiple).
 - Data types resolve, and every protocol has at least one complete path.
 - A protocol's optional `submitter` has a name and only known fields.
-- Step `title`/`summary` overrides and `input_notes` are strings, and every
+- Every step has a `title` and a `summary`; they and `input_notes` are strings, and every
   `input_notes` key is one of the protocol's own inputs.
 - Every question has at least one route, each route names its pathogen group
   and lists protocols that exist (or are marked `planned`).
@@ -86,7 +86,9 @@ for slug, p in protocols.items():
         if step.get("selection") and step["selection"] not in SELECTIONS:
             errors.append(f"protocol '{slug}' step {i}: selection must be 'single' or 'multiple'")
         for field in ("title", "summary"):
-            if field in step and not isinstance(step[field], str):
+            if field not in step:
+                errors.append(f"protocol '{slug}' step {i}: needs a '{field}' (conventions C1)")
+            elif not isinstance(step[field], str):
                 errors.append(f"protocol '{slug}' step {i}: '{field}' must be text")
         for m in step.get("methods") or []:
             if m not in methods:
@@ -111,6 +113,19 @@ for slug, p in protocols.items():
     for k in keys(p.get("inputs")):
         if k not in types:
             errors.append(f"protocol '{slug}' inputs: unknown data type '{k}'")
+    # Every starting input is consumed by a method the protocol offers
+    # (conventions B2): an unused input is a promise the protocol does not keep.
+    consumed = set()
+    for step in p.get("steps") or []:
+        names = step.get("methods") or [s for s, m in methods.items()
+                                        if m.get("operation") == step.get("operation")]
+        for name in names:
+            consumed.update(keys((methods.get(name) or {}).get("requires")))
+    for k in keys(p.get("inputs")):
+        if k in types and k not in consumed:
+            errors.append(f"protocol '{slug}' inputs: '{k}' is not required by any method "
+                          f"this protocol offers (conventions B2)")
+
     # A note annotates one of the protocol's own starting inputs.
     notes = p.get("input_notes") or {}
     if not isinstance(notes, dict):
