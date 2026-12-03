@@ -122,29 +122,21 @@ steps:
       Annotating the tree with facility, unit, or collection period is often
       what makes a cluster legible to the people acting on it. Distinguish
       samples with missing data from samples where a trait was absent.
-  - operation: interpretation
-    title: Interpretation
-    summary: Identify epidemiologically and genomically linked cases.
-    methods: [threshold-and-epi-interpretation]
+  - operation: summary-and-interpretation
+    title: Summary and interpretation
+    summary: Produce the answer the analysis was run for.
+    methods: [threshold-and-epi-interpretation, stratified-count-summary]
     optional: true
     notes: >-
-      For the relatedness question. A purely descriptive analysis can end at the
-      group summary below instead, having still built the tree and distances.
-  - operation: interpretation
-    title: Summary by sample type and facility
-    summary: Count specimens by species and subtype within each reporting group.
-    methods: [stratified-count-summary]
-    optional: true
-    notes: >-
-      For the descriptive question: what was found, in what kinds of specimen,
-      and where. Report eligible, analyzed, and successfully subtyped counts for
-      every group, and read differences between groups against how many
-      specimens each contributed.
+      Select what the question needs. The relatedness question takes the
+      threshold and epi interpretation; the descriptive question takes the group
+      summary, reported with eligible, analyzed and successfully subtyped counts
+      per group. Both can belong to one answer.
 
 ---
 This protocol compares whole genomes to measure relatedness between isolates. It is distinct from gene-targeted surveillance, such as detecting and tracking antimicrobial resistance genes. Bacteria recombine frequently, so the core SNP alignment is filtered for recombination before the final tree is built.
 
-It serves two questions along one path. The relatedness question — are these cases related to each other — ends at the interpretation step. The descriptive question — what species and subtypes were found, in what sample types and facilities — selects from the specimen roster at the start and ends at the group summary instead. Both run the same required spine, tree and distances included: the descriptive route differs in how it selects samples and what it reports, not in how much of the analysis it skips. The tree earns its place there too, since it is what resolves a specimen that subtyping cannot place.
+It serves two questions along one path. They differ at the start, in how samples are selected, and at the end, in which summary or assessment is taken from the final step: the relatedness question takes the threshold and epi interpretation, the descriptive question the count by sample type and facility. In between, both run the same required spine, tree and distances included — the descriptive route differs in what it reports, not in how much of the analysis it skips, and the tree earns its place there too, since it is what resolves a specimen that subtyping cannot place.
 
 Assembly and species identification come first, because the species decides the scheme a subtype is assigned from, and an assembly is what both a species call and a scheme-based call are read from accurately. Subtyping then comes before reference selection, because the groups it forms decide which reference each group is analyzed against. Reference-based SNP calling compares samples against one reference, and a reference only maps well across closely related samples: run on a collection spanning several lineages, the shared core shrinks to what the most distant samples have in common, and the distances that come out of it understate the differences they are meant to measure. Subtype first, then analyze each group against a reference matched to it, and keep in mind that distances from two groups analyzed against different references are not comparable with each other.
 

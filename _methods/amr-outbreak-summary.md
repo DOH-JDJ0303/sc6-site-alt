@@ -1,6 +1,6 @@
 ---
 title: AMR outbreak summary
-operation: interpretation
+operation: summary-and-interpretation
 requires:
   - [amr-gene-calls, amr-mutation-calls]   # any one: genomic resistance findings
   - epi-data

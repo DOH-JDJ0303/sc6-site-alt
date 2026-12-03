@@ -1,6 +1,6 @@
 ---
 title: Stratified count summary
-operation: interpretation
+operation: summary-and-interpretation
 requires:
   - [typing-calls, species-calls]   # any one: the calls being counted
   - specimen-roster

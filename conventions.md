@@ -67,14 +67,20 @@ citation ("see C3"). *Checked* means `tools/validate.py` enforces it.
   different title for genuinely different work.
 - **C4.** Specialize a title when the step is specific: "Plasmid annotation",
   "Assembly for subtyping".
-- **C5.** Repeat an operation when the protocol really does it twice; give each
-  instance its own title and notes.
+- **C5.** Repeat an operation only where the work happens at a **different point
+  in the path** or on **different data** — annotating genomes and later their
+  plasmids, assembling before subtyping and calling variants after. Two steps of
+  one operation at the same point on the same data are one step. *Test: if they
+  could be selected together under `selection: multiple`, they are one step.*
 - **C6.** Order steps so each one's inputs already exist. *Checked: every protocol
   needs a complete path.*
 - **C7.** A selection is its own step only if its output feeds a step other than
   the one choosing it. A reference does; a typing scheme doesn't.
-- **C8.** Don't split one pass over the data. Read assessment and trimming are one
-  step because one tool run produces both the report and the cleaned reads.
+- **C8.** Don't split one pass over the data: read assessment and trimming are one
+  step because one tool run produces both the report and the cleaned reads. Nor
+  split one operation into a step per method — a count by group and a relatedness
+  assessment are both summary and interpretation, offered as methods of one step
+  (C5, C9).
 - **C9.** Restrict `methods` to what applies, and list them in preferred order,
   most accurate first (D9). Under `selection: multiple`, every listed method must
   be runnable *alongside* the others — never offer exclusive alternatives as
@@ -146,8 +152,8 @@ citation ("see C3"). *Checked* means `tools/validate.py` enforces it.
 3. New method, or genuinely a new operation? (A1, A2)
 4. All inputs consumed, conditional ones noted? (B2, B3)
 5. Noun-phrase titles and summaries, matching titles used elsewhere? (C1–C3)
-6. Anything that should be part of a method, or two steps that are one pass?
-   (C7, C8)
+6. Anything that should be part of a method, two steps that are one pass, or one
+   operation split across steps? (C5, C7, C8)
 7. New methods: honest `requires`, `use_when`, `avoid_when`, real links,
    placeholders. (D1, D3, D6, D7)
 8. `result`, `submitter`, record section. (B4, B5, B6)

@@ -1,6 +1,6 @@
 ---
 title: Plasmid transfer assessment
-operation: interpretation
+operation: summary-and-interpretation
 requires:
   - plasmid-typing-calls
   - [identity-matrix, snp-distances]   # any one measure of plasmid similarity

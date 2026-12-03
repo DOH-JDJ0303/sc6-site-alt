@@ -85,19 +85,16 @@ steps:
       Annotate the tree with collection date and location. For segmented
       genomes, annotate each segment tree, since a sample's position can differ
       between them.
-  - operation: interpretation
-    title: Interpretation
-    summary: Assess relatedness against the contextual genomes and the epi data.
-    methods: [threshold-and-epi-interpretation]
-    optional: true
-  - operation: interpretation
-    title: Summary by sample type and facility
-    summary: Count specimens by species and clade within each reporting group.
-    methods: [stratified-count-summary]
+  - operation: summary-and-interpretation
+    title: Summary and interpretation
+    summary: Produce the answer the analysis was run for.
+    methods: [threshold-and-epi-interpretation, stratified-count-summary]
     optional: true
     notes: >-
-      For the descriptive question. Report eligible, analyzed, and successfully
-      subtyped counts for every group.
+      Select what the question needs. During fast spread identical genomes are
+      common, so a small distance does not distinguish linked from unlinked
+      cases on its own. The group summary reports counts by sample type and
+      facility with their denominators.
 
 ---
 This protocol compares complete viral genomes to measure relatedness and reconstruct spread. It is distinct from targeted surveillance, such as tracking specific antiviral resistance mutations. Viral genomes are small and diverse enough to compare as complete sequences, so every variant type is kept, including indels.

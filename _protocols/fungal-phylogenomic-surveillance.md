@@ -87,22 +87,16 @@ steps:
       Annotate the tree with collection date, location, and facility. For
       species where clade schemes exist, the clade label can be shown here
       too.
-  - operation: interpretation
-    title: Interpretation
-    summary: Assess relatedness against the contextual isolates and the epi data.
-    methods: [threshold-and-epi-interpretation]
+  - operation: summary-and-interpretation
+    title: Summary and interpretation
+    summary: Produce the answer the analysis was run for.
+    methods: [threshold-and-epi-interpretation, stratified-count-summary]
     notes: >-
-      Distances that indicate linked cases vary widely between fungal species.
-      Use published values for your species where they exist, and judge them
-      against the distances seen among your own contextual isolates.
-  - operation: interpretation
-    title: Summary by sample type and facility
-    summary: Count specimens by species and clade within each reporting group.
-    methods: [stratified-count-summary]
-    optional: true
-    notes: >-
-      For the descriptive question. Report eligible, analyzed, and successfully
-      subtyped counts for every group.
+      Select what the question needs. Distances that indicate linked cases vary
+      widely between fungal species: use published values where they exist, and
+      judge them against the distances among your own contextual isolates. The
+      group summary reports counts by sample type and facility with their
+      denominators.
 
 ---
 This protocol compares whole genomes to measure relatedness between isolates. It is distinct from gene-targeted surveillance, such as detecting antifungal resistance mutations. Fungal genomes are larger and more repetitive than bacterial genomes, so masking duplicated regions of the reference is the key organism-specific step.

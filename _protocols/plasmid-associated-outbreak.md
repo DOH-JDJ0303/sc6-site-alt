@@ -168,19 +168,18 @@ steps:
       gene tracks the plasmid or appears independently of it. Filter the network to edges between
       different sequence types to find the candidate endpoints of transfer. The
       tanglegram is optional and needs a plasmid tree with real support.
-  - operation: interpretation
-    title: Susceptibility comparison
-    summary: Read any resistance findings against the laboratory results.
-    methods: [genotype-phenotype-comparison]
-    optional: true
-    notes: >-
-      Only when determinants were detected and matched susceptibility results
-      exist. A determinant on a plasmid that is not expressed still spreads, so
-      disagreement here does not weaken the transfer finding.
-  - operation: interpretation
-    title: Epidemiological cross-reference
+  - operation: summary-and-interpretation
+    title: Summary and interpretation
     summary: Judge transfer against bacterial relatedness and the epi data.
-    methods: [plasmid-transfer-assessment]
+    methods: [plasmid-transfer-assessment, genotype-phenotype-comparison]
+    notes: >-
+      The transfer assessment is the protocol's answer: closely related plasmids
+      in isolates of different subtypes are candidate transfer events, and
+      equally consistent with both isolates acquiring the plasmid from an
+      unsampled common source. Add the susceptibility comparison where
+      determinants were detected and matched results exist; a determinant that
+      is not expressed still spreads, so disagreement there does not weaken the
+      transfer finding.
 
 ---
 Plasmids and other mobile genetic elements move between bacterial lineages, so an outbreak can be driven by an element rather than by a strain. A plasmid-associated outbreak looks unremarkable in a conventional phylogeny: the isolates are not closely related, and nothing links them until the plasmids they carry are compared directly.

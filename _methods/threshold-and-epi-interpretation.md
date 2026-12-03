@@ -1,6 +1,6 @@
 ---
 title: Threshold and epi interpretation
-operation: interpretation
+operation: summary-and-interpretation
 requires: [tree, snp-distances, epi-data]
 produces: [case-linkage-assessment]
 summary: Read the phylogeny and the SNP distances together with the epidemiological data to assess which cases are linked.

@@ -85,18 +85,16 @@ steps:
       a plasmid contig, while a fragmented short-read assembly usually cannot.
       To compare the plasmids themselves and judge transfer, continue with the
       plasmid-associated outbreak protocol.
-  - operation: interpretation
-    title: Susceptibility comparison
-    summary: Link matched phenotypic results and flag disagreements.
-    methods: [genotype-phenotype-comparison]
-    optional: true
+  - operation: summary-and-interpretation
+    title: Summary and interpretation
+    summary: Summarize the determinants found, and read them against the laboratory results.
+    methods: [amr-outbreak-summary, genotype-phenotype-comparison]
     notes: >-
-      Link by isolate identifier. Disagreements in either direction go to
-      laboratory review rather than being resolved in favor of one result.
-  - operation: interpretation
-    title: Outbreak summary and interpretation
-    summary: Count isolates carrying each determinant and summarize by time or place.
-    methods: [amr-outbreak-summary]
+      Count isolates carrying each determinant among those that could be
+      evaluated, keeping detected, not detected, and not evaluable distinct. Add
+      the susceptibility comparison where matched phenotypic results exist,
+      linking by isolate identifier; disagreements in either direction go to
+      laboratory review rather than being resolved in favour of one result.
 
 ---
 This protocol identifies the resistance determinants present in a defined set of outbreak isolates. It is a gene-targeted analysis, not a relatedness analysis: it says what the isolates carry, not whether they are related to one another. That second question is answered by the bacterial phylogenomic surveillance protocol, and the two are usually run together, because a shared resistance gene means something different in closely related isolates than in unrelated ones.
