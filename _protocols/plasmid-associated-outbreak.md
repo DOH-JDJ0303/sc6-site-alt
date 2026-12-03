@@ -59,7 +59,7 @@ steps:
       record it per isolate and carry it into the interpretation of absent
       plasmid calls.
   - operation: species-identification
-    title: Species confirmation
+    title: Species identification
     summary: Confirm the species of every isolate before comparing across them.
     methods: [assembly-based-species-identification, read-based-taxonomic-classification]
     notes: >-
@@ -165,7 +165,7 @@ steps:
       different sequence types to find the candidate endpoints of transfer. The
       tanglegram is optional and needs a plasmid tree with real support.
   - operation: interpretation
-    title: Compare with susceptibility testing
+    title: Susceptibility comparison
     summary: Read any resistance findings against the laboratory results.
     methods: [genotype-phenotype-comparison]
     optional: true
@@ -174,7 +174,7 @@ steps:
       exist. A determinant on a plasmid that is not expressed still spreads, so
       disagreement here does not weaken the transfer finding.
   - operation: interpretation
-    title: Cross-reference with epidemiological data
+    title: Epidemiological cross-reference
     summary: Judge transfer against bacterial relatedness and the epi data.
     methods: [plasmid-transfer-assessment]
 ---

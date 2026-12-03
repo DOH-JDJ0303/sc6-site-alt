@@ -21,14 +21,22 @@ steps:
       positions in the consensus. Record per-sample coverage, since it decides
       how much sequence is comparable between samples.
   - operation: read-preprocessing
+    title: Read preprocessing
+    summary: Trim adapters, low-quality bases, and amplicon primers where used.
     methods: [quality-and-adapter-trimming, amplicon-primer-trimming]
   - operation: genome-assembly-and-variant-calling
+    title: Consensus genome generation
+    summary: Produce one sequence per sample, or one per segment.
     methods: [reference-based-consensus-calling, de-novo-assembly]
     notes: For segmented viruses, produce one sequence per segment, whether by consensus calling against a reference for each segment or by assigning assembled contigs to segments.
   - operation: genome-alignment
+    title: Genome alignment
+    summary: Align the per-sample sequences, one alignment per segment.
     methods: [multiple-sequence-alignment]
     notes: Align each segment separately rather than concatenating segments.
   - operation: phylogenetic-inference
+    title: Phylogenetic tree building
+    summary: Build the tree, or one tree per segment.
     methods: [maximum-likelihood-phylogeny, time-scaled-phylogeny, bayesian-phylogeny]
     notes: >-
       Build one tree per segment for segmented viruses. Incongruent placements

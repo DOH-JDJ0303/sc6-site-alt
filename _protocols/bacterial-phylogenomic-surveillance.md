@@ -20,7 +20,7 @@ steps:
       calling. A contaminated read set inflates distances and can place an
       isolate outside a cluster it belongs to.
   - operation: species-identification
-    title: Species confirmation
+    title: Species identification
     summary: Confirm the species before choosing a reference.
     methods: [read-based-taxonomic-classification]
     optional: true

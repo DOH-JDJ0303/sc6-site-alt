@@ -175,6 +175,15 @@ role it plays in each protocol; the operation it refers to is still shown and
 linked beneath the step. Steps without `optional: true` are marked "Required", so
 every step states which it is.
 
+Give every step a `title` and a `summary`, even where the title repeats the
+operation's, so no step on a page is left unexplained. Write titles as noun
+phrases naming the work ("Variant calling", "Plasmid annotation"), not as
+instructions ("Call variants", "Annotate the plasmids"): the title is a label in
+a chain of steps, and the imperative belongs in the `summary`. Where two
+protocols run the same operation for the same purpose, give the step the same
+title in both, and reserve a different title for a step doing something genuinely
+different ("Plasmid context for determinants").
+
 `input_notes` annotates a starting input on the protocol page and in exports, for
 conditions such as an input needed only on one branch. `result` states what the
 protocol produces and is shown after the path summary. `submitter` credits whoever

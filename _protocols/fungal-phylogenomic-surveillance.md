@@ -21,15 +21,23 @@ steps:
       other than contamination, so interpret a screening result together with
       the variant calls rather than on its own.
   - operation: read-preprocessing
+    title: Read preprocessing
+    summary: Trim adapters and low-quality bases from the reads.
     methods: [quality-and-adapter-trimming]
   - operation: site-masking
+    title: Site masking
+    summary: Exclude repetitive and paralogous regions from the comparison.
     methods: [repeat-and-paralog-masking, custom-masking]
     optional: true
     notes: Gene duplication is common in fungal genomes, so repeat and paralog masking is recommended for most species.
   - operation: genome-assembly-and-variant-calling
+    title: Variant calling
+    summary: Call variants across the samples and produce the SNP alignment.
     methods: [reference-based-snp-calling, reference-free-snp-calling]
     notes: For diploid species, use a ploidy-aware variant caller and decide how heterozygous sites will be represented.
   - operation: phylogenetic-inference
+    title: Phylogenetic tree building
+    summary: Build the tree from the masked SNP alignment.
     methods: [maximum-likelihood-phylogeny, time-scaled-phylogeny]
   - operation: pairwise-distance-calculation
     title: Pairwise distance calculation

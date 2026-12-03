@@ -118,7 +118,7 @@ steps:
       Optional. Distinguish specimens that could not be typed from those typed
       as a different clade in any figure.
   - operation: interpretation
-    title: Summarize by sample type and facility
+    title: Summary by sample type and facility
     summary: Count specimens by species and clade within each group.
     methods: [stratified-count-summary]
     notes: >-

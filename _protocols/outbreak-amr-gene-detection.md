@@ -16,25 +16,25 @@ submitter:
   github: AndrewLangVT
 steps:
   - operation: sample-selection
-    title: Select outbreak isolates
+    title: Sample selection
     summary: Apply the inclusion criteria and link each isolate to its reads and metadata.
     methods: [criteria-based-specimen-selection]
     notes: >-
       Reconcile repeat sequencing of the same isolate before analysis, so one
       isolate contributes one result to the counts.
   - operation: quality-assessment
-    title: Assess read quality
+    title: Read quality assessment
     summary: Review read quality and flag the isolates that fail.
     methods: [read-quality-assessment, contamination-screening]
     notes: >-
       Isolates that fail here become the "could not be evaluated" category in
       the final summary, so record them rather than dropping them silently.
   - operation: read-preprocessing
-    title: Preprocess reads
+    title: Read preprocessing
     summary: Trim adapters and low-quality bases.
     methods: [quality-and-adapter-trimming]
   - operation: species-identification
-    title: Confirm the species
+    title: Species identification
     summary: Verify the species before choosing a reference or a database.
     methods: [read-based-taxonomic-classification]
     notes: >-
@@ -42,13 +42,13 @@ steps:
       so review mixed or unresolved isolates before interpreting
       species-specific findings.
   - operation: reference-selection
-    title: Choose a reference
+    title: Reference selection
     summary: Select a reference genome for the confirmed species, if using a reference-based method.
     methods: [lineage-matched-reference-selection, distance-based-reference-screening]
     optional: true
     notes: Skip for a de novo assembly approach. Record the reference used either way.
   - operation: genome-assembly-and-variant-calling
-    title: Assemble or call variants
+    title: Assembly or variant calling
     summary: Produce the sequence representation the AMR workflow requires.
     methods: [de-novo-assembly, hybrid-genome-assembly, reference-based-snp-calling]
     notes: >-
@@ -57,7 +57,7 @@ steps:
       analysis is the main aim. Hybrid assembly additionally shows whether a
       gene sits on a plasmid or the chromosome.
   - operation: quality-assessment
-    title: Assess the assembly
+    title: Assembly quality assessment
     summary: Review assembly quality before carrying it into gene detection.
     methods: [assembly-quality-assessment]
     optional: true
@@ -66,7 +66,7 @@ steps:
       partial hit or missed entirely, so poor assemblies produce false
       absences rather than obvious failures.
   - operation: amr-gene-detection
-    title: Identify resistance determinants
+    title: Resistance determinant detection
     summary: Analyze each evaluable isolate with the validated workflow and database.
     methods: [acquired-amr-gene-detection, point-mutation-resistance-detection]
     notes: >-
@@ -75,7 +75,7 @@ steps:
       review whether the relevant positions could be evaluated at all. Keep the
       two sets of findings separate throughout.
   - operation: plasmid-typing
-    title: Locate the determinants
+    title: Plasmid context for determinants
     summary: Check whether a determinant sits on a plasmid or the chromosome.
     methods: [alignment-based-plasmid-typing]
     optional: true
@@ -87,7 +87,7 @@ steps:
       To compare the plasmids themselves and judge transfer, continue with the
       plasmid-associated outbreak protocol.
   - operation: interpretation
-    title: Compare with susceptibility testing
+    title: Susceptibility comparison
     summary: Link matched phenotypic results and flag disagreements.
     methods: [genotype-phenotype-comparison]
     optional: true
@@ -95,7 +95,7 @@ steps:
       Link by isolate identifier. Disagreements in either direction go to
       laboratory review rather than being resolved in favor of one result.
   - operation: interpretation
-    title: Summarize and interpret outbreak findings
+    title: Outbreak summary and interpretation
     summary: Count isolates carrying each determinant and summarize by time or place.
     methods: [amr-outbreak-summary]
 ---
