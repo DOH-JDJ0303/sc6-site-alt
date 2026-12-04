@@ -4,53 +4,53 @@ summary: Determine how viral genomes are related to one another from whole-genom
 organisms: [RNA viruses, Segmented viruses]
 inputs: [raw-reads, primer-scheme, reference-genome, collection-dates, contextual-samples, epi-data, specimen-roster, typing-scheme]
 input_notes:
-  primer-scheme: Only for amplicon libraries.
-  specimen-roster: For the descriptive question, the eligible specimens with sample type and collection facility.
-  typing-scheme: The clade or lineage dataset, for the scheme-based subtyping route. Record its version with the calls.
-  contextual-samples: Genomes from outside the investigation, needed to judge whether the cases of interest group apart from the wider population.
-result: A whole-genome phylogeny, pairwise distances, and an assessment of how closely the cases are related relative to the contextual genomes.
+  primer-scheme: Required only for amplicon libraries.
+  specimen-roster: Required for descriptive analysis; the eligible specimens with sample type and collection facility.
+  typing-scheme: The clade or lineage dataset, required only for scheme-based subtyping. Record its version with the calls.
+  contextual-samples: Genomes external to the investigation, required to establish whether the cases group apart from the wider population.
+result: A whole-genome phylogeny, pairwise distances, and an assessment of relatedness among the cases relative to the contextual genomes.
 steps:
   - operation: sample-selection
-    summary: Select the cases under investigation together with contextual genomes.
+    summary: Select the cases under investigation with contextual genomes.
     methods: [epidemiologically-informed-sample-selection, criteria-based-specimen-selection]
     notes: >-
-      Select cases with contextual genomes to judge relatedness, or every
-      specimen meeting the inclusion criteria to describe a defined population.
+      The selection method should be determined by the objective of the
+      analysis, as sample composition constrains the conclusions that can be
+      drawn. Select the method accordingly and document the criteria applied.
   - operation: read-processing
     summary: Assess the reads and trim adapters and primers, recording coverage per sample.
     methods: [read-quality-assessment, contamination-screening, quality-and-adapter-trimming, amplicon-primer-trimming]
     notes: >-
-      Assessing and trimming are one pass over the data. Amplicon dropouts
-      leave regions uncovered, which become ambiguous positions in the
-      consensus, so record per-sample coverage here: it decides how much
-      sequence is comparable between samples. Trim primers for amplicon
-      libraries, or primer-derived variants will appear as real ones.
+      Assessment and trimming are performed in a single pass. Amplicon dropout
+      leaves uncovered regions that become ambiguous positions in the consensus,
+      so record per-sample coverage, which determines how much sequence is
+      comparable between samples. Trim primers for amplicon libraries;
+      primer-derived variants are otherwise called as genuine.
   - operation: species-identification
-    summary: Confirm which virus the reads came from.
+    summary: Confirm the virus present in each sample.
     methods: [read-based-taxonomic-classification]
     optional: true
     notes: >-
-      Usually unnecessary for a targeted assay, where the amplicon scheme fixes
-      the target. Worth running for metagenomic or untargeted sequencing, and
-      where co-infection would change the interpretation. Reads are the route
-      here because this protocol produces consensus genomes rather than
-      assemblies; where a de novo assembly is produced, identify from it
-      instead.
+      Not required for targeted assays, in which the amplicon scheme fixes the
+      target; applicable to metagenomic or untargeted sequencing and where
+      co-infection would alter the interpretation. Read-based classification
+      applies because this protocol produces consensus genomes rather than
+      assemblies; where a de novo assembly is produced, identify from it.
   - operation: genome-assembly-and-variant-calling
     title: Consensus genome generation
     summary: Produce one sequence per sample, or one per segment.
     methods: [reference-based-consensus-calling, de-novo-assembly]
-    notes: For segmented viruses, produce one sequence per segment, whether by consensus calling against a reference for each segment or by assigning assembled contigs to segments.
+    notes: For segmented viruses, produce one sequence per segment, by consensus calling against a reference for each segment or by assigning assembled contigs to segments.
   - operation: subtyping
     summary: Assign the clade or lineage each consensus genome belongs to.
     methods: [scheme-based-subtyping, distance-based-subtyping]
     optional: true
     notes: >-
-      The clade or lineage label is usually what reporting requires, and it is
-      assigned per sample from the consensus genome, which the previous step
-      produced. Choosing the dataset is part of the method. A sample with missing data
-      at scheme-defining positions may be assigned to a parent group or left
-      unassigned; report that as unassigned, not as a different clade.
+      The clade or lineage label is assigned per sample from the consensus
+      genome and is commonly required for reporting; selection of the dataset is
+      part of the method. A sample with missing data at scheme-defining
+      positions may be assigned to a parent group or left unassigned, and is
+      reported as unassigned rather than as a different clade.
   - operation: genome-alignment
     summary: Align the per-sample sequences, one alignment per segment.
     methods: [multiple-sequence-alignment]
@@ -59,46 +59,37 @@ steps:
     summary: Build the tree, or one tree per segment.
     methods: [maximum-likelihood-phylogeny, time-scaled-phylogeny, bayesian-phylogeny]
     notes: >-
-      Build one tree per segment for segmented viruses. Incongruent placements
-      of the same sample across segment trees indicate possible reassortment.
+      Build one tree per segment for segmented viruses; incongruent placement of
+      a sample across segment trees indicates possible reassortment.
   - operation: pairwise-distance-calculation
     summary: Calculate pairwise distances from the same alignment as the tree.
     methods: [snp-distance-matrix]
     optional: true
     notes: >-
-      Useful alongside the tree for closely related samples. During fast spread
-      identical genomes are common, so a small distance does not distinguish
-      linked from unlinked cases on its own.
+      Applicable alongside the tree for closely related samples.
   - operation: visualization
-    summary: Show the tree alongside the sample metadata.
+    summary: Display the phylogeny with sample metadata.
     methods: [tree-trait-annotation]
     optional: true
     notes: >-
       Annotate the tree with collection date and location. For segmented
-      genomes, annotate each segment tree, since a sample's position can differ
+      genomes, annotate each segment tree, as a sample's position may differ
       between them.
   - operation: summary-and-interpretation
     methods: [threshold-and-epi-interpretation, stratified-count-summary]
     optional: true
     notes: >-
-      Select what the question needs. During fast spread identical genomes are
-      common, so a small distance does not distinguish linked from unlinked
-      cases on its own. The group summary reports counts by sample type and
-      facility with their denominators.
+      Select the products the analysis requires. Identical genomes are common
+      during rapid spread, so a small distance does not by itself distinguish
+      linked from unlinked cases. Group summaries report counts by sample type
+      and facility with their denominators.
 
 ---
-This protocol compares complete viral genomes to measure relatedness and reconstruct spread. It is distinct from targeted surveillance, such as tracking specific antiviral resistance mutations. Viral genomes are small and diverse enough to compare as complete sequences, so every variant type is kept, including indels.
 
-Where the question is whether specific cases are linked, interpret the tree and
-distances together with collection dates, locations, and exposures, and record
-the sequencing assay, quality review, reference, alignment and filtering
-choices, and tree and distance methods with the results.
+This protocol measures relatedness between viral genomes and reconstructs spread. It is distinct from targeted surveillance, such as the tracking of specific antiviral resistance mutations. Viral genomes are small and diverse enough to compare as complete sequences, so all variant types are retained, including indels.
+
+Where the objective is to establish whether specific cases are linked, the phylogeny and distances are interpreted together with collection dates, locations, and exposures in the final step.
 
 ### Sequencing and analysis record
 
-Record, alongside the results: the sequencing assay and amplicon scheme, the read
-quality review and per-sample coverage, the reference used for consensus calling
-and the thresholds applied to ambiguous positions, the clade or lineage dataset
-and its version, and the alignment, tree, and distance methods with their
-versions. For segmented genomes, record which segments were analyzed and
-whether each tree was built separately.
+Record with the results: the sequencing assay and amplicon scheme; the read assessment outcome and per-sample coverage; the reference used for consensus calling and the thresholds applied to ambiguous positions; the clade or lineage dataset and its version; and the alignment, phylogenetic, and distance methods with their versions. For segmented genomes, record which segments were analyzed and whether each tree was inferred separately.
