@@ -46,7 +46,7 @@ steps:
       findings.
   - operation: reference-selection
     summary: Select a reference genome for the confirmed species, for reference-based methods.
-    methods: [lineage-matched-reference-selection, distance-based-reference-screening]
+    methods: [subtype-matched-reference-selection, distance-based-reference-screening]
     optional: true
     notes: Not required for a de novo assembly approach. Record the reference used.
   - operation: genome-assembly-and-variant-calling

@@ -57,7 +57,7 @@ steps:
       single closely related group.
   - operation: reference-selection
     summary: Select a reference genome for each subtype; required for reference-based SNP calling.
-    methods: [lineage-matched-reference-selection, distance-based-reference-screening]
+    methods: [subtype-matched-reference-selection, distance-based-reference-screening]
     optional: true
     notes: >-
       References are selected per subtype rather than per collection, as mapping
