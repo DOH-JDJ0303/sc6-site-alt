@@ -11,8 +11,6 @@ input_notes:
 result: A whole-genome SNP phylogeny and pairwise SNP distances showing how the isolates are related, with subtypes where a grouping was assigned, and optionally a table of what was found by sample type and collection facility.
 steps:
   - operation: sample-selection
-    title: Sample selection
-    summary: Select the samples to include in the analysis.
     methods: [epidemiologically-informed-sample-selection, criteria-based-specimen-selection]
     notes: >-
       Which method applies follows from the question. To judge whether cases are
@@ -21,8 +19,6 @@ steps:
       specimen meeting the inclusion criteria from the roster, so the counts have
       a defensible denominator.
   - operation: read-processing
-    title: Read processing
-    summary: Assess the reads and trim them, recording which isolates are fit to use.
     methods: [read-quality-assessment, contamination-screening, quality-and-adapter-trimming]
     notes: >-
       Assessing and trimming are one pass over the data: a tool such as fastp
@@ -42,7 +38,6 @@ steps:
       support an assembly. The variant calls made later remain the basis of the
       tree and the distances.
   - operation: species-identification
-    title: Species identification
     summary: Establish the species from the assembly, falling back to reads where there is none.
     methods: [assembly-based-species-identification, read-based-taxonomic-classification]
     optional: true
@@ -54,7 +49,6 @@ steps:
       could be produced, or to characterize a sample that looks mixed, and say
       which route produced each call.
   - operation: subtyping
-    title: Subtyping
     summary: Group the samples into subtypes before choosing a reference for each group.
     methods: [distance-based-subtyping, scheme-based-subtyping]
     optional: true
@@ -66,7 +60,6 @@ steps:
       historical records share. Both can be used together. Skip only when the
       collection is already known to be one closely related group.
   - operation: reference-selection
-    title: Reference selection
     summary: Select a reference genome for each group. Required by reference-based SNP calling.
     methods: [lineage-matched-reference-selection, distance-based-reference-screening]
     optional: true
@@ -78,8 +71,6 @@ steps:
       calling, and recombination filtering all work from a reference and become
       unavailable without one.
   - operation: site-masking
-    title: Site masking
-    summary: Exclude problematic regions of the reference.
     methods: [mobile-element-masking, repeat-and-paralog-masking, custom-masking]
     optional: true
     notes: Recommended for most bacterial references.
@@ -94,7 +85,6 @@ steps:
       rather than across the whole collection, so the shared core is not reduced
       to whatever the most distant samples have in common.
   - operation: recombination-filtering
-    title: Recombination filtering
     summary: Mask recombinant regions. Requires reference-based SNP calling.
     methods: [iterative-recombination-detection]
     optional: true
@@ -102,19 +92,14 @@ steps:
       Strongly recommended for most bacterial species. Skipping is reasonable
       only for largely clonal species with little recombination.
   - operation: phylogenetic-inference
-    title: Phylogenetic tree building
-    summary: Build a maximum likelihood tree.
     methods: [maximum-likelihood-phylogeny]
   - operation: pairwise-distance-calculation
-    title: Pairwise distance calculation
-    summary: Calculate pairwise SNP distances.
     methods: [snp-distance-matrix]
     notes: >-
       Calculate distances from the same alignment the tree was built from, so
       the two results describe the same data. Distances from two subtypes
       analyzed against different references are not comparable with each other.
   - operation: visualization
-    title: Visualization
     summary: Show the tree alongside the metadata and any subtype calls.
     methods: [tree-trait-annotation]
     optional: true
@@ -123,8 +108,6 @@ steps:
       what makes a cluster legible to the people acting on it. Distinguish
       samples with missing data from samples where a trait was absent.
   - operation: summary-and-interpretation
-    title: Summary and interpretation
-    summary: Produce the answer the analysis was run for.
     methods: [threshold-and-epi-interpretation, stratified-count-summary]
     optional: true
     notes: >-

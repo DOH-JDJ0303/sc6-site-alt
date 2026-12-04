@@ -11,15 +11,12 @@ input_notes:
 result: A whole-genome SNP phylogeny, pairwise SNP distances, and an assessment of how closely the cases are related relative to the contextual isolates.
 steps:
   - operation: sample-selection
-    title: Sample selection
     summary: Select the cases under investigation together with contextual isolates.
     methods: [epidemiologically-informed-sample-selection, criteria-based-specimen-selection]
     notes: >-
       Select cases with contextual isolates to judge relatedness, or every
       specimen meeting the inclusion criteria to describe a defined population.
   - operation: read-processing
-    title: Read processing
-    summary: Assess the reads and trim them, recording which isolates are fit to use.
     methods: [read-quality-assessment, contamination-screening, quality-and-adapter-trimming]
     notes: >-
       Assessing and trimming are usually one pass over the data. Diploid and
@@ -38,7 +35,6 @@ steps:
       support an assembly. The variant calls made later remain the basis of the
       tree and the distances.
   - operation: species-identification
-    title: Species identification
     summary: Establish the species from the assembly, falling back to reads where there is none.
     methods: [assembly-based-species-identification, read-based-taxonomic-classification]
     optional: true
@@ -50,7 +46,6 @@ steps:
       could be produced, or to characterize a sample that looks mixed, and say
       which route produced each call.
   - operation: subtyping
-    title: Subtyping
     summary: Group the samples, and label them where a clade scheme exists.
     methods: [distance-based-subtyping, scheme-based-subtyping]
     optional: true
@@ -60,7 +55,6 @@ steps:
       distance-based grouping still bins a mixed collection before variant
       calling.
   - operation: site-masking
-    title: Site masking
     summary: Exclude repetitive and paralogous regions from the comparison.
     methods: [repeat-and-paralog-masking, custom-masking]
     optional: true
@@ -71,15 +65,12 @@ steps:
     methods: [reference-based-snp-calling, reference-free-snp-calling]
     notes: For diploid species, use a ploidy-aware variant caller and decide how heterozygous sites will be represented.
   - operation: phylogenetic-inference
-    title: Phylogenetic tree building
     summary: Build the tree from the masked SNP alignment.
     methods: [maximum-likelihood-phylogeny, time-scaled-phylogeny]
   - operation: pairwise-distance-calculation
-    title: Pairwise distance calculation
     summary: Calculate pairwise SNP distances from the same alignment.
     methods: [snp-distance-matrix]
   - operation: visualization
-    title: Visualization
     summary: Show the tree alongside the sample metadata.
     methods: [tree-trait-annotation]
     optional: true
@@ -88,8 +79,6 @@ steps:
       species where clade schemes exist, the clade label can be shown here
       too.
   - operation: summary-and-interpretation
-    title: Summary and interpretation
-    summary: Produce the answer the analysis was run for.
     methods: [threshold-and-epi-interpretation, stratified-count-summary]
     notes: >-
       Select what the question needs. Distances that indicate linked cases vary

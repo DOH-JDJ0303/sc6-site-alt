@@ -11,8 +11,10 @@
   allows several methods per step (selection: multiple).
 - Data types resolve, and every protocol has at least one complete path.
 - A protocol's optional `submitter` has a name and only known fields.
-- Every step has a `title` and a `summary`; they and `input_notes` are strings, and every
-  `input_notes` key is one of the protocol's own inputs.
+- Every step resolves to a title and a summary, from the step itself or else from its
+  operation's defaults (conventions H1); declared values and `input_notes` are strings,
+  and every `input_notes` key is one of the protocol's own inputs. A step field that
+  only repeats its default is reported as a warning (conventions H2), not an error.
 - Every question has at least one route, each route names its pathogen group
   and lists protocols that exist (or are marked `planned`).
 
@@ -41,16 +43,35 @@ for slug, m in methods.items():
         errors.append(f"method '{slug}': unknown operation '{m.get('operation')}'")
 
 SELECTIONS = {"single", "multiple"}
+redundant_ops = []
 for slug, o in operations.items():
     if o.get("selection", "single") not in SELECTIONS:
         errors.append(f"operation '{slug}': selection must be 'single' or 'multiple'")
+    for field in ("title", "summary", "step_title"):
+        if field in o and not (isinstance(o[field], str) and o[field].strip()):
+            errors.append(f"operation '{slug}': '{field}' must be text")
+    if not o.get("title"):
+        errors.append(f"operation '{slug}': needs a 'title'")
+    if o.get("step_title") and o.get("step_title") == o.get("title"):
+        redundant_ops.append(f"operation '{slug}': step_title repeats its title; remove it (conventions H2)")
+
+# What a step inherits when it does not declare the field (conventions H1).
+# A step is valid when every field resolves, from the step or from a default.
+def step_defaults(step):
+    op = operations.get(step.get("operation")) or {}
+    return {
+        "title": op.get("step_title") or op.get("title"),
+        "summary": op.get("summary"),
+        "selection": op.get("selection") or "single",
+        "optional": False,
+    }
 
 def selection(step):
     op = operations.get(step.get("operation")) or {}
     return step.get("selection") or op.get("selection") or "single"
 
 # Guidance for choosing between methods lives on the methods themselves.
-warnings = []
+warnings = list(redundant_ops)
 for slug, m in methods.items():
     op = operations.get(m.get("operation")) or {}
     combinable = op.get("selection") == "multiple"
@@ -85,11 +106,19 @@ for slug, p in protocols.items():
             errors.append(f"protocol '{slug}' step {i}: unknown operation '{op}'")
         if step.get("selection") and step["selection"] not in SELECTIONS:
             errors.append(f"protocol '{slug}' step {i}: selection must be 'single' or 'multiple'")
+        defaults = step_defaults(step)
         for field in ("title", "summary"):
-            if field not in step:
-                errors.append(f"protocol '{slug}' step {i}: needs a '{field}' (conventions C1)")
-            elif not isinstance(step[field], str):
-                errors.append(f"protocol '{slug}' step {i}: '{field}' must be text")
+            if field in step:
+                if not (isinstance(step[field], str) and step[field].strip()):
+                    errors.append(f"protocol '{slug}' step {i}: '{field}' must be text")
+            elif op in operations and not defaults[field]:
+                errors.append(f"protocol '{slug}' step {i}: no '{field}', and operation '{op}' "
+                              f"has no default to inherit (conventions C1, H1)")
+        # Declare a field only where it differs from its default (conventions H2).
+        for field, default in defaults.items():
+            if op in operations and field in step and step[field] == default:
+                warnings.append(f"protocol '{slug}' step {i}: '{field}' repeats the default "
+                                f"from operation '{op}'; remove it (conventions H2)")
         for m in step.get("methods") or []:
             if m not in methods:
                 errors.append(f"protocol '{slug}' step {i}: unknown method '{m}'")

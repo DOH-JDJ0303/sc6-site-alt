@@ -70,10 +70,12 @@ layout: default
         <span class="step-num">{{ step_num }}</span>
         <div>
           {% if op %}
-          <h3 class="step-title"><a class="link-operation" href="{{ op.url | relative_url }}">{{ step.title | default: op.title }}</a>{% if step.optional %} <span class="badge-optional">Optional</span>{% else %} <span class="badge-required">Required</span>{% endif %}</h3>
+          {% comment %} Defaults: a step inherits its label and summary from the operation unless it declares its own (conventions H1). {% endcomment %}
+          {% assign step_label = step.title | default: op.step_title | default: op.title %}
+          <h3 class="step-title"><a class="link-operation" href="{{ op.url | relative_url }}">{{ step_label }}</a>{% if step.optional %} <span class="badge-optional">Optional</span>{% else %} <span class="badge-required">Required</span>{% endif %}</h3>
           {% assign step_summary = step.summary | default: op.summary %}
           {% if step_summary %}<p class="step-summary">{{ step_summary }}</p>{% endif %}
-          {% if step.title and step.title != op.title %}<p class="step-operation-note">Operation: <a class="link-operation" href="{{ op.url | relative_url }}">{{ op.title }}</a></p>{% endif %}
+          {% if step_label != op.title %}<p class="step-operation-note">Operation: <a class="link-operation" href="{{ op.url | relative_url }}">{{ op.title }}</a></p>{% endif %}
           {% else %}
           <h3 class="step-title missing">Unknown operation: <code>{{ step.operation }}</code></h3>
           {% endif %}
@@ -211,6 +213,7 @@ layout: default
   "operations": {
     {% for op in site.operations %}{{ op.slug | jsonify }}: {
       "title": {{ op.title | jsonify }},
+      "step_title": {{ op.step_title | jsonify }},
       "summary": {{ op.summary | jsonify }},
       "url": {{ op.url | relative_url | jsonify }},
       "multiple": {% if op.selection == "multiple" %}true{% else %}false{% endif %}

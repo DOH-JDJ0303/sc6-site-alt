@@ -11,14 +11,12 @@ input_notes:
 result: A whole-genome phylogeny, pairwise distances, and an assessment of how closely the cases are related relative to the contextual genomes.
 steps:
   - operation: sample-selection
-    title: Sample selection
     summary: Select the cases under investigation together with contextual genomes.
     methods: [epidemiologically-informed-sample-selection, criteria-based-specimen-selection]
     notes: >-
       Select cases with contextual genomes to judge relatedness, or every
       specimen meeting the inclusion criteria to describe a defined population.
   - operation: read-processing
-    title: Read processing
     summary: Assess the reads and trim adapters and primers, recording coverage per sample.
     methods: [read-quality-assessment, contamination-screening, quality-and-adapter-trimming, amplicon-primer-trimming]
     notes: >-
@@ -28,7 +26,6 @@ steps:
       sequence is comparable between samples. Trim primers for amplicon
       libraries, or primer-derived variants will appear as real ones.
   - operation: species-identification
-    title: Species identification
     summary: Confirm which virus the reads came from.
     methods: [read-based-taxonomic-classification]
     optional: true
@@ -45,7 +42,6 @@ steps:
     methods: [reference-based-consensus-calling, de-novo-assembly]
     notes: For segmented viruses, produce one sequence per segment, whether by consensus calling against a reference for each segment or by assigning assembled contigs to segments.
   - operation: subtyping
-    title: Subtyping
     summary: Assign the clade or lineage each consensus genome belongs to.
     methods: [scheme-based-subtyping, distance-based-subtyping]
     optional: true
@@ -56,19 +52,16 @@ steps:
       at scheme-defining positions may be assigned to a parent group or left
       unassigned; report that as unassigned, not as a different clade.
   - operation: genome-alignment
-    title: Genome alignment
     summary: Align the per-sample sequences, one alignment per segment.
     methods: [multiple-sequence-alignment]
     notes: Align each segment separately rather than concatenating segments.
   - operation: phylogenetic-inference
-    title: Phylogenetic tree building
     summary: Build the tree, or one tree per segment.
     methods: [maximum-likelihood-phylogeny, time-scaled-phylogeny, bayesian-phylogeny]
     notes: >-
       Build one tree per segment for segmented viruses. Incongruent placements
       of the same sample across segment trees indicate possible reassortment.
   - operation: pairwise-distance-calculation
-    title: Pairwise distance calculation
     summary: Calculate pairwise distances from the same alignment as the tree.
     methods: [snp-distance-matrix]
     optional: true
@@ -77,7 +70,6 @@ steps:
       identical genomes are common, so a small distance does not distinguish
       linked from unlinked cases on its own.
   - operation: visualization
-    title: Visualization
     summary: Show the tree alongside the sample metadata.
     methods: [tree-trait-annotation]
     optional: true
@@ -86,8 +78,6 @@ steps:
       genomes, annotate each segment tree, since a sample's position can differ
       between them.
   - operation: summary-and-interpretation
-    title: Summary and interpretation
-    summary: Produce the answer the analysis was run for.
     methods: [threshold-and-epi-interpretation, stratified-count-summary]
     optional: true
     notes: >-

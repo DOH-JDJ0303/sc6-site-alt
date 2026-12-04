@@ -16,14 +16,12 @@ submitter:
   github: AndrewLangVT
 steps:
   - operation: sample-selection
-    title: Sample selection
     summary: Apply the inclusion criteria and link each isolate to its reads and metadata.
     methods: [criteria-based-specimen-selection]
     notes: >-
       Reconcile repeat sequencing of the same isolate before analysis, so one
       isolate contributes one result to the counts.
   - operation: read-processing
-    title: Read processing
     summary: Assess the reads and trim them, recording which isolates could not be evaluated.
     methods: [read-quality-assessment, contamination-screening, quality-and-adapter-trimming]
     notes: >-
@@ -40,7 +38,6 @@ steps:
       identification that chooses the database. Hybrid assembly additionally
       shows whether a determinant sits on a plasmid or the chromosome.
   - operation: species-identification
-    title: Species identification
     summary: Confirm the species from the assembly; it decides the database and catalogue.
     methods: [assembly-based-species-identification, read-based-taxonomic-classification]
     notes: >-
@@ -49,7 +46,6 @@ steps:
       wherever one exists. Review mixed or unresolved isolates before
       interpreting any species-specific finding.
   - operation: reference-selection
-    title: Reference selection
     summary: Select a reference genome for the confirmed species, if using a reference-based method.
     methods: [lineage-matched-reference-selection, distance-based-reference-screening]
     optional: true
@@ -65,7 +61,6 @@ steps:
       a reference from reads is more accurate than reading the same positions
       out of an assembly, so prefer it where the reads are available.
   - operation: amr-gene-detection
-    title: Resistance determinant detection
     summary: Analyze each evaluable isolate with the validated workflow and database.
     methods: [acquired-amr-gene-detection, point-mutation-resistance-detection]
     notes: >-
@@ -86,7 +81,6 @@ steps:
       To compare the plasmids themselves and judge transfer, continue with the
       plasmid-associated outbreak protocol.
   - operation: summary-and-interpretation
-    title: Summary and interpretation
     summary: Summarize the determinants found, and read them against the laboratory results.
     methods: [amr-outbreak-summary, genotype-phenotype-comparison]
     notes: >-

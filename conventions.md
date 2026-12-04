@@ -28,6 +28,9 @@ citation ("see C3"). *Checked* means `tools/validate.py` enforces it.
 >
 > **D9.** Prefer accuracy over convenience; where convenience has to win, say so.
 >
+> **H2.** Declare a field only where it differs from its default. Shared wording
+> lives on the operation, so one edit reaches every protocol.
+>
 > **G1.** Run the validator — and remember it cannot check most of the above.
 
 ## A. Where new content belongs
@@ -60,11 +63,14 @@ citation ("see C3"). *Checked* means `tools/validate.py` enforces it.
 
 ## C. Steps
 
-- **C1.** Every step has a `title` and a `summary`. *Checked.*
+- **C1.** Every step has a `title` and a `summary`, its own or inherited from its
+  operation (H1). *Checked: a step with neither its own value nor a default fails.*
 - **C2.** Titles are noun phrases — "Variant calling", not "Call variants". The
   imperative belongs in the `summary`.
 - **C3.** The same work carries the same step title in every protocol. Reserve a
-  different title for genuinely different work.
+  different title for genuinely different work. The operation's default title
+  (H1) is how this is kept: leave it undeclared on the step, and where protocols
+  agree on a name other than the operation's, set it once as `step_title`.
 - **C4.** Specialize a title when the step is specific: "Plasmid annotation",
   "Assembly for subtyping".
 - **C5.** Repeat an operation only where the work happens at a **different point
@@ -145,13 +151,48 @@ citation ("see C3"). *Checked* means `tools/validate.py` enforces it.
 - **G3.** Adding a field to the JSON export means bumping its `version` and
   documenting it in the README.
 
+- **G4.** Clear the validator's warnings about fields that repeat a default (H2).
+
+## H. Defaults
+
+- **H1.** A step inherits every field it does not declare:
+
+  | Step field  | Default                                               |
+  |-------------|-------------------------------------------------------|
+  | `title`     | the operation's `step_title`, else its `title`        |
+  | `summary`   | the operation's `summary`                             |
+  | `selection` | the operation's `selection`, else `single`            |
+  | `optional`  | `false`                                               |
+  | `methods`   | every method of the operation (but see H5)            |
+
+  *Checked: a field with no value and no default to inherit fails validation.*
+- **H2.** Declare a field only where it differs from its default. A step that
+  repeats its operation's title, summary or selection, or says `optional: false`,
+  adds a copy that drifts the next time the default changes. Remove repeats in any
+  file you touch; an AI assistant editing this site does so as a matter of course.
+  *Checked as a warning, not an error.*
+- **H3.** Make shared changes at the default. When wording would suit every
+  protocol that uses an operation, put it on the operation (`step_title`,
+  `summary`) and delete the copies, so one edit reaches every protocol. Never bend
+  a default to fit one protocol; override it in that protocol's step instead.
+- **H4.** An override says something the default does not. A step summary that
+  only paraphrases the operation's summary is a repeat even though the words
+  differ: drop it. Keep one that names this protocol's data, dependency or purpose
+  ("Mask recombinant regions. Requires reference-based SNP calling.").
+- **H5.** `methods` is the exception. An explicit list is not a repeat even when
+  it names every method of the operation: it fixes the preferred order (C9), marks
+  the protocol as *specifying* each method rather than permitting it, and keeps a
+  method added later out until someone decides it applies. Omit it only when any
+  method of the operation, present or future, is acceptable.
+
 ## Adding a protocol
 
 1. Which question does it answer, and is that question on the site? (A1, B1)
 2. Do its required steps and methods differ from every existing protocol's? (A4)
 3. New method, or genuinely a new operation? (A1, A2)
 4. All inputs consumed, conditional ones noted? (B2, B3)
-5. Noun-phrase titles and summaries, matching titles used elsewhere? (C1–C3)
+5. Noun-phrase titles and summaries, matching titles used elsewhere, declared
+   only where they differ from the operation's defaults? (C1–C3, H1–H4)
 6. Anything that should be part of a method, two steps that are one pass, or one
    operation split across steps? (C5, C7, C8)
 7. New methods: honest `requires`, `use_when`, `avoid_when`, real links,

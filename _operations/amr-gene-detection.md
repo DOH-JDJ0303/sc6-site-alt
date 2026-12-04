@@ -1,5 +1,6 @@
 ---
 title: Antimicrobial resistance determinant detection
+step_title: Resistance determinant detection
 order: 15
 selection: multiple   # acquired genes and resistance mutations are found separately
 summary: Detect the acquired genes and known mutations that confer antimicrobial resistance in each isolate.

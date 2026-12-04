@@ -72,13 +72,16 @@
       methods.forEach(function (m) {
         m.produces.forEach(function (t) { if (outputs.indexOf(t) === -1) outputs.push(t); });
       });
+      // A step inherits its label and summary from the operation unless it
+      // declares its own (conventions H1).
+      var label = def.title || op.step_title || op.title;
       return {
         number: i + 1,
         // What this step is called here; operation.title is the operation itself.
-        label: def.title || op.title,
+        label: label,
         operation: { slug: def.operation, title: op.title, summary: def.summary || op.summary || null, url: op.url ? absUrl(op.url) : null },
         // Only when it differs, matching the protocol page.
-        title_override: def.title && def.title !== op.title ? def.title : null,
+        title_override: label !== op.title ? label : null,
         optional: !!def.optional,
         multiple: !!def.multiple,
         status: st.status,

@@ -1,5 +1,6 @@
 ---
 title: Phylogenetic inference
+step_title: Phylogenetic tree building
 order: 12
 selection: multiple   # some methods build on others, e.g. time-scaling an ML tree
 summary: Reconstruct the evolutionary relationships among samples from an alignment.

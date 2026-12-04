@@ -97,9 +97,10 @@ is referenced as `time-scaled-phylogeny`).
 ```yaml
 ---
 title: Phylogenetic inference
+step_title: Phylogenetic tree building   # optional: default label for steps using it
 order: 5                      # position on browse pages
 selection: single             # or "multiple" when methods are complementary
-summary: One-sentence description.
+summary: One-sentence description.     # also the default summary for steps using it
 inputs: [Whole-genome alignment]
 outputs: [Phylogenetic tree (Newick)]
 ---
@@ -166,9 +167,9 @@ steps:
     notes: Protocol-specific guidance for this step (Markdown).
   - operation: recombination-filtering              # no methods = any method allowed
     optional: true                                  # reader may skip this step
-  - operation: phylogenetic-inference
-    title: Phylogenetic tree building                # optional: what to call this
-    summary: Build a maximum likelihood tree.        # step in this protocol
+  - operation: plasmid-typing
+    title: Plasmid context for determinants          # optional: override the operation's
+    summary: Check whether a determinant sits on a plasmid or the chromosome.  # defaults
 ---
 Introduction in Markdown.
 ```
@@ -177,14 +178,19 @@ A step with `methods` lists only those methods. The reader chooses one, or one o
 more if the operation (or the step, via `selection: multiple`) allows combining. A step without `methods` shows every method for that operation. Method
 pages distinguish protocols that **specify** them from protocols that **permit** them.
 
-A step's `title` and `summary` override the operation's own on the protocol page,
-in browse-page chains and in exports, so one shared operation can be named for the
-role it plays in each protocol; the operation it refers to is still shown and
-linked beneath the step. Steps without `optional: true` are marked "Required", so
-every step states which it is.
+A step inherits its `title` from the operation's `step_title`, falling back to the
+operation's `title`, and its `summary` from the operation's `summary`. A step's own
+`title` and `summary` override these on the protocol page, in browse-page chains
+and in exports, so one shared operation can be named for the role it plays in each
+protocol; where the label differs from the operation's title, the operation is
+still shown and linked beneath the step. `selection` likewise defaults to the
+operation's, and `optional` to `false`. Steps without `optional: true` are marked
+"Required", so every step states which it is.
 
-Give every step a `title` and a `summary`, even where the title repeats the
-operation's, so no step on a page is left unexplained. Write titles as noun
+Declare a step field only where it differs from its default (conventions H1–H5):
+changing an operation's `step_title` or `summary` then updates every protocol that
+uses it. The validator fails a step whose title or summary resolves to nothing, and
+warns about any field that repeats its default. Write titles as noun
 phrases naming the work ("Variant calling", "Plasmid annotation"), not as
 instructions ("Call variants", "Annotate the plasmids"): the title is a label in
 a chain of steps, and the imperative belongs in the `summary`. Where two

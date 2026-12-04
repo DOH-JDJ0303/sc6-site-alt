@@ -17,7 +17,6 @@ submitter:
   email: dan.r.evans@state.mn.us
 steps:
   - operation: sample-selection
-    title: Sample selection
     summary: Select the isolates under investigation together with contextual isolates.
     methods: [epidemiologically-informed-sample-selection]
     notes: >-
@@ -26,7 +25,6 @@ steps:
       in unrelated hosts, so a collection restricted to one species or one
       sequence type cannot show it.
   - operation: read-processing
-    title: Read processing
     summary: Assess and prepare both read types, recording which isolates are fit to use.
     methods: [read-quality-assessment, contamination-screening, quality-and-adapter-trimming, long-read-filtering]
     notes: >-
@@ -51,7 +49,6 @@ steps:
       less accurate, and every plasmid call that follows inherits that
       limitation.
   - operation: species-identification
-    title: Species identification
     summary: Confirm the species of every isolate before comparing across them.
     methods: [assembly-based-species-identification, read-based-taxonomic-classification]
     notes: >-
@@ -60,7 +57,6 @@ steps:
       shared across two species is a stronger finding than one shared within a
       species, and it rests entirely on these calls being right.
   - operation: subtyping
-    title: Subtyping
     summary: Group the host genomes, so a plasmid crossing groups can be recognized.
     methods: [scheme-based-subtyping, distance-based-subtyping]
     notes: >-
@@ -70,7 +66,6 @@ steps:
       sequence type is the label a report and an investigation will use; add a
       distance-based grouping where every isolate shares one sequence type.
   - operation: genome-annotation
-    title: Genome annotation
     summary: Annotate the assembled genomes. Required for a core gene alignment.
     methods: [structural-and-functional-annotation]
     optional: true
@@ -86,7 +81,6 @@ steps:
       surveillance protocol, is an equally valid route to this alignment when
       SNP resolution between close isolates matters more.
   - operation: recombination-filtering
-    title: Recombination filtering
     summary: Mask recombinant regions before building the bacterial tree.
     methods: [iterative-recombination-detection]
     optional: true
@@ -99,7 +93,6 @@ steps:
     summary: Quantify relatedness between genomes of the same type.
     methods: [snp-distance-matrix]
   - operation: amr-gene-detection
-    title: Resistance determinant detection
     summary: Detect the resistance genes and mutations each isolate carries.
     methods: [acquired-amr-gene-detection, point-mutation-resistance-detection]
     optional: true
@@ -110,7 +103,6 @@ steps:
       rather than only which isolates have it. The AMR gene detection protocol
       covers this analysis on its own, including the reporting rules.
   - operation: plasmid-typing
-    title: Plasmid detection and typing
     summary: Identify plasmid contigs and call which plasmid types each genome carries.
     methods: [alignment-based-plasmid-typing]
     notes: >-
@@ -169,7 +161,6 @@ steps:
       different sequence types to find the candidate endpoints of transfer. The
       tanglegram is optional and needs a plasmid tree with real support.
   - operation: summary-and-interpretation
-    title: Summary and interpretation
     summary: Judge transfer against bacterial relatedness and the epi data.
     methods: [plasmid-transfer-assessment, genotype-phenotype-comparison]
     notes: >-

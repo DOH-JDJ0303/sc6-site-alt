@@ -48,7 +48,7 @@ title: Home
       <ol class="chain">
         {% for step in p.steps %}
         {% assign op = site.operations | where: "slug", step.operation | first %}
-        <li{% if step.optional %} class="is-optional" title="Optional step"{% endif %}>{{ step.title | default: op.title | default: step.operation }}{% if step.optional %} (optional){% endif %}</li>
+        <li{% if step.optional %} class="is-optional" title="Optional step"{% endif %}>{{ step.title | default: op.step_title | default: op.title | default: step.operation }}{% if step.optional %} (optional){% endif %}</li>
         {% endfor %}
       </ol>
     </li>
