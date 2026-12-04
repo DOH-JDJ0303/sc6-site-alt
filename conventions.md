@@ -11,6 +11,10 @@ an AI assistant. The [README](https://github.com/DOH-JDJ0303/sc6-site-alt#readme
 covers field names and syntax; this page covers judgment. IDs are stable for
 citation ("see C3"). *Checked* means `tools/validate.py` enforces it.
 
+<img src="{{ '/assets/img/site-model.svg' | relative_url }}"
+     alt="How the site fits together: questions route to protocols, whose steps each name one operation, which offers methods; data types connect a protocol's inputs to what each method requires and produces"
+     style="width:100%;height:auto;margin:1.25rem 0;">
+
 ## Start here
 
 > **A4.** Two protocols for the same organisms must differ in their *required*

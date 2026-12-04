@@ -10,6 +10,8 @@ Each file only describes itself. All cross-links are computed at build time:
 protocol pages link to operations and methods, operation pages list their methods
 and the protocols that use them, and method pages list every protocol that uses them.
 
+![How the site fits together: questions route to protocols, whose steps each name one operation, which offers methods; data types connect a protocol's inputs to what each method requires and produces](assets/img/site-model.svg)
+
 ## Questions
 
 `_questions/` holds the questions readers start from. Each question points to

@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 672" width="1080" height="672"
+     font-family="Raleway, Lato, system-ui, sans-serif" role="img"
+     aria-labelledby="svgtitle svgdesc">
+  <title id="svgtitle">How the site fits together</title>
+  <desc id="svgdesc">Questions route to protocols; a protocol's steps each name one
+  operation; an operation offers methods; methods list tool implementations. Data
+  types connect a protocol's inputs to each method's requirements, which defines the
+  complete paths through a protocol.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#027B84"/>
+    </marker>
+    <marker id="arrowDash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7FA6A9"/>
+    </marker>
+  </defs>
+
+  <rect width="1080" height="672" fill="#FFFFFF"/>
+
+  <!-- title -->
+  <text x="30" y="40" font-size="23" font-weight="700" fill="#055A5E">How the site fits together</text>
+  <text x="30" y="64" font-size="13.5" fill="#043C3F">Each file describes only itself. Every cross-link on the site is computed at build time.</text>
+
+  <!-- ============ the four collections ============ -->
+  <!-- 1. QUESTION -->
+  <g>
+    <rect x="30" y="96" width="210" height="200" rx="8" fill="#F0F4F5" stroke="#BED9DC"/>
+    <path d="M30 104 a8 8 0 0 1 8 -8 h194 a8 8 0 0 1 8 8 v26 h-210 z" fill="#055A5E"/>
+    <text x="42" y="122" font-size="13.5" font-weight="700" fill="#FFFFFF">QUESTION</text>
+    <text x="228" y="122" font-size="10.5" fill="#B3DADE" text-anchor="end">_questions/</text>
+    <text x="42" y="152" font-size="12" fill="#043C3F">The entry point: a question an</text>
+    <text x="42" y="168" font-size="12" fill="#043C3F">investigator actually asks.</text>
+    <text x="42" y="196" font-size="11.5" fill="#055A5E">• aliases — search terms</text>
+    <text x="42" y="216" font-size="11.5" fill="#055A5E">• routes — one per organism</text>
+    <text x="52" y="232" font-size="11.5" fill="#055A5E">group</text>
+    <text x="42" y="252" font-size="11.5" fill="#055A5E">• each route lists protocols,</text>
+    <text x="52" y="268" font-size="11.5" fill="#055A5E">each with a role and a note</text>
+  </g>
+
+  <!-- 2. PROTOCOL -->
+  <g>
+    <rect x="290" y="96" width="210" height="200" rx="8" fill="#F0F4F5" stroke="#BED9DC"/>
+    <path d="M290 104 a8 8 0 0 1 8 -8 h194 a8 8 0 0 1 8 8 v26 h-210 z" fill="#055A5E"/>
+    <text x="302" y="122" font-size="13.5" font-weight="700" fill="#FFFFFF">PROTOCOL</text>
+    <text x="488" y="122" font-size="10.5" fill="#B3DADE" text-anchor="end">_protocols/</text>
+    <text x="302" y="152" font-size="12" fill="#043C3F">An ordered path that answers</text>
+    <text x="302" y="168" font-size="12" fill="#043C3F">the question for one organism</text>
+    <text x="302" y="184" font-size="12" fill="#043C3F">group.</text>
+    <text x="302" y="212" font-size="11.5" fill="#055A5E">• inputs — the data types</text>
+    <text x="312" y="228" font-size="11.5" fill="#055A5E">supplied at the start</text>
+    <text x="302" y="248" font-size="11.5" fill="#055A5E">• steps — ordered; each names</text>
+    <text x="312" y="264" font-size="11.5" fill="#055A5E">one operation</text>
+    <text x="302" y="284" font-size="11.5" fill="#055A5E">• result, submitter, organisms</text>
+  </g>
+
+  <!-- 3. STEP + OPERATION -->
+  <g>
+    <rect x="550" y="96" width="210" height="200" rx="8" fill="#F0F4F5" stroke="#BED9DC"/>
+    <path d="M550 104 a8 8 0 0 1 8 -8 h194 a8 8 0 0 1 8 8 v26 h-210 z" fill="#055A5E"/>
+    <text x="562" y="122" font-size="13.5" font-weight="700" fill="#FFFFFF">OPERATION</text>
+    <text x="748" y="122" font-size="10.5" fill="#B3DADE" text-anchor="end">_operations/</text>
+    <text x="562" y="152" font-size="12" fill="#043C3F">What a step accomplishes,</text>
+    <text x="562" y="168" font-size="12" fill="#043C3F">independent of how.</text>
+    <text x="562" y="196" font-size="11.5" fill="#055A5E">• order — pipeline position</text>
+    <text x="562" y="216" font-size="11.5" fill="#055A5E">• selection — one method, or</text>
+    <text x="572" y="232" font-size="11.5" fill="#055A5E">several (multiple)</text>
+    <text x="562" y="252" font-size="11.5" fill="#055A5E">• a step may restrict which of</text>
+    <text x="572" y="268" font-size="11.5" fill="#055A5E">its methods apply, and adds</text>
+    <text x="572" y="284" font-size="11.5" fill="#055A5E">title, summary, notes, optional</text>
+  </g>
+
+  <!-- 4. METHOD -->
+  <g>
+    <rect x="810" y="96" width="210" height="200" rx="8" fill="#F0F4F5" stroke="#BED9DC"/>
+    <path d="M810 104 a8 8 0 0 1 8 -8 h194 a8 8 0 0 1 8 8 v26 h-210 z" fill="#055A5E"/>
+    <text x="822" y="122" font-size="13.5" font-weight="700" fill="#FFFFFF">METHOD</text>
+    <text x="1008" y="122" font-size="10.5" fill="#B3DADE" text-anchor="end">_methods/</text>
+    <text x="822" y="152" font-size="12" fill="#043C3F">One way to carry out its</text>
+    <text x="822" y="168" font-size="12" fill="#043C3F">operation. Belongs to exactly</text>
+    <text x="822" y="184" font-size="12" fill="#043C3F">one.</text>
+    <text x="822" y="212" font-size="11.5" fill="#055A5E">• requires / produces — data</text>
+    <text x="832" y="228" font-size="11.5" fill="#055A5E">types</text>
+    <text x="822" y="248" font-size="11.5" fill="#055A5E">• use_when / avoid_when</text>
+    <text x="822" y="268" font-size="11.5" fill="#055A5E">• combine_with — multi-select</text>
+    <text x="822" y="284" font-size="11.5" fill="#055A5E">• implementations — the tools</text>
+  </g>
+
+  <!-- arrows between collections -->
+  <line x1="244" y1="200" x2="286" y2="200" stroke="#027B84" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="233" y="172" width="64" height="15" fill="#FFFFFF"/>
+  <text x="265" y="184" font-size="10.5" font-weight="600" fill="#027B84" text-anchor="middle">routes to</text>
+
+  <line x1="504" y1="200" x2="546" y2="200" stroke="#027B84" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="500" y="172" width="50" height="15" fill="#FFFFFF"/>
+  <text x="525" y="184" font-size="10.5" font-weight="600" fill="#027B84" text-anchor="middle">names</text>
+
+  <line x1="764" y1="200" x2="806" y2="200" stroke="#027B84" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="762" y="172" width="46" height="15" fill="#FFFFFF"/>
+  <text x="785" y="184" font-size="10.5" font-weight="600" fill="#027B84" text-anchor="middle">offers</text>
+
+  <!-- computed back-links -->
+  <path d="M915 308 L915 320 L135 320 L135 308" fill="none" stroke="#7FA6A9" stroke-width="1.3"
+        stroke-dasharray="5 4" marker-end="url(#arrowDash)"/>
+  <rect x="330" y="310" width="420" height="19" fill="#FFFFFF"/>
+  <text x="540" y="324" font-size="10.5" fill="#5A7B7D" text-anchor="middle">computed back-links: every page lists the pages that reference it</text>
+
+  <!-- ============ data types band ============ -->
+  <g>
+    <rect x="30" y="348" width="990" height="128" rx="8" fill="#DCE7E8" stroke="#BED9DC"/>
+    <text x="48" y="374" font-size="13.5" font-weight="700" fill="#055A5E">DATA TYPES</text>
+    <text x="150" y="374" font-size="10.5" fill="#5A7B7D">_data/data_types.yml</text>
+    <text x="48" y="398" font-size="12" fill="#043C3F">A protocol's inputs and every method's requires and produces are data types. A method can be selected once the types it</text>
+    <text x="48" y="416" font-size="12" fill="#043C3F">requires are available — from the protocol's inputs or from an earlier step. Chaining them defines the complete paths</text>
+    <text x="48" y="434" font-size="12" fill="#043C3F">through a protocol, and every protocol needs at least one. Below: data types in white, the steps that consume and produce them in teal.</text>
+    <g font-size="10.5" fill="#055A5E">
+      <rect x="48" y="446" width="92" height="20" rx="4" fill="#FFFFFF" stroke="#BED9DC"/>
+      <text x="94" y="460" text-anchor="middle">raw-reads</text>
+      <line x1="142" y1="456" x2="162" y2="456" stroke="#027B84" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="164" y="446" width="112" height="20" rx="4" fill="#B3DADE" stroke="#BED9DC"/>
+      <text x="220" y="460" text-anchor="middle">read processing</text>
+      <line x1="278" y1="456" x2="298" y2="456" stroke="#027B84" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="300" y="446" width="92" height="20" rx="4" fill="#FFFFFF" stroke="#BED9DC"/>
+      <text x="346" y="460" text-anchor="middle">clean-reads</text>
+      <line x1="394" y1="456" x2="414" y2="456" stroke="#027B84" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="416" y="446" width="112" height="20" rx="4" fill="#B3DADE" stroke="#BED9DC"/>
+      <text x="472" y="460" text-anchor="middle">genome assembly</text>
+      <line x1="530" y1="456" x2="550" y2="456" stroke="#027B84" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="552" y="446" width="124" height="20" rx="4" fill="#FFFFFF" stroke="#BED9DC"/>
+      <text x="614" y="460" text-anchor="middle">genome-assemblies</text>
+      <line x1="678" y1="456" x2="698" y2="456" stroke="#027B84" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="700" y="446" width="80" height="20" rx="4" fill="#B3DADE" stroke="#BED9DC"/>
+      <text x="740" y="460" text-anchor="middle">subtyping</text>
+      <line x1="782" y1="456" x2="802" y2="456" stroke="#027B84" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="804" y="446" width="92" height="20" rx="4" fill="#FFFFFF" stroke="#BED9DC"/>
+      <text x="850" y="460" text-anchor="middle">typing-calls</text>
+      <text x="906" y="460" fill="#5A7B7D">… and so on</text>
+    </g>
+  </g>
+  <!-- connectors from the collections into the band -->
+  <g stroke="#7FA6A9" stroke-width="1.2" stroke-dasharray="4 4">
+    <line x1="135" y1="334" x2="135" y2="348"/>
+    <line x1="395" y1="334" x2="395" y2="348"/>
+    <line x1="655" y1="334" x2="655" y2="348"/>
+    <line x1="915" y1="334" x2="915" y2="348"/>
+  </g>
+
+  <!-- ============ what is built on it ============ -->
+  <g>
+    <rect x="30" y="504" width="310" height="124" rx="8" fill="#F0F4F5" stroke="#BED9DC"/>
+    <text x="46" y="528" font-size="12.5" font-weight="700" fill="#055A5E">Reader's path</text>
+    <text x="46" y="550" font-size="11.5" fill="#043C3F">On a protocol page the reader picks a</text>
+    <text x="46" y="567" font-size="11.5" fill="#043C3F">method per step. Choices whose required</text>
+    <text x="46" y="584" font-size="11.5" fill="#043C3F">types are missing are shown as blocked.</text>
+    <text x="46" y="606" font-size="11.5" fill="#043C3F">The path exports as Markdown, JSON or</text>
+    <text x="46" y="620" font-size="11.5" fill="#043C3F">print.</text>
+  </g>
+  <g>
+    <rect x="370" y="504" width="310" height="124" rx="8" fill="#F0F4F5" stroke="#BED9DC"/>
+    <text x="386" y="528" font-size="12.5" font-weight="700" fill="#055A5E">Conventions</text>
+    <text x="386" y="550" font-size="11.5" fill="#043C3F">Where new content belongs, how steps are</text>
+    <text x="386" y="567" font-size="11.5" fill="#043C3F">titled, what a method may claim. Rules are</text>
+    <text x="386" y="584" font-size="11.5" fill="#043C3F">numbered for citation, and the ones that</text>
+    <text x="386" y="601" font-size="11.5" fill="#043C3F">can be enforced are enforced.</text>
+    <text x="386" y="620" font-size="11" fill="#5A7B7D">/conventions/</text>
+  </g>
+  <g>
+    <rect x="710" y="504" width="310" height="124" rx="8" fill="#F0F4F5" stroke="#BED9DC"/>
+    <text x="726" y="528" font-size="12.5" font-weight="700" fill="#055A5E">Validator</text>
+    <text x="726" y="550" font-size="11.5" fill="#043C3F">Every reference resolves; every protocol</text>
+    <text x="726" y="567" font-size="11.5" fill="#043C3F">has at least one complete path; steps have</text>
+    <text x="726" y="584" font-size="11.5" fill="#043C3F">a title and summary; inputs are consumed;</text>
+    <text x="726" y="601" font-size="11.5" fill="#043C3F">orphans and dangling types are reported.</text>
+    <text x="726" y="620" font-size="11" fill="#5A7B7D">tools/validate.py</text>
+  </g>
+
+  <text x="1050" y="656" font-size="10" fill="#9BB3B5" text-anchor="end">assets/img/site-model.svg</text>
+</svg>
